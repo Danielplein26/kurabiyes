@@ -1,6 +1,6 @@
 # Otomasyon görevleri (zamanlanmış görev prompt'ları)
 
-Durum: 30 Kasım 2026'da hazırlandı, 01:34'te Ümit'in ek yetkisine göre güncellendi. **Kurulum bekliyor:** sohbet oturumunda zamanlanmış görev oluşturma/değiştirme güvenlik izniyle engellendi.
+Durum: 30 Kasım 2026'da hazırlandı; **30 Kasım ~01:50'de Ümit'in isteğiyle 5 görev kuruldu, mevcut 3 görev güncellendi** (ID'ler CLAUDE.md bölüm 10'da). Prompt değişirse görev de güncellenmeli.
 Ortak başlık her prompt'un başına konur.
 
 ## ORTAK BAŞLIK

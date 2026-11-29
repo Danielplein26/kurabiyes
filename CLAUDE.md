@@ -243,22 +243,17 @@ Bütçe sadece **kâr kanıtlanınca** ve **küçük adımlarla** artar. Hepsi v
 - Toptan / bayilik WhatsApp ve telefon: **0539 289 16 30**
 - E-posta: siparis@kurabiyes.com
 
-## 10. Zamanlanmış görevler (claude.ai'de, bulutta çalışır)
+## 10. Zamanlanmış görevler (claude.ai'de, bulutta çalışır — 30 Kasım 2026'da kuruldu/güncellendi)
 
-| Görev | Saat (İstanbul) | Ne yapar |
-|---|---|---|
-| Kurabiye's – Günlük satış ve kargo raporu | 08:27 | Gmail'den dünkü siparişler, ciro, brüt kâr, yarım kalan ödemeler, kargoya düşmeyenler (sadece okur) |
-| Kurabiye's – Günlük Instagram paylaşımı | 09:13 (planlanan: 11:47, onaysız ~12:00) | 3 konsept → 8/10 eleme → görsel → çift denetim → paylaşım |
-| Kurabiye's – Günlük reklam analisti | 17:47 | Kampanya raporu, kurala göre durdurma/bütçe düşürme, ONAY BEKLİYOR listesi, 🎬 KREATİF TALEBİ |
+Prompt'ların kaynağı `ofis/otomasyon-gorevleri.md`. Yönetim: https://claude.ai/code/routines
 
-Kreatif talebi gelirse GM beklemeden Kreatif Direktör + Prodüksiyon'u çalıştırır.
-
-**Kurulacak (30 Kasım 2026, Ümit'in izni bekleniyor)** — prompt'lar `ofis/otomasyon-gorevleri.md`'de hazır:
-| Görev | Saat (İstanbul) | Ne yapar |
-|---|---|---|
-| Kurabiye's – Haftalık yönetim kurulu | Pazartesi 10:41 | KPI karnesi, geçen haftanın ölçümü, haftanın 3 önceliği, 🟢 işleri hemen yapar |
-| Kurabiye's – Haftalık toptan ve kurumsal | Salı 14:18 | 10 yeni bayi adayı, teklif/mesaj taslakları, kurumsal set |
-| Kurabiye's – Haftalık kreatif fabrikası | Çarşamba 13:22 | 3 konsept → 8/10 üstü en fazla 2 kreatif → durdurulmuş reklam → Ümit'in onayı |
-| Kurabiye's – Haftalık site iyileştirme | Perşembe 11:36 | Tek ölçülebilir site iyileştirmesi, test, canlı, geri alma |
-| Kurabiye's – Aylık kapanış | Her ayın 1'i 11:09 | Aylık kâr-zarar, muhasebe özeti, rakipler, 90 günlük plan |
-Mevcut 3 görevde yapılacak değişiklikler de aynı dosyada (sabah raporunun en üstüne "📦 Bugün kargolanacaklar").
+| Görev | Saat (İstanbul) | ID | Ne yapar |
+|---|---|---|---|
+| Günlük satış ve kargo raporu | her gün 08:27 | trig_011JS9Xa4HBqKay22ZWc5uom | En üstte "📦 Bugün kargolanacaklar" + stok uyarısı; dünkü siparişler, ciro, brüt kâr, yarım ödemeler (sadece okur) |
+| Günlük Instagram paylaşımı | her gün 11:47 | trig_01Uvq8vMWxEqj91nrbGLm1Nx | 3 konsept → 8/10 eleme → görsel → çift denetim → 09:00–21:30 kontrolü → **onaysız** paylaşım (günde 1) |
+| Günlük reklam analisti | her gün 17:47 | trig_01PhAXBKHxbhTNL8j7h9MUGE | Kampanya raporu, kurala göre durdurma/düşürme, 7b şartlarıyla bütçe artırma, ONAY BEKLİYOR, 🎬 talep varsa kreatif fabrikasını çalıştırır |
+| Haftalık yönetim kurulu | Pazartesi 10:41 | trig_01X4iqEm5T5XrKmDcdyu2Qfs | KPI karnesi, haftanın 3 önceliği, 7b tavan kararı, 🟢 işleri yapar |
+| Haftalık toptan ve kurumsal | Salı 14:18 | trig_01GANr2FLXwMegxxDB2s5PJZ | 10 bayi adayı, mesaj/teklif taslakları (gönderilmez), kurumsal set |
+| Haftalık kreatif fabrikası | Çarşamba 13:22 | trig_01XYuMTxzSz15cN65bGuqDqM | 3 konsept → 8/10 üstü en fazla 2 kreatif → çift anahtar → mevcut sette yayına (bütçe değişmez) |
+| Haftalık site iyileştirme | Perşembe 11:36 | trig_012D3SsYN3kSCwvEWBiV5Jon | Tek ölçülebilir site iyileştirmesi, test, canlı, geri alma |
+| Aylık kapanış | her ayın 1'i 11:09 | trig_01VQ3c9nNjCQRwrN8J2andaf | Aylık kâr-zarar, muhasebe özeti, rakipler, 90 günlük plan |

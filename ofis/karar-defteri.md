@@ -3,6 +3,16 @@
 Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstte.
 
 - **29.11.2026** · "Çay Soğumadan – Video" (120253690149750763) durduruldu: 147 TL, 0 satış, 3 gün CPA>300 kuralı (otomatik, reklam analisti) · kural
+- **29.11.2026** · ACİL TOPLANTI (17:20): Performans + Büyüme + Sipariş + Site. Sonuç: acil durum değil. 17:15e kadar 4 sipariş / 4.641 TL (geçen Pazar aynı saat 5 / 3.938); satış kampanyaları ROAS 4,0; CPM düştü; site kodu sağlam. Zayıf nokta ödeme başlat→satın alma (%56→%18). Karar: bu akşam reklama dokunulmaz; 30.11 tam gün verisiyle tekrar okunur; ana sete 2 yedek reklam DURDURULMUŞ hazırlanacak (tek reklam bağımlılığı %98) · GM
+- **29.11.2026** · Yeni test kampanyası 120253719649520763 / adset 120253719652900763 (120 TL, ABO, FB+IG, 25-55, Advantage+ kapalı) + 2 video reklam (120253719670500763 Tepsiden Kapına, 120253719675010763 Leblebi Tozu Nesli) kuruldu ve 29.11 ~12:00 Ümit onayıyla AÇILDI. Karar: 3 Ara ön okuma; reklam başı 500 TL ve 0 satışsa kapat, CPA ≤ 230 TL ise devam · Ümit
+- **29.11.2026** · Pazar Instagram paylaşımı (gece 03:00 çıkıp Ümit tarafından silinen) tekrar paylaşılmayacak · Ümit
+- **29.11.2026** · Kutu (5li/10lu) fotoğrafları reklamda kullanılabilir; etiketteki küçük "Yunus Ustanın Eşsiz Tarifleri" yazısı ürünün kendi ambalajı, okunmuyor · Ümit
+- **29.11.2026** · Sitede yalnızca "küçük fırın" ifadesi değişecek; Yunus Usta geçen site metinleri aynen kalır · Ümit
+- **29.11.2026** · Bütçe: Yılbaşı testi durduruldu (500 TL kuralı, 0 satış); Kapıda Ödeme 150 → 180 TL; ana kampanya 1.000 → 1.050 TL; yeni video testi 120 TL/gün (videolar KK sonrası) · Ümit
+- **29.11.2026** · Sitede "katkısız" → etiket iddiası ("MSG, glikoz, koruyucu, trans yağ yoktur") · Ümit
+- **29.11.2026** · Yarım kalan kart ödemeleri için müşteriye hatırlatma gönderilmeyecek · Ümit
+- **29.11.2026** · Reklam videosu A: "küçük bir fırın" ve "fabrika değil" ifadeleri kullanılmayacak → "Tepsiden Kapına" metni · Ümit
+- **29.11.2026** · Bilgisayara ffmpeg 9.1 + Python 3.12 (Pillow) kuruldu; prodüksiyon artık yerelde · Ümit
 - **28.11.2026** · Günlük reklam tavanı 1.650 TL (WhatsApp sipariş testi için +150 TL) · Ümit
 - **28.11.2026** · WhatsApp sipariş testi wa.me linkiyle (0542 726 29 85), trafik hedefi, 30-65 yaş, 150 TL/gün, 7 gün · 0539 numarası kişisel WhatsApp olduğu için mesaj hedefi kurulamadı · Ümit
 - **27.11.2026** · Bayilik kampanyası: 11 il hariç Türkiye, toptancı/gross market (market/şarküteri değil), 150 TL/gün; ana kampanya 1.150 → 1.000 TL · Ümit
