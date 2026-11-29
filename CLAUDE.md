@@ -66,6 +66,7 @@ Asla: şifre/2FA kodu girmek (Ümit kendisi girer), Google/Meta giriş ekranlar�
 - **Taksit yok** — kartla tek çekim. Kapıda ödeme var (nakit veya kart, +50 TL tahsilat bedeli). Minimum sepet 500 TL. Kargo dahil.
 - Etikette yazan ve kullanılabilen iddia: "MSG, glikoz, koruyucu, trans yağ yoktur". Site "glutensiz (analiz raporlu)" diyor.
 - Milli yas / büyük afet günlerinde satış paylaşımı yapılmaz.
+- **Paylaşım saati:** Instagram/Facebook paylaşımı yalnızca İstanbul saatiyle **09:00–21:30** arasında yapılır. Paylaşmadan önce saati kontrol et (`date`); bu aralığın dışındaysan onay gelmiş olsa bile bekle ve uygun saatte paylaş. (29 Kasım'da gece 03:00'te çıkan gönderiyi Ümit sildi.)
 
 ## 6. Fiyatlar — TEK KAYNAK
 
