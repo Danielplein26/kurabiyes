@@ -74,7 +74,7 @@ Fiyatın tek doğru kaynağı `index.html` içindeki `const EMBEDDED_SITE_DATA =
 28 Kasım 2026 fiyatları: 5'li paket 550 · 10'lu paket 990 (paket başı 99) · 36'lı koli 2.345 · Üçlü paket 795 · Kestane kavanoz 500 · Çikolatalı kestane 240 gr 170 · 4'lü çikolatalı 374 · Sade/Karışık/Hediyelik met 213 · Antep fıstıklı met 255 (TL).
 **Her içerikteki her rakamı Python ile hesapla ve Kalite Kontrol'e denetlet.** (27 Kasım'da eski fiyatlı bir Instagram gönderisi çıktı — tekrar olmasın.)
 
-Birim maliyetler (Finans için): leblebi kurabiyesi 200 gr paket 30 TL — işçilik, ambalaj ve sabit giderler bu rakama dahil (5'li 150, 10'lu 300, 36'lı 1.080), kestane kavanoz 300, çikolatalı 240 gr 80, 4'lü çikolatalı 210, sade/karışık met 110, antep fıstıklı met 140, hediyelik met 110, üçlü paket 470. Kargo ~90 TL/sipariş (tahmini).
+Birim maliyetler (Finans için): leblebi kurabiyesi 200 gr paket 30 TL — işçilik, ambalaj ve sabit giderler bu rakama dahil (5'li 150, 10'lu 300, 36'lı 1.080), kestane kavanoz 300, çikolatalı 240 gr 80, 4'lü çikolatalı 210, sade/karışık met 110, antep fıstıklı met 140, hediyelik met 110, üçlü paket 470. Kargo: gerçek ortalama ~137 TL/sipariş (11–29 Kasım, Basit Kargo + Geliver panelleri; tek 5'li ≈ 111 TL, 5 desi ≈ 168 TL, 11–16 desi ≈ 242–249 TL, desi farkı ve kapıda tahsilat ücreti 25–34 TL ayrıca). Finans tahmini değil panel kayıtlarını esas alır; kapıda ödemede müşteriden alınan 50 TL'nin kargo firmasının kestiği ~25–34 TL'yi aşan kısmı kârdır.
 
 ## 7. Meta reklam hesabı
 
@@ -82,7 +82,15 @@ Birim maliyetler (Finans için): leblebi kurabiyesi 200 gr paket 30 TL — işç
 - Erişim: Windsor.ai for Paid Media (connector `facebook`) — Emre Yıldırım Facebook profili üzerinden. "Emre Yıldırım" 72013664 hesabını yok say. Bağlantı koparsa Windsor'da Facebook bağlantısı Emre Yıldırım profiliyle yenilenmeli.
 - Bütçeler **kuruş** cinsinden (100000 = 1.000 TL). Windsor deneme planında `force_refresh` yok; yeni veri için tarih aralığını değiştirmek işe yarayabilir.
 - **Günlük toplam bütçe tavanı: 1.650 TL** (1.500 ana + 150 WhatsApp sipariş testi).
-- Kârlılık: hedef satın alma başı maliyet ≤ 180 TL; ölçekleme sınırı ≤ 230 TL (ROAS ≥ 3,7); başabaş ROAS ~2,1; 3 gün üst üste CPA > 300 TL olan reklam kapatılır; test 500 TL harcayıp satış getirmezse kapatılır.
+- **Meta vergisi:** Panelde görünen harcamanın üstüne %5 "ücret" (dijital hizmet vergisi yansıtması) ve bunun üstüne %20 KDV eklenir → **gerçek maliyet = panel harcaması × 1,26** (ör. 1.000 TL → kartta 1.259,86 TL). Tüm raporlarda harcamayı, satış başı maliyeti (CPA) ve ROAS'ı **vergili (×1,26)** göster; panel rakamını parantezde ver.
+- Kârlılık kuralları (VERGİLİ CPA ile; 30 Kasım 2026'da 11–29 Kasım gerçek verisine göre güncellendi):
+  - Sipariş başı reklam öncesi katkı ≈ 380 TL (ort. sepet 807 + kapıda ücreti − ürün maliyeti ~291 − gerçek kargo ~137 − iyzico ~%3) → **başabaş vergili CPA ≈ 380 TL**.
+  - **Hedef vergili CPA ≤ 225 TL** · **ölçekleme sınırı ≤ 290 TL** · **3 gün üst üste vergili CPA > 380 TL olan reklam kapatılır**.
+  - Vergili ROAS = ciro ÷ (panel harcaması × 1,26); başabaş vergili ROAS ≈ 2,1, ölçekleme için ≥ 2,9.
+  - Test kuralı: panelde 500 TL (vergili ≈ 630 TL) harcayıp satış getirmeyen test kapatılır.
+  - 11–29 Kasım gerçekleşen: vergili CPA ≈ 246 TL, sipariş başı net kâr ≈ 135 TL, net kâr ≈ 12.270 TL (cironun %17'si).
+- **Ürün yönlendirme:** Tek 5'li paket siparişi reklam + vergi sonrası çok az kâr bırakıyor; üçlü set tek başına zarar ediyor. Reklam ve içeriklerde 10'lu paket ve 36'lı koliyi öne çıkar.
+- **KDV fırsatı:** Meta işletme bilgilerinde vergi numarası boş. Ümit KDV mükellefiyse ve muhasebecisi onaylarsa, vergi numarası eklenerek reklam faturalarındaki %20 KDV indirilebilir (Ümit'in muhasebecisine soracak).
 - Faturalama: MasterCard ···· 4889, 1.000 TL eşiğinde çekim. Kart bakiyesi bitince reklamlar durur → harcama sıfırsa önce bunu kontrol et.
 
 Aktif setup (28 Kasım 2026; güncelini veriden oku):
