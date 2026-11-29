@@ -14,3 +14,7 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 | 8 | Bayilik WhatsApp hazır cevap + teklif şablonu (min. alım, toptan fiyat, sevkiyat) | Toptan & Bayilik + Finans | 🔲 | Rakamları Ümit verecek |
 | 9 | Sitede kalan dönüşüm işleri: min. sepet altı tıklama ölçümü, iOS'ta sabit buton kontrolü, e-postasız kart ödemesi canlı test | Site & Dönüşüm | 🔲 | |
 | 10 | Kökteki eski/kopya dosyalar ("(1).html", eski odeme-baslat.js, server.js) temizliği | Site & Dönüşüm | 🔲 | Ümit onayıyla |
+| 11 | Günlük paylaşım için tek görsel şablon fonksiyonu (krem zemin + başlık + gerçek foto + soru CTA, güvenli alan otomatik) | Prodüksiyon | 🔲 | 29 Kas önerisi |
+| 12 | Kalite Kontrol için otomatik denetim scripti (caption rakam/hashtag/marka kontrolü + görsel OCR) | Kalite Kontrol | 🔲 | 29 Kas önerisi |
+| 13 | Instagram tür bazlı KPI (görsel vs Reels; duygu/satış/eğlence ortalama erişim-yorum-kaydetme) → ofis/kpi.md | Sosyal Medya | 🔲 | Görsel post erişimi ~90-200, Reels ~1-4 bin |
+| 14 | "Pazar sözü" iyi giderse haftalık seri; aralıkta "tek sepet, 3 hediye" (5'li+fıstıklı met+çikolatalı kestane = 975 TL) postu | Sosyal Medya | 🔲 | 29 Kas yedek konsept |
