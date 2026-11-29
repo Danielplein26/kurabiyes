@@ -18,3 +18,7 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 | 12 | Kalite Kontrol için otomatik denetim scripti (caption rakam/hashtag/marka kontrolü + görsel OCR) | Kalite Kontrol | 🔲 | 29 Kas önerisi |
 | 13 | Instagram tür bazlı KPI (görsel vs Reels; duygu/satış/eğlence ortalama erişim-yorum-kaydetme) → ofis/kpi.md | Sosyal Medya | 🔲 | Görsel post erişimi ~90-200, Reels ~1-4 bin |
 | 14 | "Pazar sözü" iyi giderse haftalık seri; aralıkta "tek sepet, 3 hediye" (5'li+fıstıklı met+çikolatalı kestane = 975 TL) postu | Sosyal Medya | 🔲 | 29 Kas yedek konsept |
+
+- (29.11 reklam analisti) Gerçek CPA = Meta harcama / Gmail site siparişi, günlük ofis/kpi.md'ye yazılsın; kurallar buna göre.
+- (29.11 büyüme) Breakdown'ı yaş × yerleşim kesişiminde çek; test bütçesini ≥10 satışa göre hesapla.
+- (29.11) Ana kampanyada harcamanın %93'ü tek reklamda (Kopya) → yeni kreatif şart.
