@@ -74,7 +74,7 @@ Fiyatın tek doğru kaynağı `index.html` içindeki `const EMBEDDED_SITE_DATA =
 28 Kasım 2026 fiyatları: 5'li paket 550 · 10'lu paket 990 (paket başı 99) · 36'lı koli 2.345 · Üçlü paket 795 · Kestane kavanoz 500 · Çikolatalı kestane 240 gr 170 · 4'lü çikolatalı 374 · Sade/Karışık/Hediyelik met 213 · Antep fıstıklı met 255 (TL).
 **Her içerikteki her rakamı Python ile hesapla ve Kalite Kontrol'e denetlet.** (27 Kasım'da eski fiyatlı bir Instagram gönderisi çıktı — tekrar olmasın.)
 
-Birim maliyetler (Finans için): leblebi kurabiyesi 200 gr paket 30 TL (5'li 150, 10'lu 300, 36'lı 1.080), kestane kavanoz 300, çikolatalı 240 gr 80, 4'lü çikolatalı 210, sade/karışık met 110, antep fıstıklı met 140, hediyelik met 110, üçlü paket 470. Kargo ~90 TL/sipariş (tahmini).
+Birim maliyetler (Finans için): leblebi kurabiyesi 200 gr paket 30 TL — işçilik, ambalaj ve sabit giderler bu rakama dahil (5'li 150, 10'lu 300, 36'lı 1.080), kestane kavanoz 300, çikolatalı 240 gr 80, 4'lü çikolatalı 210, sade/karışık met 110, antep fıstıklı met 140, hediyelik met 110, üçlü paket 470. Kargo ~90 TL/sipariş (tahmini).
 
 ## 7. Meta reklam hesabı
 
