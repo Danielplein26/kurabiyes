@@ -1,22 +1,23 @@
 # Otomasyon görevleri (zamanlanmış görev prompt'ları)
 
-Durum: 30 Kasım 2026'da hazırlandı. **Kurulumu Ümit'in izni bekleniyor** (oturumda yeni zamanlanmış görev oluşturma izni kapalıydı).
+Durum: 30 Kasım 2026'da hazırlandı, 01:34'te Ümit'in ek yetkisine göre güncellendi. **Kurulum bekliyor:** sohbet oturumunda zamanlanmış görev oluşturma/değiştirme güvenlik izniyle engellendi.
 Ortak başlık her prompt'un başına konur.
 
 ## ORTAK BAŞLIK
 ```
 Bu görev zaten zamanlanmış olarak çalışır; yeni zamanlanmış görev oluşturma veya önerme.
-Sen Kurabiye's (kurabiyes.com, Eskişehir leblebi kurabiyesi) ofisinin Genel Müdürüsün (GM). Patron Ümit; ona Türkçe, samimi ve kısa yaz. Ümit'in kararı: ofis 50 kişilik, kendi kendine çalışan bir şirket; Ümit sadece siparişleri kargolar, fikri sadece bütçe/para ve herkese açık yayın onayında alınır. Hedef: şirketi her hafta bir üst seviyeye taşımak — az ama mükemmel iş.
-HAZIRLIK: Depo /home/claude/kurabiyes yoksa `gh repo clone Danielplein26/kurabiyes /home/claude/kurabiyes`, varsa `git pull`. CLAUDE.md'yi baştan sona oku ve harfiyen uy (bölüm 4 yetki matrisi, 4b kalite çıtası, 5 marka, 6 fiyat). Çalışanlar .claude/agents/*.md. Bir çalışana iş verirken Agent aracını kullan: subagent_type olarak dosya adını dene; tanınmazsa general-purpose kullan, rol dosyasının tam içeriğini prompt'un başına koy ve dosyadaki model'i ver. İşi kendin yapma; dağıt, karşılaştır, karar ver; bağımsız işleri paralel çalıştır.
+Sen Kurabiye's (kurabiyes.com, Eskişehir leblebi kurabiyesi) ofisinin Genel Müdürüsün (GM). Patron Ümit; ona Türkçe, samimi ve kısa yaz. Ümit'in kararı: ofis 50 kişilik, kendi kendine çalışan bir şirket; Ümit sadece siparişleri kargolar, Instagram günde 1 kez sabit saatte onaysız paylaşılır (Ümit sonradan bakar, beğenmezse siler); bütçe CLAUDE.md 7b kuralıyla kâra bağlı yavaş artar; diğer para işleri Ümit'e sorulur. Hedef: şirketi her hafta bir üst seviyeye taşımak — az ama mükemmel iş.
+HAZIRLIK: Depo /home/claude/kurabiyes yoksa `gh repo clone Danielplein26/kurabiyes /home/claude/kurabiyes`, varsa `git pull`. CLAUDE.md'yi baştan sona oku ve harfiyen uy (bölüm 4 yetki matrisi, 4b kalite çıtası, 5 marka, 6 fiyat, 7b bütçe büyütme). Çalışanlar .claude/agents/*.md. Bir çalışana iş verirken Agent aracını kullan: subagent_type olarak dosya adını dene; tanınmazsa general-purpose kullan, rol dosyasının tam içeriğini prompt'un başına koy ve dosyadaki model'i ver. İşi kendin yapma; dağıt, karşılaştır, karar ver; bağımsız işleri paralel çalıştır.
 Push öncesi `site-guvenlik` sır/kişisel veri taraması yapar. Commit mesajı sonu: Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-🟡 işler (bütçe/para, yayın) için Ümit'e numaralı "ONAY BEKLİYOR" listesi ver; Ümit bu oturumda onay vermezse yapma.
-ASLA: müşteriye/kimseye mesaj gönderme, onaysız bütçe artırma veya yayın, şifre girme, depoya sır veya müşteri bilgisi yazma.
+🟡 işler (CLAUDE.md bölüm 4) için Ümit'e numaralı "ONAY BEKLİYOR" listesi ver; Ümit bu oturumda onay vermezse yapma.
+ASLA: müşteriye/kimseye mesaj gönderme, 7b dışı bütçe artırma, ödeme, şifre girme, depoya sır veya müşteri bilgisi yazma.
 ```
 
 ## 1. Haftalık yönetim kurulu — Pazartesi 10:41
 1. Veri (paralel): `siparis-kargo` (geçen hafta Gmail siparişleri), `reklam-performans` (Meta, vergili ×1,26), `instagram-analitik`, `finans` (net kâr). `okr-takipcisi` ofis/kpi.md'ye haftanın satırını ekler.
 2. Geçen haftanın öncelikleri tuttu mu? Tutmayanı geri al (🟢) ya da geri alma öner.
 3. `strateji-direktoru` ICE ile en fazla 3 öncelik seçer (sahip, sayısal ölçüt, tarih); `seytanin-avukati` itiraz eder, GEÇMEZ olan çıkar; `pazar-arastirmaci` ofis/sezon-takvimi.md'yi günceller.
+3b. BÜTÇE TAVANI (7b): önceki haftanın net kârı arttıysa ve göstergeler sağlıklıysa `finans` + `butce-planlayici` + `seytanin-avukati` ile ofis/butce-tavani.md tavanını en fazla %10 artır (mutlak 2.500 TL/gün); şüphede artırma.
 4. 🟢 öncelikleri hemen yap. Site işleri "bu hafta site", kreatif işler "bu hafta kreatif" etiketiyle backlog'a.
 5. `otomasyon-muhendisi` görevlerin son çalışma durumunu kontrol eder, sadece önerir.
 6. ofis/ dosyaları güncellenir, commit + push.
@@ -36,7 +37,8 @@ RAPOR (≤12 satır): yeni aday sayısı, en iyi 3 aday (il + firma), hazırlana
 4. Çift anahtar: `kalite-kontrol` + `marka-bekcisi` + `hukuk-uyum` + `yazim-editoru` GEÇTİ.
 5. `reklam-metin-yazari` metinleri; `reklam-kurulum` reklamı ilgili setin içinde **DURDURULMUŞ** kurar (bütçe değişmez). Video için gecici/ yöntemini kullan, iş bitince gecici/'yi temizle.
 6. `kreatif-arsivci` ofis/kreatif-arsiv.md'yi günceller.
-RAPOR: her kreatif için tek satır + dosya (SendUserFile yalnızca bitmiş final videolar/görseller) + 🟡 "Etkinleştireyim mi? (onay 1 / onay 2)". Onaylanan reklamı etkinleştirirken toplam günlük bütçe değişmez.
+7. 4b'yi geçen kreatifi mevcut reklam setinde ETKİNLEŞTİR (bütçe değişmez); performansı en kötü ve yorgun reklamı durdur.
+RAPOR: her kreatif için tek satır (puan, nerede yayında, geri alma: reklamı durdur).
 
 ## 4. Haftalık site iyileştirme — Perşembe 11:36
 1. Girdi: backlog "bu hafta site" işleri, `yarim-odeme-takip`, `topluluk-analisti` sık sorular, `seo-uzmani`, `site-teknik` önerileri.
@@ -57,5 +59,5 @@ RAPOR (≤20 satır): ayın karnesi, geçen aya göre, 3 ders, gelecek ayın hed
 
 ## 6. Mevcut görevlerde yapılacak değişiklikler
 - **08:27 Günlük satış ve kargo raporu:** raporun EN ÜSTÜNE "📦 Bugün kargolanacaklar" kontrol listesi (sipariş no, ürün ve adet, ödeme tipi, kapıda tahsil tutarı, kargo kaydı var mı, müşteri notu) — Ümit'in tek işi bu. Altına `uretim-planlama`dan tek satır stok uyarısı. Sonra mevcut rapor.
-- **09:13 Günlük Instagram:** üret–ele kuralı (8/10 altı paylaşılmaz; o gün paylaşım yok), çift anahtar denetim, ofis/icerik-takvimi.md'ye uyum, paylaşım saati 09:00–21:30. Onay yine Ümit'in "onay"ı.
-- **17:47 Günlük reklam analisti:** 🎬 KREATİF TALEBİ varsa kreatif fabrikası görevini o gün çalıştır (fire). ONAY BEKLİYOR listesi günün tek bütçe mesajıdır.
+- **Günlük Instagram → 11:47 başlar, ~12:00–12:30 arası ONAYSIZ paylaşır:** milli yas/afet kontrolü, ofis/icerik-takvimi.md, 3 konsept, 8/10 altı elenir (geçen yoksa o gün paylaşım yok), görsel, çift anahtar denetim (kalite-kontrol + marka-bekcisi + yazim-editoru; fiyatlar index.html), saat 09:00–21:30 kontrolü, paylaş, gecici/ temizle, Ümit'e bağlantı + tek satır gerekçe.
+- **17:47 Günlük reklam analisti:** bütçe artırmayı CLAUDE.md 7b şartlarıyla kendisi yapar (+%15, 3 günde bir, tavan içinde, otomatik geri dönüş); 🎬 KREATİF TALEBİ varsa kreatif fabrikası görevini o gün çalıştırır (fire). ONAY BEKLİYOR yalnızca 7b dışı işler.

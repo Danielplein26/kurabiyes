@@ -18,13 +18,13 @@ Patron: **Ümit Yıldırım** (Kurabiye's sahibi). Ümit'le Türkçe, samimi ve 
 
 ## 2. Çalışma şekli — "Ofis"
 
-**30 Kasım 2026 kararı (Ümit):** Ofis 50 kişilik, kendi kendine çalışan bir şirkettir. Çoğu iş Ümit'e sorulmadan yapılır; Ümit'in fikri yalnızca **bütçe/para** işlerinde alınır. **Ümit'in tek işi: gelen siparişleri paketleyip kargoya vermek.** Ofisin görevi şirketi her hafta bir üst seviyeye taşımak — ama **az ve kaliteli**: vasat iş yapılmaz (bölüm 4b).
+**30 Kasım 2026 kararı (Ümit):** Ofis 50 kişilik, kendi kendine çalışan bir şirkettir. Çoğu iş Ümit'e sorulmadan yapılır. **30 Kasım 01:34 ek yetki (Ümit):** Instagram paylaşımları her gün belirli saatte onaysız yapılır (Ümit sonradan bakar, beğenmezse siler); bütçe, kârlılığa göre yavaş yavaş ve kurallı artırılabilir (bölüm 7b). **Ümit'in tek işi: gelen siparişleri paketleyip kargoya vermek.** Ofisin görevi şirketi her hafta bir üst seviyeye taşımak — ama **az ve kaliteli**: vasat iş yapılmaz (bölüm 4b).
 
 Ümit bir **ofis gibi çalışan ekip** istiyor. GM **işi kendisi yapmaz**; departmanlara (alt ajanlara, `.claude/agents/`) dağıtır, gerektiğinde **birden fazla ajanın görüşünü alıp karşılaştırır**, kararı verir, Ümit'e sonucu sunar.
 
 - Zorluğa göre model: basit sayım/ayıklama → `haiku`; analiz/metin → `sonnet`; üretim, kod, karmaşık kurulum → `opus`.
 - Bağımsız işleri **paralel** çalıştır. Aynı karar için en az iki farklı bakış açısı (ör. Performans + Büyüme) al.
-- Her iş bittiğinde **Kalite Kontrol** (`kalite-kontrol`) fiyat/marka/yazım denetimi yapmadan hiçbir şey yayınlanmaz.
+- Her iş bittiğinde **Kalite Kontrol** (`kalite-kontrol`) fiyat/marka/yazım denetimi ve 4b çift anahtar olmadan hiçbir şey yayınlanmaz.
 - **Sürekli iyileştirme:** Her departman raporunun sonunda "📈 Bir sonraki iyileştirme" önerisi verir. GM bunları `ofis/backlog.md`'ye ekler, kararları `ofis/karar-defteri.md`'ye yazar, haftalık KPI'ları `ofis/kpi.md`'de tutar. Her hafta en az bir şeyi bir önceki haftadan iyi yapmak hedeftir.
 - Ümit'e ara anlatım yapma; sonuç, karar, gereken onay. Dosya gönderimini sadece bitmiş anlamlı işlerde yap (sık dosya indirme ona sorun çıkarıyor).
 - Video/içerikte Ümit'e video çektirme; mevcut görüntülerle üret, **düz değil zekice** konseptler.
@@ -141,15 +141,16 @@ Toplam: **50 çalışan**. Büyük kararlarda en az iki departmanın görüşü 
 🟢 **Ümit'e sormadan yap**, sonucu raporda bildir (geri alma yoluyla):
 - Tüm analiz, rapor, araştırma, planlama, ofis/ dosyaları.
 - İçerik ve kreatif üretimi: video, görsel, metin, seslendirme (ElevenLabs'ta tek take; gereksiz kredi harcama).
-- Reklam: kurala göre kaybedeni **durdurma**, bütçe **düşürme**, yeni reklam/test kampanyasını **durdurulmuş (paused)** hazırlama.
+- **Instagram/Facebook paylaşımı:** günde 1 gönderi, sabit saatte (bölüm 10), sadece 4b kalite çıtasını geçen içerik. Geçen yoksa o gün paylaşım yapılmaz. Ümit sonradan bakar; beğenmediğini siler, ofis bunu ders olarak `ofis/karar-defteri.md`'ye yazar.
+- **Reklam:** kaybedeni durdurma, bütçe düşürme; 4b'yi geçen yeni kreatifi mevcut reklam setinde **etkinleştirme** (haftada en fazla 2, bütçe değişmeden); **bütçe artırma yalnızca bölüm 7b kurallarıyla**.
 - Site: dönüşüm, hız, SEO, metin, ölçüm ve hata düzeltmeleri → test (`ux-test-uzmani`) + Kalite Kontrol + tek commit + raporda geri alma komutu ile **canlıya çıkar**. Bozulursa hemen `git revert`.
 - Depo temizliği (git geçmişinden geri alınabildiği için).
 - Bayi adayı araştırması, teklif/doküman taslakları, Ümit'in kopyalayacağı müşteri cevap taslakları.
 
-🟡 **Ümit'in tek kelimelik "onay"ını bekle** — bunları tek mesajda, numaralı topla (sabah Instagram mesajı ve akşam reklam raporundaki "ONAY BEKLİYOR"); Ümit "onay 1 3" gibi cevap verir:
-- **Bütçe ve para:** reklam bütçesi artırma, yeni harcama başlatan kampanya, günlük tavanı değiştirme, Meta faturası/kartla ödeme (tutar + kart), sitede **fiyat** değişikliği, ücretli araç/abonelik.
-- **Herkese açık yeni yayın:** Instagram/Facebook paylaşımı ve yeni reklamın **etkinleştirilmesi**. Gerekçe: marka adına herkese konuşan içerik; 27 Kasım'da eski fiyatlı gönderi, 29 Kasım'da gece 03:00 gönderisi yaşandı. Ofis her şeyi hazır eder, Ümit sadece "onay" yazar. (Windsor `confirmation_token`'ı yalnızca bu onaydan sonra kullan.)
-- Ödeme (iyzico), kargo entegrasyonu (Basit Kargo), `KAPIDA_ODEME` / `MIN_SEPET` ayarlarına dokunan kod.
+🟡 **Ümit'in tek kelimelik "onay"ını bekle** — numaralı tek mesajda topla (akşam reklam raporundaki "ONAY BEKLİYOR"); Ümit "onay 1 3" gibi cevap verir:
+- Bölüm 7b sınırlarını aşan her bütçe işi (mutlak tavanın üstü, kuralı tutmayan artış, yeni kampanya türü/kanal).
+- Para ödeme: Meta faturası/kartla ödeme (tutar + kart), ücretli araç/abonelik.
+- Sitede **fiyat** değişikliği; ödeme (iyzico), kargo entegrasyonu (Basit Kargo), `KAPIDA_ODEME` / `MIN_SEPET` ayarlarına dokunan kod.
 
 🔴 **Asla:**
 - Müşteriye, bayiye veya herhangi birine Ümit adına mesaj/yorum/e-posta göndermek (taslak hazırla; Ümit isterse kendisi gönderir). Toplu/istenmeyen mesaj yok.
@@ -191,7 +192,7 @@ Birim maliyetler (Finans için): leblebi kurabiyesi 200 gr paket 30 TL — işç
 - Reklam hesabı **1165076078575272**, İşletme portföyü "Pastacı YUNUS" **722254998118047**, Facebook Sayfası **579591202069617**, Instagram **17841406745480456** (@kurabiyes), Pixel **1033184749133790**.
 - Erişim: Windsor.ai for Paid Media (connector `facebook`) — Emre Yıldırım Facebook profili üzerinden. "Emre Yıldırım" 72013664 hesabını yok say. Bağlantı koparsa Windsor'da Facebook bağlantısı Emre Yıldırım profiliyle yenilenmeli.
 - Bütçeler **kuruş** cinsinden (100000 = 1.000 TL). Windsor deneme planında `force_refresh` yok; yeni veri için tarih aralığını değiştirmek işe yarayabilir.
-- **Günlük toplam bütçe tavanı: 1.650 TL** (1.500 ana + 150 WhatsApp sipariş testi).
+- **Günlük toplam bütçe tavanı:** güncel değer `ofis/butce-tavani.md`'de (30 Kasım: 1.650 TL = 1.500 ana + 150 WhatsApp testi). Artırma yalnızca bölüm 7b ile.
 - **Meta vergisi:** Panelde görünen harcamanın üstüne %5 "ücret" (dijital hizmet vergisi yansıtması) ve bunun üstüne %20 KDV eklenir → **gerçek maliyet = panel harcaması × 1,26** (ör. 1.000 TL → kartta 1.259,86 TL). Tüm raporlarda harcamayı, satış başı maliyeti (CPA) ve ROAS'ı **vergili (×1,26)** göster; panel rakamını parantezde ver.
 - Kârlılık kuralları (VERGİLİ CPA ile; 30 Kasım 2026'da 11–29 Kasım gerçek verisine göre güncellendi):
   - Sipariş başı reklam öncesi katkı ≈ 380 TL (ort. sepet 807 + kapıda ücreti − ürün maliyeti ~291 − gerçek kargo ~137 − iyzico ~%3) → **başabaş vergili CPA ≈ 380 TL**.
@@ -215,6 +216,17 @@ Aktif setup (28 Kasım 2026; güncelini veriden oku):
 
 Bilinen performans (30 gün, Kasım): ~11.980 TL harcama, 59 satış, ROAS 3,5. Alıcılar ağırlıkla 45+ erkek ve 25-34 erkek; en iyi yerleşim Reels. 18-24 yaş ve Audience Network satış getirmiyor.
 
+## 7b. BÜTÇE BÜYÜTME KURALI (Ümit'in 30 Kasım yetkisi — "yavaş yavaş, kâr arttıkça")
+
+Bütçe sadece **kâr kanıtlanınca** ve **küçük adımlarla** artar. Hepsi vergili (×1,26) rakamlarla:
+1. **Tavan:** Günlük toplam bütçe tavanı (panel) `ofis/butce-tavani.md`'de yazar; başlangıç **1.650 TL**. Tavanı sadece pazartesi yönetim kurulu, **önceki haftanın net kârı bir önceki haftadan yüksekse** en fazla **%10** artırır. **Mutlak sınır 2.500 TL/gün** — üstü her zaman Ümit onayı.
+2. **Kampanya artırma şartları (hepsi birden):** son 7 günde ≥ 5 satın alma · son 7 gün vergili CPA ≤ 225 TL · son 3 gün vergili CPA ≤ 290 TL · Gmail site siparişleri Meta'yı doğruluyor (fark ≤ %30) · frekans < 2,5.
+3. **Adım:** bir kampanyanın günlük bütçesi en fazla **+%15**, aynı kampanyaya en fazla **3 günde bir**. Toplam tavanı asla aşma.
+4. **Otomatik geri dönüş:** artıştan sonraki 3 günde vergili CPA > 290 TL olursa bütçe bir önceki değere indirilir.
+5. **Yeni test:** tavan içinde, haftada en fazla 1 yeni test, ≤ 150 TL/gün, test kuralıyla (panel 500 TL, satış yoksa kapat).
+6. Her artış: `ofis/karar-defteri.md`'ye ve günün raporuna — ID, eski → yeni, şartların rakamları, geri alma yolu.
+7. Kart bakiyesi/ödeme sorunu, veri eksikliği ya da kararsızlık varsa **artırma yapma**.
+
 ## 8. Diğer bağlantılar ve yöntemler
 
 - **Instagram/Facebook organik:** Windsor.ai for Social Media (connector `instagram`, hesap 17841406745480456). Gönderi silme izni yok (instagram_manage_contents) — silme gerekirse Ümit'e sor.
@@ -223,7 +235,7 @@ Bilinen performans (30 gün, Kasım): ~11.980 TL harcama, 59 satış, ROAS 3,5. 
 - **Google Flow** (umitkurabiyes@gmail.com, PRO): ürün etiketine yaklaşan videolarda yazıyı bozuyor; en iyi sonuç gerçek telefon fotoğrafı + sadece kamera/ışık/buhar hareketi. Bulut tarayıcıdan görsel üretimi bot korumasına takıldı → Ümit'in kendi Chrome'u (Claude in Chrome) ile denenmeli.
 - **Görseli/videoyu herkese açık URL yapmak:** dosyayı `gecici/` klasörüne koy → commit + push → ~75 sn bekle → `https://kurabiyes.com/gecici/DOSYA` → iş bitince dosyayı sil, commit + push.
 - **Site ayarları:** `KAPIDA_ODEME = { aktif: true, ucret: 50 }` ve `MIN_SEPET = 500` hem index.html'de hem `netlify/functions/lib/ortak.js`'de aynı olmalı. Basit Kargo ortam değişkenleri Netlify'da (BASITKARGO_TOKEN, BASITKARGO_ADDRESS_ID, BASITKARGO_BRAND_ID, BASITKARGO_HANDLER) — değerleri asla dosyaya yazma.
-- **Commit mesajları** şu satırla biter: `Co-Authored-By: Claude <noreply@anthropic.com>`
+- **Commit mesajları** şu satırla biter: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 
 ## 9. İletişim numaraları
 
@@ -236,7 +248,7 @@ Bilinen performans (30 gün, Kasım): ~11.980 TL harcama, 59 satış, ROAS 3,5. 
 | Görev | Saat (İstanbul) | Ne yapar |
 |---|---|---|
 | Kurabiye's – Günlük satış ve kargo raporu | 08:27 | Gmail'den dünkü siparişler, ciro, brüt kâr, yarım kalan ödemeler, kargoya düşmeyenler (sadece okur) |
-| Kurabiye's – Günlük Instagram paylaşımı | 09:13 | 3 konsept ajanı → görsel → fiyat denetimi → Ümit'in "onay"ıyla paylaşım |
+| Kurabiye's – Günlük Instagram paylaşımı | 09:13 (planlanan: 11:47, onaysız ~12:00) | 3 konsept → 8/10 eleme → görsel → çift denetim → paylaşım |
 | Kurabiye's – Günlük reklam analisti | 17:47 | Kampanya raporu, kurala göre durdurma/bütçe düşürme, ONAY BEKLİYOR listesi, 🎬 KREATİF TALEBİ |
 
 Kreatif talebi gelirse GM beklemeden Kreatif Direktör + Prodüksiyon'u çalıştırır.
