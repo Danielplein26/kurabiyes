@@ -2,6 +2,7 @@
 
 Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstte.
 
+- **30.11.2026** · Ana kampanya 980 → 830 TL (−%15). Kopya son 3g vergili CPA 401 (8 satış/3.207 TL), Kapıda testi son 5g 145 (6 satış), Tepsiden Kapına 1 satış (kanıt değil). Kapıda +%15 (250 → 285) en erken 3 Ara (7b: 3 günde bir; bugün artırıldı). Aktif toplam 1.200 TL. Geri alma: ana bütçeyi 980'e çek · Ümit sordu, GM
 - **30.11.2026** · REKLAM TOPLANTISI (Performans, Büyüme, Hedef Kitle, Finans, Kreatif + Şeytanın Avukatı). Ümit'in 80 TL/sipariş hedefi: 4 haftada gerçekçi değil (gerçekçi 6 haftada ~120–130). Merdiven (vergili, Gmail siparişi bazlı): H1 1–7 Ara ≤ 230 · H2 ≤ 200 · H3 ≤ 170 · H4 ≤ 145 · Ocak ≤ 120 → 80 uzun hedef. Ana ölçüt haftalık net kâr (son 7g ≈ +8.250 TL). Kural: CPA bütçe keserek değil kreatif/hedefleme/sepet değeriyle düşürülür · GM
 - **30.11.2026** · DURDURULDU: TEST WhatsApp Sipariş (link) 120253706006610763 (376 TL vergili, sipariş bildirimi yok) ve BAYİLİK 120253692240100763 (590 TL vergili, site satışı yok, mesaj verisi yok) — Ümit 'kazandırmayanı kapat' talimatı. Toplam aktif bütçe 1.650 → 1.350. Geri alma: enable_campaign · Ümit talimatı
 - **30.11.2026** · Ana kampanya stop-loss: 1 Ara VE 2 Ara günlük vergili CPA > 380 ise 3 Ara'da 980 → 880 · GM
