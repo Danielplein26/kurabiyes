@@ -27,6 +27,17 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 | 23 | Yeni video testi (Tepsiden Kapına + Leblebi Tozu) okuma: 1 Ara ön, 3 Ara karar | Reklam Performans + Büyüme | 🔄 | 120 TL/gün, 29.11 açıldı |
 | 21 | Yılbaşı testini 7-8 Ara'da yeni hipotezle aç: kurumsal/toplu hediye, 36'lı koli, WhatsApp teklif | Büyüme + Reklam Kurulum | 🔲 | Aralık kargo takvimi gerekli |
 | 22 | Kapıda (K…) siparişlerin teslim/iade oranı | Sipariş & Kargo | 🔲 | Kapıda Ödeme testi ölçekleme kararı için |
+| 24 | **bu hafta kreatif** — Ana kampanyaya 10'lu/36'lı odaklı en fazla 2 yeni kreatif (8/10 eleme, mevcut set, bütçe sabit). Ölçüt: yeni kreatif vergili CPA ≤ 290; panel 500 TL'de 0 satış → kapat; "Kopya"ya dokunma. Yayın 2 Ara, ölçüm 9 Ara | Kreatif Direktör + Reklam Kurulum | 🔲 | Kurul 30.11 öncelik 1 (Çarşamba kreatif fabrikası) |
+| 25 | **bu hafta site** — Sepette TEK 5'li varken "10'luya geç: +440 TL, paket başı 99 TL" önerisi (fiyat değişmez, 2×5'liye indirim mesajı YOK). Önce son 4 haftada 1×/2×/3+ 5'li sepet dağılımı çıkarılır. Ölçüt: sipariş başı 10'lu adedi 0,12 → 0,20, ort. sepet 809 → 850 TL. Canlı 3 Ara, ölçüm 10 Ara | Site & Dönüşüm + UX Test + Finans | 🔲 | Kurul 30.11 öncelik 2; Şeytanın Avukatı "2×5'li → 10'lu 110 TL indirim" versiyonunu GEÇMEZ verdi |
+| 26 | Kurumsal yılbaşı seti + teklif şablonu + 10 aday (taslak, gönderilmez; taban = maliyet + kargo + %15; Yunus Usta adı yok; geçerlilik tarihi). Ölçüt: teklif 0 → ≥5 (Ümit gönderir), 18 Ara'ya kadar ≥1 kurumsal sipariş | Kurumsal Hediye + Teklif Hazırlayıcı | 🔲 | Kurul 30.11 öncelik 3 (Salı toptan görevi); min. adet/fiyat Ümit'ten |
+| 27 | Gmail–Meta günlük + kampanya bazlı sipariş eşlemesi → ofis/kpi.md | Ölçüm & Pixel + Veri Analisti | 🔲 | 7b kararları kayda dayansın (29 Kas CPA 525 sapması) |
+| 28 | 26 Kas tavan aşımı (panel 1.767 > 1.650) ve son 3 gün ort. 1.699 TL/gün nedeni | Bütçe Planlayıcı | 🔲 | 7 Ara tavan kararı öncesi |
+| 29 | Kapıda Ödeme testi 180 → 250 (30.11): 1–3 Ara vergili CPA > 290 olursa 180'e dön (7b.4) | Reklam Performans | 🔲 | Günlük reklam analisti izler |
+| 30 | Zamanlanmış görevler: kreatif fabrikası + reklam analisti prompt'una "bu hafta 2 kreatif çıktıysa üretme" kontrolü; yeni 5 göreve telefon bildirimi | Otomasyon Mühendisi | 🔲 | Öneri — görev değişikliği Ümit isterse |
+| 31 | Gönderi başına beğeni/yorum Windsor'da boş → ayrı alanlarla ER tablosu | Instagram Analitik | 🔲 | |
+| 32 | Kargo ve iyzico haftalık gerçek toplamları (137 TL / %3 tahmini yerine kayıt) | Finans + Kargo Optimizasyon | 🔲 | |
+| 33 | Haftalık sipariş çıkarım betiği (no bazlı tekilleştirme, müşteri bilgisi yok) | Sipariş & Kargo + Otomasyon | 🔲 | |
+| 34 | Yılbaşı son sipariş tarihi (öneri 29 Ara) kargo firmasından teyit; sonraki haftanın site işi banner | Sipariş & Kargo | 🔲 | sezon-takvimi.md |
 
 - (29.11 reklam analisti) Gerçek CPA = Meta harcama / Gmail site siparişi, günlük ofis/kpi.md'ye yazılsın; kurallar buna göre.
 - (29.11 büyüme) Breakdown'ı yaş × yerleşim kesişiminde çek; test bütçesini ≥10 satışa göre hesapla.

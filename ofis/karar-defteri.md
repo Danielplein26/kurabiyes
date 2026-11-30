@@ -2,6 +2,9 @@
 
 Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstte.
 
+- **30.11.2026** · YÖNETİM KURULU: Bütçe tavanı 1.650 TL'de kaldı (+%10 hakkı vardı: net kâr 2.026 → 8.308). Gerekçe: son 3 gün hesap vergili CPA 306 > 290, kart bakiyesi verisi yok, tavan 26 Kas'ta fiilen aşıldı (7b.7 "şüphede artırma"). 7 Ara'da 3g CPA ≤ 290 + kart bakiyesi + Gmail–Meta günlük eşleşme şartıyla tekrar bakılır · Bütçe Planlayıcı + Şeytanın Avukatı (Strateji 1.815 önerdi, reddedildi) · GM
+- **30.11.2026** · Haftanın 3 önceliği: (1) 10'lu/36'lı odaklı ≤2 kreatif, (2) sepette tek 5'li → 10'lu önerisi (fiyat değişmez), (3) kurumsal yılbaşı teklif paketi taslağı. "2×5'li yerine 10'lu, 110 TL az öde" önerisi kâr kaybı (sipariş başı −110 TL) nedeniyle reddedildi · Strateji + Şeytanın Avukatı · GM
+- **30.11.2026** · Geçen haftanın kararları: 26.11 kaybedenleri durdurma ve ödeme ekranı TUTTU (CPA 268 → 227, kart tamamlama %62,5 → %70); Yılbaşı testi durdurma doğru; geri alınacak değişiklik yok · Strateji Direktörü · GM
 - **30.11.2026** · Ana kampanya 1.050 → 980 TL; TEST Kapıda Ödeme (adset 120253677103870763) 180 → 250 TL; günlük toplam 1.650 · Ümit
 - **30.11.2026** · Ana adset 120253509449880763: Audience Network çıkarıldı, yaş alt sınırı sert 25 (18-24 ve AN 7 günde ~160 TL, 0 satış) · Ümit
 - **30.11.2026** · "TEST 45+ IG Reels & Hikâye" 120253730123270763 / adset 120253730225410763 / reklam 120253730272150763 DURDURULMUŞ kuruldu, 100 TL; açılırsa ana 980 → 880 · Ümit (açılış ayrıca onaylanacak)
