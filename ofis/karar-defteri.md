@@ -40,3 +40,11 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - **26.11.2026** · Sivri Kurabiye, Mermi Hook, Kaçak Final reklamları ve 11.11 kampanyası durduruldu; ana kampanya 1.500 → 1.150 TL; T1 (200 TL) ve T2 (150 TL) testleri açıldı · Ümit
 - **26.11.2026** · Ödeme ekranı: kapıda ödeme varsayılan, e-posta isteğe bağlı, kapıda ücret sepette görünür, mobil sabit buton · Ümit
 - **26.11.2026** · Taksit kaldırıldı (tek çekim); kapıda ödemeye kart seçeneği eklendi · Ümit
+
+## 30.11.2026 22:20 — "Kahvehane Jürisi" satış reklamı hazır (Flow, konuşmalı)
+- Dosya: ofis/varliklar/Kahvehane_Jurisi_9x16.mp4 (23,7 sn, -16,4 LUFS). Setup: ofis/araclar/kahvehane_setup.py; kaynak klipler ofis/cekim/flow/satis-reklami/.
+- Ses: 6 replik ElevenLabs transkriptiyle birebir doğrulandı (tur). Kurabiyeler Flow'a gerçek kurabiye fotoğrafı (R1) verilerek üretildi; gerçek tepsi fotoğrafıyla aynı oluklu koni (sekil_kiyas.jpg). Açılış + 9,3–10,7 sn gerçek tepsi insert.
+- Denetim: Hukuk GEÇER (+50 TL eklendi, kurgu/AI notu), Marka GEÇTİ, KK GEÇTİ, ŞA 2. tur 8,5 (şartlı; kalan: eldeki ısırık parçası, K2→K3 kadraj sıçraması). ŞA'nın 9 çıtasının altında → Ümit izlemeden reklama yüklenmez.
+- Birincil metin: "Çay yanında: bir koli kahveye, bir de eve. Eskişehir leblebi kurabiyesi, 1986'dan beri aynı tarif. 10'lu paket 990 TL · 36'lı koli 2.345 TL · Kargo dahil · Kapıda ödeme +50 TL. (Kurgu skeç; sahneler yapay zekâ ile üretildi.)" Başlık: "Kapıda öde, içi rahat olsun". Meta AI bilgi etiketi açılacak.
+- Başarı ölçütü (yayına girerse): 7 günde ≥5 satış, vergili CPA ≤225 TL; 3 gün üst üste >380 TL → kapat; panel 500 TL'de satış yoksa kapat.
+- DERS: KK/Marka şekil kontrolünü kutu fotoğrafıyla değil gerçek tepsi/yakın plan fotoğrafla yapsın. Flow isteminde "ısırılmış kurabiye elde yakın görünmesin".
