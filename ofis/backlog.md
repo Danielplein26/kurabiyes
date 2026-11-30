@@ -49,3 +49,7 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (30.11) Ağ izni: cdninstagram.com + elevenlabsusercontent.com olmadan video indirilemiyor/kontrol edilemiyor.
 - (30.11) Windsor il kırılımında satın alma dönmüyor; Gmail'den il sayımı (kişisel veri yazmadan).
 - (30.11) Basit Kargo 'oluşturulamadı (500)' — 51 sipariş elle girildi; kök neden.
+
+- (30.11 ŞA) POV şablonuyla 2. kısa versiyon; 7 gün karşılaştır. Önce Instagram Analitik'ten son 5 Reels gönderilme+kaydetme ortalaması (ölçüt referansı yok).
+- (30.11 KK/Marka) Denetim scripti: LUFS ölçümü + "kaynak dosya / karar defteri satırı" zorunlu alanı + yüz-balon çakışma kontrolü.
+- (30.11) Flow'da dosya yükleme: "Medya yükle" yerel seçici açıyor; ürün görseli zaten Flow'a verilmiyor, gerekirse input yakalama yöntemi var.
