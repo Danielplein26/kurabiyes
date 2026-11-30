@@ -2,6 +2,7 @@
 
 Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstte.
 
+- **30.11.2026** · Instagram 11:56: "Hediye listende 10 isim mi var?" (10'lu 990 TL, yılbaşı/kurumsal açısı) paylaşıldı — https://www.instagram.com/p/DgXBoNBiPDT/ . 3 konsept: duygu 7–7,5, eğlence 6–6,5, satış 7 → düzeltmeyle B2 8/8. Ölçüt: 7 günde kaydetme ≥ 10 ve erişim > 230 (tek görsel ortalaması 100–230); tutarsa açı 36'lı/kurumsal Reels'e taşınır · Kreatif Direktör + Şeytanın Avukatı + çift anahtar · GM
 - **30.11.2026** · YÖNETİM KURULU: Bütçe tavanı 1.650 TL'de kaldı (+%10 hakkı vardı: net kâr 2.026 → 8.308). Gerekçe: son 3 gün hesap vergili CPA 306 > 290, kart bakiyesi verisi yok, tavan 26 Kas'ta fiilen aşıldı (7b.7 "şüphede artırma"). 7 Ara'da 3g CPA ≤ 290 + kart bakiyesi + Gmail–Meta günlük eşleşme şartıyla tekrar bakılır · Bütçe Planlayıcı + Şeytanın Avukatı (Strateji 1.815 önerdi, reddedildi) · GM
 - **30.11.2026** · Haftanın 3 önceliği: (1) 10'lu/36'lı odaklı ≤2 kreatif, (2) sepette tek 5'li → 10'lu önerisi (fiyat değişmez), (3) kurumsal yılbaşı teklif paketi taslağı. "2×5'li yerine 10'lu, 110 TL az öde" önerisi kâr kaybı (sipariş başı −110 TL) nedeniyle reddedildi · Strateji + Şeytanın Avukatı · GM
 - **30.11.2026** · Geçen haftanın kararları: 26.11 kaybedenleri durdurma ve ödeme ekranı TUTTU (CPA 268 → 227, kart tamamlama %62,5 → %70); Yılbaşı testi durdurma doğru; geri alınacak değişiklik yok · Strateji Direktörü · GM
