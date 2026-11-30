@@ -2,6 +2,9 @@
 
 Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstte.
 
+- **30.11.2026** · Ana kampanya 1.050 → 980 TL; TEST Kapıda Ödeme (adset 120253677103870763) 180 → 250 TL; günlük toplam 1.650 · Ümit
+- **30.11.2026** · Ana adset 120253509449880763: Audience Network çıkarıldı, yaş alt sınırı sert 25 (18-24 ve AN 7 günde ~160 TL, 0 satış) · Ümit
+- **30.11.2026** · "TEST 45+ IG Reels & Hikâye" 120253730123270763 / adset 120253730225410763 / reklam 120253730272150763 DURDURULMUŞ kuruldu, 100 TL; açılırsa ana 980 → 880 · Ümit (açılış ayrıca onaylanacak)
 - **29.11.2026** · "Çay Soğumadan – Video" (120253690149750763) durduruldu: 147 TL, 0 satış, 3 gün CPA>300 kuralı (otomatik, reklam analisti) · kural
 - **29.11.2026** · ACİL TOPLANTI (17:20): Performans + Büyüme + Sipariş + Site. Sonuç: acil durum değil. 17:15e kadar 4 sipariş / 4.641 TL (geçen Pazar aynı saat 5 / 3.938); satış kampanyaları ROAS 4,0; CPM düştü; site kodu sağlam. Zayıf nokta ödeme başlat→satın alma (%56→%18). Karar: bu akşam reklama dokunulmaz; 30.11 tam gün verisiyle tekrar okunur; ana sete 2 yedek reklam DURDURULMUŞ hazırlanacak (tek reklam bağımlılığı %98) · GM
 - **29.11.2026** · Yeni test kampanyası 120253719649520763 / adset 120253719652900763 (120 TL, ABO, FB+IG, 25-55, Advantage+ kapalı) + 2 video reklam (120253719670500763 Tepsiden Kapına, 120253719675010763 Leblebi Tozu Nesli) kuruldu ve 29.11 ~12:00 Ümit onayıyla AÇILDI. Karar: 3 Ara ön okuma; reklam başı 500 TL ve 0 satışsa kapat, CPA ≤ 230 TL ise devam · Ümit
