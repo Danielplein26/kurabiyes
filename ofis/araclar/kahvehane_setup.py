@@ -49,7 +49,7 @@ def main(k1, k2, k3, out, *zam):
           f"[v0][2:v]overlay=0:0:enable='between(t,3,10)'[v1];"
           f"[v1][3:v]overlay=0:0:enable='between(t,5,10)'[v2];"
           f"[v2][4:v]overlay=0:0:enable='between(t,{T0+0.3},{T0+d3})'[v]")
-    tepsi2 = os.path.join(SR, "T3_tepsi_mobil_9x16.jpg"); c0, c1 = d1 + 3.0, d1 + 4.4  # "Bu..." ile "leblebi mi bu?" arası gerçek tepsi insert
+    tepsi2 = os.path.join(SR, "T3_tepsi_mobil_9x16.jpg"); c0, c1 = d1 - 1.25, d1  # "Bir tadına bak" sonrası gerçek tepsi yakın planı (tadım anı)
     fc = fc.replace("[v2][4:v]", f"[5:v]scale={W*2}:{H*2},zoompan=z='1.05+0.0012*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int((c1-c0)*FPS)+2}:s={W}x{H}:fps={FPS},setsar=1,setpts=PTS+{c0}/TB[cw];[v2][cw]overlay=0:0:enable='between(t,{c0},{c1})':eof_action=pass[v2b];[v2b][4:v]")
     ana = os.path.join(t, "ana.mp4")
     run(["ffmpeg", "-y", "-i", govde, "-i", tepsi,

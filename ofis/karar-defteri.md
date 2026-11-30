@@ -41,6 +41,12 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - **26.11.2026** · Ödeme ekranı: kapıda ödeme varsayılan, e-posta isteğe bağlı, kapıda ücret sepette görünür, mobil sabit buton · Ümit
 - **26.11.2026** · Taksit kaldırıldı (tek çekim); kapıda ödemeye kart seçeneği eklendi · Ümit
 
+
+## 01.12.2026 01:40 — Kahvehane Jürisi v2: Flow kurabiye çizmiyor
+- Ümit (01.12): "kurabiyelerin şekillerinin içinden geçmiş". Haklı: Flow'un çizdiği kurabiyeler soluk, pürüzsüz, büyük, soğan biçimliydi. KK/Marka ilk turda bunu yakalamıştı; GM tepsi fotoğrafına bakıp itirazı yanlışlıkla reddetti.
+- Çözüm: tabak başlangıç karesinden silindi (seedream 5.5 edit, 9:16), 3 klip yeniden çekildi (K1b/K2b/K3b), Flow'a "no cookies, no food, hands empty" verildi. Ekrandaki TÜM kurabiyeler gerçek tepsi fotoğrafı (açılış + "Bir tadına bak" sonrası insert). K2→K3 kadraj sıçraması da kalktı. 6 replik transkriptle birebir doğrulandı.
+- KURAL: Flow/yapay zekâ videolarında kurabiye üretilmez; ürün sadece gerçek fotoğraf/video insert ile gösterilir. KK'nın şekil itirazı GM tarafından tek kişilik bakışla reddedilmez.
+
 ## 30.11.2026 22:20 — "Kahvehane Jürisi" satış reklamı hazır (Flow, konuşmalı)
 - Dosya: ofis/varliklar/Kahvehane_Jurisi_9x16.mp4 (23,7 sn, -16,4 LUFS). Setup: ofis/araclar/kahvehane_setup.py; kaynak klipler ofis/cekim/flow/satis-reklami/.
 - Ses: 6 replik ElevenLabs transkriptiyle birebir doğrulandı (tur). Kurabiyeler Flow'a gerçek kurabiye fotoğrafı (R1) verilerek üretildi; gerçek tepsi fotoğrafıyla aynı oluklu koni (sekil_kiyas.jpg). Açılış + 9,3–10,7 sn gerçek tepsi insert.
