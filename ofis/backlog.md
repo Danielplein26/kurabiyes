@@ -42,3 +42,10 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (29.11 reklam analisti) Gerçek CPA = Meta harcama / Gmail site siparişi, günlük ofis/kpi.md'ye yazılsın; kurallar buna göre.
 - (29.11 büyüme) Breakdown'ı yaş × yerleşim kesişiminde çek; test bütçesini ≥10 satışa göre hesapla.
 - (29.11) Ana kampanyada harcamanın %93'ü tek reklamda (Kopya) → yeni kreatif şart.
+
+- (30.11 toplantı) Kapıda siparişlerin teslim/iade durumunu günlük işleyen tablo (CPA'yı teslim edilen siparişe bağla) — ŞA en büyük risk dedi.
+- (30.11) Ödeme başlat→satın alma %48 (önceki hafta %67): kart adımlarına olay ölçümü (iyzico koduna dokunuyorsa 🟡 onay).
+- (30.11) K2 'paket başı 99 / koli paket başı 65' diliyle yeniden yaz, yeniden puanla; 36'lı fotoğraf kırpımı için Ümit onayı + Marka Bekçisi.
+- (30.11) Ağ izni: cdninstagram.com + elevenlabsusercontent.com olmadan video indirilemiyor/kontrol edilemiyor.
+- (30.11) Windsor il kırılımında satın alma dönmüyor; Gmail'den il sayımı (kişisel veri yazmadan).
+- (30.11) Basit Kargo 'oluşturulamadı (500)' — 51 sipariş elle girildi; kök neden.
