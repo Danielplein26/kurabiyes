@@ -53,3 +53,9 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (30.11 ŞA) POV şablonuyla 2. kısa versiyon; 7 gün karşılaştır. Önce Instagram Analitik'ten son 5 Reels gönderilme+kaydetme ortalaması (ölçüt referansı yok).
 - (30.11 KK/Marka) Denetim scripti: LUFS ölçümü + "kaynak dosya / karar defteri satırı" zorunlu alanı + yüz-balon çakışma kontrolü.
 - (30.11) Flow'da dosya yükleme: "Medya yükle" yerel seçici açıyor; ürün görseli zaten Flow'a verilmiyor, gerekirse input yakalama yöntemi var.
+
+- (01.12 kapanış) Gmail sipariş ayrıştırma betiği (gece, sipariş no tekilleştirme, teyitli/yarım, birim fiyat tarihçesi) → aylık/haftalık kapanış elle aktarım olmadan. Kasım'da 8 küçük thread elle aktarıldı.
+- (01.12 kapanış) Her ay 1'inde Meta günlük×kampanya CSV'si ofis/veri/AAAA-AA-meta-gunluk-kampanya.csv olarak arşivlenir (Windsor 30 gün sınırı).
+- (01.12 kapanış) Kargo + kapıda kesinti gerçek panel toplamı (Basit Kargo + Geliver) aylık çekilsin; 137/30 TL varsayımları yerine.
+- (01.12 kapanış) Kart yarım oranı %37,9 (13 gerçek yarım müşteri, 14.769 TL) — ödeme adımı ölçümü (iyzico kodu 🟡).
+- (01.12 rakip) Rakiplerin 500 gr–1 kg çoklu paket fiyatı + Meta Reklam Kütüphanesi taraması; met helvası rakip fiyatı veri yok.
