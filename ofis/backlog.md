@@ -59,3 +59,8 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (01.12 kapanış) Kargo + kapıda kesinti gerçek panel toplamı (Basit Kargo + Geliver) aylık çekilsin; 137/30 TL varsayımları yerine.
 - (01.12 kapanış) Kart yarım oranı %37,9 (13 gerçek yarım müşteri, 14.769 TL) — ödeme adımı ölçümü (iyzico kodu 🟡).
 - (01.12 rakip) Rakiplerin 500 gr–1 kg çoklu paket fiyatı + Meta Reklam Kütüphanesi taraması; met helvası rakip fiyatı veri yok.
+- (01.12 toptan) Puanı ≤6 olan 5 gross zincirin resmi site, şube sayısı ve tedarikçi başvuru sayfasını teyit et; taslaklar yalnız doğrulanmış firmalara.
+- (01.12 kurumsal) Basit Kargo panelinde 10'lu ve 36'lı koli gerçek desi/ücret (tek adres + 20 koli toplu); 36'lı için 245/249 tek değere hizala (ofis/veri/sabitler.json önerisi).
+- (01.12 toptan) Ümit toptan fiyat/koli içi adet/raf ömrü/numune verince teklif hesaplayıcı (ürün × adet → tutar) Python ile.
+- (01.12 pazaryeri) Trendyol satıcı paneli: ilan sahipliği, anlaşma komisyonu, hakediş vadesi, son 30 gün sipariş (müşteri bilgisi kapalı ekran görüntüsü).
+- (01.12 güvenlik) Push öncesi tarama scripti (05xx, e-posta, token kalıbı, gecici/) — elle taramaya bağlılığı kaldır.
