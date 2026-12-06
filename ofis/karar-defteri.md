@@ -64,3 +64,10 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Birincil metin: "Çay yanında: bir koli kahveye, bir de eve. Eskişehir leblebi kurabiyesi, 1986'dan beri aynı tarif. 10'lu paket 990 TL · 36'lı koli 2.345 TL · Kargo dahil · Kapıda ödeme +50 TL. (Kurgu skeç; sahneler yapay zekâ ile üretildi.)" Başlık: "Kapıda öde, içi rahat olsun". Meta AI bilgi etiketi açılacak.
 - Başarı ölçütü (yayına girerse): 7 günde ≥5 satış, vergili CPA ≤225 TL; 3 gün üst üste >380 TL → kapat; panel 500 TL'de satış yoksa kapat.
 - DERS: KK/Marka şekil kontrolünü kutu fotoğrafıyla değil gerçek tepsi/yakın plan fotoğrafla yapsın. Flow isteminde "ısırılmış kurabiye elde yakın görünmesin".
+
+## 06.12.2026 11:56 — Instagram: "Bir tane dediğin" (onaysız günlük paylaşım)
+- Gönderi: https://www.instagram.com/p/DgmecD0kXy5/ (media 17881352016651122). Görsel: urun-10lu-paket.webp + "Pazar 10.55 'Bir tane yiyip kalkacağım.' / 11.40 'Sipariş verildi: 10'lu paket.' 990 TL · kargo dahil".
+- Puanlar: Duygu "Kasıtlı Aynılık" KD 8 / ŞA 7 (elendi); Satış "Misafire hazır dolap" KD 7 / ŞA 6,5 (elendi); Meme "Bir tane dediğin" revize KD 8,5 / ŞA 8,5 (seçildi — ŞA'nın görsel-yazı mantık itirazı alt satır "Sipariş verildi" yapılarak çözüldü).
+- Denetim: Fiyat (haiku) UYUŞUYOR · KK GEÇTİ · Yazım GEÇTİ · Marka ilk tur KALDI (gerçek foto/etiket şüphesi) → kaynak dosya + 29.11 karar kanıtıyla GEÇTİ.
+- Ölçüt (7 gün): yorum ≥ 1 Aralık anketinin yorum sayısı; kaydetme ≥ 6. Tutarsa "önce/sonra saat" formatı 36'lı koli için seri yapılır.
+- Not: Marka bekçisi etiket başlığının 800 px'te "LEBLERİ" gibi okunduğunu not etti — gerçek ambalaj; Ümit bir kez baksın.
