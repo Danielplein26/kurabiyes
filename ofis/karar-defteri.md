@@ -72,3 +72,8 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Denetim: Fiyat (haiku) UYUŞUYOR · KK GEÇTİ · Yazım GEÇTİ · Marka ilk tur KALDI (gerçek foto/etiket şüphesi) → kaynak dosya + 29.11 karar kanıtıyla GEÇTİ.
 - Ölçüt (7 gün): yorum ≥ 1 Aralık anketinin yorum sayısı; kaydetme ≥ 6. Tutarsa "önce/sonra saat" formatı 36'lı koli için seri yapılır.
 - Not: Marka bekçisi etiket başlığının 800 px'te "LEBLERİ" gibi okunduğunu not etti — gerçek ambalaj; Ümit bir kez baksın.
+
+## 07.12.2026 11:47 — Instagram: paylaşım YOK (4b)
+- 3 konsept: Duygu "40 Yıllık Sıra" (hero.webp) KD 8 / ŞA 8 → 1 Aralık gönderisinin (tepsi + 40 yıl + 10'lu 990) tekrarı ve "1986 tarifiyle" yasak iddiası fark edilince yeniden puan KD 6 / ŞA 5,5 → elendi. Satış "Fiş" KD 7 / ŞA 7 (fiyat-hesap/hediye tekrarı) elendi. Eğlence "Aralık Modu" KD 3 / ŞA 4 (galeri-1 yapay görünümlü) elendi.
+- Görsel üretildi, fiyat/KK/yazım GEÇTİ; marka KALDI (10'lu kart mühür — 29.11 Ümit kararıyla çözülebilirdi) ama konsept 8 altı → paylaşılmadı.
+- Ders (süreç): Konsept yazarlarına son 14 gönderinin görsel+açı listesi ve karar defteri metin yasakları ("1986 tarifi" yok, "40 yıllık emek" var; galeri-*.webp yapay görünümlü, kullanılmaz) puanlamadan ÖNCE verilecek.
