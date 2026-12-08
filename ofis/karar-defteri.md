@@ -80,7 +80,7 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Ders (süreç): Konsept yazarlarına son 14 gönderinin görsel+açı listesi ve karar defteri metin yasakları ("1986 tarifi" yok, "40 yıllık emek" var; galeri-*.webp yapay görünümlü, kullanılmaz) puanlamadan ÖNCE verilecek.
 
 ## 08.12.2026 12:01 — Instagram: "En Üst Raf" (onaysız günlük paylaşım)
-- Gönderi: media 17962822638267712 (bağlantı Windsor'a düşünce eklenir). Görsel: katalog-kare/p10.jpg (beyaz tuval) + "Çoğumuzun evinde 10 paket gelirdi. / 9’u misafire, 1’i en üst rafa." Açıklama: dolapta saklanan kurabiye anısı + "Sizin evde nerede saklanırdı?" + 10'lu 990 TL kargo dahil.
+- Gönderi: https://www.instagram.com/p/DgroonIDp8E/ (media 17962822638267712). Görsel: katalog-kare/p10.jpg (beyaz tuval) + "Çoğumuzun evinde 10 paket gelirdi. / 9’u misafire, 1’i en üst rafa." Açıklama: dolapta saklanan kurabiye anısı + "Sizin evde nerede saklanırdı?" + 10'lu 990 TL kargo dahil.
 - 1. tur: Duygu "En Üst Raf" KD 7 / ŞA 7,5; Satış "Ofis Mutfağı" KD 6 / ŞA 6 (30.11 kurumsal tekrarı, Salı'ya "Pazartesi"); Eğlence "Demlik Mahkemesi" KD 7 / ŞA 7,5 (fotoda çay yok). Hiçbiri 8 değildi.
 - 2. tur (revize A'): KD 8 · ŞA 7,5 → ŞA'nın şartı ("Bizim evde" uydurma anı yerine "Çoğumuzun evinde") uygulandı = 8. ŞA'nın 06.12 "gizli bir tane" teması uyarısı için "kimse görmedi" cümlesi açıklamadan çıkarıldı.
 - Denetim: Fiyat (haiku) UYUŞUYOR · KK GEÇTİ · Marka GEÇTİ · Yazım ilk tur KALDI (zaman uyumu: "çekilirdi, açılırdı") → düzeltildi.
