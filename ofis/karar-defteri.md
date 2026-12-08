@@ -78,3 +78,12 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - 3 konsept: Duygu "40 Yıllık Sıra" (hero.webp) KD 8 / ŞA 8 → 1 Aralık gönderisinin (tepsi + 40 yıl + 10'lu 990) tekrarı ve "1986 tarifiyle" yasak iddiası fark edilince yeniden puan KD 6 / ŞA 5,5 → elendi. Satış "Fiş" KD 7 / ŞA 7 (fiyat-hesap/hediye tekrarı) elendi. Eğlence "Aralık Modu" KD 3 / ŞA 4 (galeri-1 yapay görünümlü) elendi.
 - Görsel üretildi, fiyat/KK/yazım GEÇTİ; marka KALDI (10'lu kart mühür — 29.11 Ümit kararıyla çözülebilirdi) ama konsept 8 altı → paylaşılmadı.
 - Ders (süreç): Konsept yazarlarına son 14 gönderinin görsel+açı listesi ve karar defteri metin yasakları ("1986 tarifi" yok, "40 yıllık emek" var; galeri-*.webp yapay görünümlü, kullanılmaz) puanlamadan ÖNCE verilecek.
+
+## 08.12.2026 12:01 — Instagram: "En Üst Raf" (onaysız günlük paylaşım)
+- Gönderi: media 17962822638267712 (bağlantı Windsor'a düşünce eklenir). Görsel: katalog-kare/p10.jpg (beyaz tuval) + "Çoğumuzun evinde 10 paket gelirdi. / 9’u misafire, 1’i en üst rafa." Açıklama: dolapta saklanan kurabiye anısı + "Sizin evde nerede saklanırdı?" + 10'lu 990 TL kargo dahil.
+- 1. tur: Duygu "En Üst Raf" KD 7 / ŞA 7,5; Satış "Ofis Mutfağı" KD 6 / ŞA 6 (30.11 kurumsal tekrarı, Salı'ya "Pazartesi"); Eğlence "Demlik Mahkemesi" KD 7 / ŞA 7,5 (fotoda çay yok). Hiçbiri 8 değildi.
+- 2. tur (revize A'): KD 8 · ŞA 7,5 → ŞA'nın şartı ("Bizim evde" uydurma anı yerine "Çoğumuzun evinde") uygulandı = 8. ŞA'nın 06.12 "gizli bir tane" teması uyarısı için "kimse görmedi" cümlesi açıklamadan çıkarıldı.
+- Denetim: Fiyat (haiku) UYUŞUYOR · KK GEÇTİ · Marka GEÇTİ · Yazım ilk tur KALDI (zaman uyumu: "çekilirdi, açılırdı") → düzeltildi.
+- Ölçüt (7 gün, 15.12): yorum ≥ 3 ve kaydetme ≥ 5. Tutarsa gelen cevaplarla anonim "Sizin raflarınız" carousel'i.
+- Ders: Konsept yazarlarına "metindeki mekân/gün/nesne görselde var mı" kontrolü verilecek; p10 yığın fotoğrafı son 8 günde 2. kez kullanıldı → beyaz fonlu tek ürün kırpma kütüphanesi (p5, mh-*, kestane-*) backlog'a.
+- Not: Bu bulut ortamından kurabiyes.com'a erişim proxy'de kapalı (403); gecici/ URL'si önceden doğrulanamadı, Instagram yayını başarılı olduğu için dosya erişilebilirdi.
