@@ -114,3 +114,53 @@ Not: 100 koli kademesi kaldırılırsa en ince marj %33,2 (20 koli) olur; hepsi 
 - Site siparişi (CLAUDE.md §7): reklam öncesi katkı ≈ 380 TL, vergili CPA ≈ 246 TL → net ≈ 134–135 TL/sipariş.
 - Kurumsal: reklam maliyeti **yok** (satış Ümit'in taslak teklifi/WhatsApp ile; Meta ×1,26 vergisi geçerli değil). Net katkı = tablodaki kâr: A 20 adet 472 TL (havale) / 443,80 (kart) → site net kârın ≈ 3,5 katı. 20 kişilik A teklifi = 9.440 TL ≈ 70 site siparişinin net kârı (9.440 ÷ 135).
 - Dikkat: bu karşılaştırma reklam-sonrası net (site) ile reklam-öncesi (kurumsal) arasındadır; kurumsalda reklam yok ama Ümit'in paketleme/teklif zamanı ve (veri yok) komisyon/fatura/KDV etkisi dahil değil. Kargo desi hâlâ tahmin; KDV durumu "veri yok" (muhasebeci).
+
+
+## 8 Aralık 2026 — Yılbaşı son çağrı + Ramazan/Bayram setleri (TASLAK)
+_Kurumsal Hediye Uzmanı · 8 Aralık 2026 (Salı) · Hiçbir şey gönderilmedi, kimseyle iletişime geçilmedi. Tüm rakamlar Python ile hesaplandı; fiyat/maliyet kaynağı: index.html EMBEDDED_SITE_DATA ve CLAUDE.md bölüm 6; yeni hesap gerektirmeyen yılbaşı rakamları yukarıdan aynen alındı._
+
+### 1) Yılbaşı son çağrı (planlama kuralı = TAHMİN, kargo teyidi yok)
+- Pratik son gün: **toplu (50+ kişi) sipariş + ödeme 18 Ara Cuma** (teklif geçerliliğiyle aynı); **20–50 kişilik 22 Ara Salı**; 22 Ara sonrası yalnızca küçük adet ve "stok/kargo teyidiyle". 29 Ara Salı kargo son sipariş notu hâlâ teyitsiz.
+- Öne çıkacak set: **A (10'lu, kişi başı)** — karar en hızlı, en geniş bütçe bandı (940/890/840), kâr 472/422/372 TL. Bütçesi yüksek firmalara **C** ikinci seçenek. B yalnızca ofis ikramı isteyene.
+
+### 2) Ramazan / Ramazan Bayramı setleri
+Kaynak: products → 10'lu 990 · 36'lı koli 2.345 · Hediyelik met 213 · Antep fıstıklı met 255 · Çikolatalı kestane 240 gr 170 (Bursa'nın kestane şekeri). Maliyet: 300 / 1.080 / 110 / 140 / 80. Üçlü paket, 5'li ve yeni ürün/ambalaj yok. Kargo **tahmin**: 10'lu bazlı set 168 (5 desi), koli bazlı 249 (11–16 desi üst değer); desi panelden teyit edilmeli. Taban = (maliyet+kargo)×1,15; kademe = site toplamı × (1 − %5/%10/%15), 5 TL'ye aşağı yuvarlanır, site fiyatını aşmaz (kontrol: hepsi taban üstü, site altı = ok). Kâr = fiyat − maliyet − kargo; kart = kâr − fiyat×%3.
+
+| Set | İçerik | Site toplamı | Maliyet | Kargo | Taban |
+|---|---|---|---|---|---|
+| **R1 İftar Masası** | 10'lu + Hediyelik Met Helvası | 1.203 | 410 | 168 | 664,70 |
+| **R2 Ofis İftar Kolisi** | 36'lı koli + 2 Hediyelik Met | 2.771 | 1.300 | 249 | 1.781,35 |
+| **R3 Bayram Ziyaret Seti** | 10'lu + Antep Fıstıklı Met + Çikolatalı Kestane | 1.415 | 520 | 168 | 791,20 |
+
+| Set | Adet | Fiyat | Kâr (havale) | Marj | Kâr (kart) | Toplam kâr |
+|---|---|---|---|---|---|---|
+| R1 | 1 (site) | 1.203 | 625 | %52,0 | 588,91 | 625 |
+| R1 | 20 / 50 / 100 | 1.140 / 1.080 / 1.020 | 562 / 502 / 442 | %49,3 / 46,5 / 43,3 | 527,80 / 469,60 / 411,40 | 11.240 / 25.100 / 44.200 |
+| R2 | 1 (site) | 2.771 | 1.222 | %44,1 | 1.138,87 | 1.222 |
+| R2 | 5 / 10 / 20 koli | 2.630 / 2.490 / 2.355 | 1.081 / 941 / 806 | %41,1 / 37,8 / 34,2 | 1.002,10 / 866,30 / 735,35 | 5.405 / 9.410 / 16.120 |
+| R3 | 1 (site) | 1.415 | 727 | %51,4 | 684,55 | 727 |
+| R3 | 20 / 50 / 100 | 1.340 / 1.270 / 1.200 | 652 / 582 / 512 | %48,7 / 45,8 / 42,7 | 611,80 / 543,90 / 476,00 | 13.040 / 29.100 / 51.200 |
+Not: R2 kademesi 5/10/20 koli = %5/%10/%15 iskonto (yılbaşı B ile aynı mantık; 100 koli kademesi yok). R2 marjı en ince set; yine tabanın (1.781,35) çok üstünde.
+
+### 3) Hedef sektörler (3–5; yalnızca sektör, firma adı yok)
+1. Sanayi/OSB üretim firmaları (Eskişehir, Bursa, Kocaeli, Tekirdağ): çalışan başı Ramazan/bayram hediyesi → R1 / R3 (20–100 kişi).
+2. Muhasebe, hukuk, mimarlık ofisleri (Eskişehir, Ankara): müşteri bayram hediyesi → R3; ofis iftarı → R2.
+3. Üniversite çevresi, vakıf, dernek, teknokent firmaları: iftar ikramı → R2 (5–10 koli).
+4. Klinikler, oto galeri/servis, bekleme alanı olan işletmeler: ziyaretçi ikramı → R2 / R1.
+5. Otel/butik, emlak, sigorta acentesi (Eskişehir, Bilecik, Balıkesir, Isparta): müşteri hediyesi → R3.
+Not: sektör dönüşüm verisi yok; yılbaşı teklif geri dönüşü ölçülünce güncellenir.
+
+### 4) Teklif dosyası zamanlaması (planlama kuralı + sezon-takvimi.md; tarihler haftanın gününe çevrildi, TAHMİN)
+- **Ramazan (8 Şub Pzt):** teklif dosyası hazır **4 Oca Pzt** (Ocak'ta karar veriliyor); Ümit göndereceği pencere **11–15 Oca**; geçerlilik **29 Oca Cuma**; toplu teslim hedefi 3 Şub'e kadar.
+- **Ramazan Bayramı (9–11 Mar, Diyanet'e göre; takvimde 10–12 Mar çelişkisi var):** dosya hazır **18 Oca Pzt**; gönderim **25 Oca–5 Şub**; geçerlilik **12 Şub Cuma**; toplu teslim 21 gün kuralıyla 16 Şub'e kadar, genel son sipariş önerisi 2 Mar Salı (kargo teyitsiz).
+- Dosya içeriği: R1/R2/R3, kademe fiyatı, ödeme (kart tek çekim/havale, taksit yok), teslim tarihi (kargo teyidi sonrası).
+
+### 🟡 Ümit kararı
+1. R1/R2/R3 setleri ve kademe fiyatları (yılbaşıyla aynı %5/%10/%15 mantığı).
+2. Kargo desi teyidi (168/249 tahmin), paketleme kapasitesi (günlük adet).
+3. KDV/fatura nasıl gösterilecek (muhasebeci); veri yok.
+4. Teklif gönderimini Ümit yapar; ofis göndermez.
+
+Finans kontrolü (8 Ara): GEÇTİ — R1/R2/R3 site fiyatı (index.html products), maliyet, taban (maliyet+kargo)×1,15, kademe fiyatları, adet başı kâr (havale ve kart −%3), marj ve toplam kâr Python ile bağımsız yeniden hesaplandı; tüm rakamlar tabloyla birebir, hata yok. Kademe fiyatları taban üstü ve site altı. R2 (en ince marj, %34–44) kurumsal iftar kolisi için mantıklı: 20 kolide bile adet başı 806 TL kâr ve taban üstü; yalnızca kargo 249 TL tahmin olduğundan desi teyidi öncesi 20 koli kademesi kesinleşmemeli.
+
+📈 Bir sonraki iyileştirme: Yılbaşı tekliflerinin geri dönüşünü (kaç teklif, kaçı sipariş, hangi set) 4 Oca'da ölç; Ramazan R1/R2/R3 öne çıkan setini ve iskontoları bu gerçek veriye göre belirle.

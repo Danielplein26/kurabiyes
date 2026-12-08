@@ -64,3 +64,6 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (01.12 toptan) Ümit toptan fiyat/koli içi adet/raf ömrü/numune verince teklif hesaplayıcı (ürün × adet → tutar) Python ile.
 - (01.12 pazaryeri) Trendyol satıcı paneli: ilan sahipliği, anlaşma komisyonu, hakediş vadesi, son 30 gün sipariş (müşteri bilgisi kapalı ekran görüntüsü).
 - (01.12 güvenlik) Push öncesi tarama scripti (05xx, e-posta, token kalıbı, gecici/) — elle taramaya bağlılığı kaldır.
+- (08.12 toptan) Aday toplamayı dizinden değil toptancı sitesi/OSB listeleri ve sektör gross sıralamalarından yap; firma siteleri bulut ortamında açılamıyorsa Ümit'in Chrome'u ile teyit turu.
+- (08.12 teklif) Ümit'ten tek seferde: gıda işletme kayıt no, analiz raporu, raf ömrü, barkod durumu, 36'lı koli ölçü/ağırlık, ilk toptan fiyat → tedarikçi dosyası doldurulur.
+- (08.12 kurumsal) 4 Oca'da yılbaşı kurumsal teklif dönüşünü ölç (teklif/sipariş/set) → Ramazan kademelerini gerçek veriyle kesinleştir.
