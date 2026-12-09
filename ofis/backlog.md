@@ -38,6 +38,10 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 | 32 | Kargo ve iyzico haftalık gerçek toplamları (137 TL / %3 tahmini yerine kayıt) | Finans + Kargo Optimizasyon | 🔲 | |
 | 33 | Haftalık sipariş çıkarım betiği (no bazlı tekilleştirme, müşteri bilgisi yok) | Sipariş & Kargo + Otomasyon | 🔲 | |
 | 34 | Yılbaşı son sipariş tarihi (öneri 29 Ara) kargo firmasından teyit; sonraki haftanın site işi banner | Sipariş & Kargo | 🔲 | sezon-takvimi.md |
+| 35 | **bu hafta site (10 Ara)** — Sepet/özet satırı "🚚 Kargo dahil, ekstra ücret yok" → "🚚 Kargo ücreti dahil" (index.html ~1405, ~2051); kapıda +50 ile çelişki (Hukuk zorunlu şart). "Yıldızsız Fiyat" reklamı 120253892997300763 bu düzeltme canlı olmadan etkinleşmez | Site & Dönüşüm + UX Test | 🔲 | Kreatif fabrikası 09.12 |
+| 36 | "Yıldızsız Fiyat" sesli sürümü: ElevenLabs flow 4JZRVTdJ4Pasaj1CwnBQ (9:16 node AuzvlQXBgQywdqeea7eC, 4:5 dE5EGlij0WmL08OM301K) Meta'ya alınamıyor — elevenlabsusercontent.com izni ya da Ümit indirir; 4:5 Feed sürümü de yüklenmedi | Ses + Reklam Kurulum | 🔲 | Meta'da şu an sessiz 9:16 |
+| 37 | 36'lı koli için "Yunus Usta" görünmeyen gerçek görsel (koli içi kırpma x160–690,y140–430 için Ümit kararı ya da tek telefon fotoğrafı) → "36 Kare" konsepti yeniden puanlanır | Kreatif Direktör | 🔲 | 09.12 C elendi |
+| 38 | Kreatif yasak/riskli: ofis/cekim/flow/satis-reklami/SON_kart_9x16.png "1986'dan beri aynı tarif" yazıyor (yasak); kestane/met etiketlerinde "KİBARZADE"/"Mustafa zade" marka teyidi | Marka Bekçisi | 🔲 | Kreatif arşivci 09.12 |
 
 - (29.11 reklam analisti) Gerçek CPA = Meta harcama / Gmail site siparişi, günlük ofis/kpi.md'ye yazılsın; kurallar buna göre.
 - (29.11 büyüme) Breakdown'ı yaş × yerleşim kesişiminde çek; test bütçesini ≥10 satışa göre hesapla.

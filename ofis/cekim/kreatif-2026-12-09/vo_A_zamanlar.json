@@ -1,0 +1,146 @@
+{
+ "source": "ElevenLabs creative_get_flow_run_status words (eleven_v4 generation alignment; bagimsiz transkripsiyon yapilmadi)",
+ "voice_id": "pLdvonGiDy0kJ3Sjh1Of",
+ "generation_id": "g3Hg8J84np6fvPF9fufg",
+ "flow_id": "4JZRVTdJ4Pasaj1CwnBQ",
+ "duration_secs": 9.84,
+ "words": [
+  {
+   "text": "Yıldızı",
+   "start": 0,
+   "end": 0.48
+  },
+  {
+   "text": "silelim.",
+   "start": 0.56,
+   "end": 1.44
+  },
+  {
+   "text": "On",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "text": "paket,",
+   "start": 1.68,
+   "end": 2.2
+  },
+  {
+   "text": "dokuz",
+   "start": 2.32,
+   "end": 2.56
+  },
+  {
+   "text": "yüz",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "doksan",
+   "start": 2.8,
+   "end": 3.12
+  },
+  {
+   "text": "lira.",
+   "start": 3.2,
+   "end": 3.84
+  },
+  {
+   "text": "Kargo",
+   "start": 3.88,
+   "end": 4.16
+  },
+  {
+   "text": "dahil.",
+   "start": 4.24,
+   "end": 4.72
+  },
+  {
+   "text": "Kapıda",
+   "start": 5.12,
+   "end": 5.52
+  },
+  {
+   "text": "elli",
+   "start": 5.6,
+   "end": 5.76
+  },
+  {
+   "text": "lira",
+   "start": 5.84,
+   "end": 6.08
+  },
+  {
+   "text": "fazla.",
+   "start": 6.16,
+   "end": 6.64
+  },
+  {
+   "text": "Bunu",
+   "start": 7.04,
+   "end": 7.2
+  },
+  {
+   "text": "da",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "baştan",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "yazıyoruz.",
+   "start": 7.84,
+   "end": 8.56
+  },
+  {
+   "text": "Ne",
+   "start": 8.72,
+   "end": 8.8
+  },
+  {
+   "text": "yazıyorsa",
+   "start": 8.88,
+   "end": 9.44
+  },
+  {
+   "text": "o.",
+   "start": 9.52,
+   "end": 9.92
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Yıldızı silelim.",
+   "start": 0,
+   "end": 1.44
+  },
+  {
+   "text": "On paket, dokuz yüz doksan lira.",
+   "start": 1.52,
+   "end": 3.84
+  },
+  {
+   "text": "Kargo dahil.",
+   "start": 3.88,
+   "end": 4.72
+  },
+  {
+   "text": "Kapıda elli lira fazla.",
+   "start": 5.12,
+   "end": 6.64
+  },
+  {
+   "text": "Bunu da baştan yazıyoruz.",
+   "start": 7.04,
+   "end": 8.56
+  },
+  {
+   "text": "Ne yazıyorsa o.",
+   "start": 8.72,
+   "end": 9.92
+  }
+ ]
+}
