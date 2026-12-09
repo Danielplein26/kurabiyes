@@ -99,3 +99,12 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Not: 06.12 gönderisi (DgmecD0kXy5) Windsor'un son 14 gün listesinde görünmüyor → Ümit silmiş olabilir ya da Windsor eksik çekmiş; doğrulanmadı.
 - DERS (süreç): Gönderi geçmişi yalnızca Windsor'dan alınmaz — Windsor silinen/eksik gönderileri göstermez. Konsept yazarlarına karar defterindeki son 14 günlük Instagram kayıtları (görsel dosyası + espri) da verilecek. Yasaklı tema listesi (en az 14 gün): "bir tane → 10 paket", dolap/raf nostaljisi, "kim bitirir" anketi, iki 5'li vs 10'lu hesabı, hediye listesi. Yasaklı görseller (en az 7 gün): katalog-kare/p10.jpg, urun-10lu-paket.webp, hikaye.webp. Sıradaki açı adayları: 36'lı koli/kurumsal yılbaşı son sipariş tarihi, met helvası (hiç işlenmedi), çikolatalı kestane (Bursa'nın).
 - Yedek görsel: /tmp scratchpad'de kaldı, depoya alınmadı.
+
+## 9 Aralık 2026 15:15 — Bütçe dengeleme + ana kampanya açıldı (Ümit talimatı ve onayı)
+- Gerekçe: 9 Ara 00–15 vergili CPA 512 TL (7 gün ort. 266); yük tek başına "TEST Kapıda Ödeme Güven"deydi, ana kampanya 2 Ara'dan beri kapalıydı. Site/ödeme arızası yok.
+- Toplam günlük bütçe sabit: 1.743 TL (not: 1.650 TL tavanın üstünde; bu seviye önceden ayarlanmıştı, Ümit "toplam değişmesin" dedi).
+- Ana "Kurabiyes Satış – Kasım 2026" 120253509449860763: PAUSED 412,50 → ACTIVE 581 TL
+- "Yeni Satış Kampanyası" 120253781066200763: 550 → 581 TL
+- "TEST Kapıda Ödeme Güven" set 120253677103870763: 1.193 → 581 TL
+- Ölçüt: 12 Ara'da 3 günlük vergili CPA ≤ 290 TL. Tutmazsa geri al.
+- Geri alma: ana kampanya pause_campaign; Yeni Satış 55000; Kapıda set 119300 (kuruş).
