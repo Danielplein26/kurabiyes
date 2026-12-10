@@ -75,3 +75,4 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (10.12 UX) Site duman testi scripti (min. sepet, kapıda ücreti, toplamlar → GEÇTİ/KALDI) ofis/araclar/'a; her site değişikliğinde çalışsın.
 - (10.12 site-donusum) Kargo/kapıda yasal metinleri tek JS sabitinden üretilsin.
 - (10.12 güvenlik) Kökte yayında olan "(1)" kopyaları ve README.md/readme.md çiftliği temizliği (README'ye dokunmadan, Ümit onayıyla).
+- 10.12.2026 · Görsel envanteri (ofis/gorsel-envanter.md): her görsel için gerçek/AI/bozuk etiket/üçüncü taraf marka/son kullanım — günlük Instagram fikir turu buna göre başlasın (KD + ŞA önerisi)

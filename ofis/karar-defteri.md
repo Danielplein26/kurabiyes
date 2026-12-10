@@ -125,3 +125,10 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Canlı kontrol: bulut ortamından kurabiyes.com erişimi kapalı (proxy 403, WebFetch izni yanıtsız) → canlı doğrulama yapılamadı; Netlify commit durumu "pending" (Netlify GitHub'a durum yazmıyor).
 - ŞA şartı: "Yıldızsız Fiyat" reklamı canlı doğrulama olmadan ve bu ölçüm penceresiyle aynı gün açılmaz.
 - Geri alma: `git revert 7f06aff && git push`
+## 10.12.2026 11:47 — Instagram: paylaşım YOK (4b)
+- Yas/afet kontrolü: ilan edilmiş milli yas bulunmadı. Fiyatlar index.html ile aynı (değişiklik yok). Sabah Regaip Kandili story'si atılmıştı.
+- 3 konsept (üçü de met helvası açısı): A "Kışın Tatlısı" (mh-sade) KD 5 / ŞA 6 · B "Yılbaşı Sofrasının Tatlı Finali" (mh-karisik, "3 kutu 639 TL") KD 4 / ŞA 4 · C "Kat Kat Kış" (mh-sade) KD 5 / ŞA 5 → hepsi elendi.
+- Neden: met helvası katalog fotoğrafları (mh-sade/karisik/fistik/hediyelik) bozuk etiket yazısı ("EXKÖSNIB'İN MESHUM") ve AI görünümlü Odunpazarı arka planı taşıyor; etiket üçüncü taraf marka (Mustafazade) → feed'de büyük kullanılamaz. Ayrıca düşük sepet (213 TL) ürün yönlendirmesine ters; "3 kutu 639 TL + kapıda ödeme" aynı görselde yanıltıcı (kapıda 689).
+- DERS: Met helvası, temiz gerçek fotoğraf gelene kadar feed'e çıkmaz. Yasaklı görsel listesine eklendi: katalog/mh-*.jpg ve urun-met-helvasi-*.webp; kestane-cikolatali-240 etiketinde başka marka ("Kibarzade") var — kullanmadan önce bakılmalı.
+- Yarın için en güçlü aday (KD): hero.webp (gerçek atölye tepsileri) ile "Ofise bir tepsi yetmez" → 36'lı koli (teslim tarihi yok) ya da otantiklik açısı → 10'lu.
+- 📈 Backlog: ofis/gorsel-envanter.md — her görsel için gerçek/AI/etiket bozuk/üçüncü taraf marka/son kullanım tarihi; fikir turu bu listeyle başlasın.
