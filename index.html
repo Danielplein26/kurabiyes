@@ -1402,7 +1402,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
       <span>Toplam</span>
       <span class="total-amt" id="cartTotal">0 TL</span>
     </div>
-    <p style="font-size:0.82rem;color:#1f9e52;font-weight:600;margin:-8px 0 6px;">🚚 Kargo dahil, ekstra ücret yok</p>
+    <p style="font-size:0.82rem;color:#1f9e52;font-weight:600;margin:-8px 0 6px;">🚚 Kargo ücreti dahil</p>
     <p class="kapida-not" id="cartKapidaNot"></p>
     <p class="kargo-satir" id="cartKargoSatir"></p>
     <p class="min-uyari" id="cartMinUyari"></p>
@@ -2048,7 +2048,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
     const ucretRow = ucret > 0 ? `<div class="os-row"><span>Kapıda ödeme ücreti</span><span>${TL(ucret)} TL</span></div>` : '';
     summary.innerHTML = rows + indRow + ucretRow
       + `<div class="os-row os-total"><span>Toplam</span><span>${TL(odenecekToplam())} TL</span></div>`
-      + `<div style="font-size:0.8rem;color:#1f9e52;font-weight:600;text-align:right;margin-top:6px;">🚚 Kargo dahil, ekstra ücret yok</div>`
+      + `<div style="font-size:0.8rem;color:#1f9e52;font-weight:600;text-align:right;margin-top:6px;">🚚 Kargo ücreti dahil</div>`
       + `<div class="kargo-satir ozet">${kargoMesaji()}</div>`;
   }
 
