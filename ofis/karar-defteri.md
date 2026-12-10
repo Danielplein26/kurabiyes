@@ -109,3 +109,9 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - "TEST Kapıda Ödeme Güven" set 120253677103870763: 1.193 → 581 TL
 - Ölçüt: 12 Ara'da 3 günlük vergili CPA ≤ 290 TL. Tutmazsa geri al.
 - Geri alma: ana kampanya pause_campaign; Yeni Satış 55000; Kapıda set 119300 (kuruş).
+
+## 10 Aralık 2026 10:50 — Regaip Kandili story'si yayınlandı (Ümit talimatı)
+- Görsel: images/hero-mobil.webp (gerçek atölye fotoğrafı) + çizim kandil/yıldız; metin "Regaip Kandiliniz mübarek olsun / Üç ayların bereketi sofranıza, huzuru evinize dolsun." Satış dili yok.
+- 3 konsept, seçilen 8,5/10. Kalite Kontrol: ilk turda imza kontrastı → düzeltildi. Marka Bekçisi: AI şüphesi → kaynakla piksel karşılaştırması (korelasyon 0,97) ile kapandı, GEÇTİ.
+- IG story media id 18100894031392831. Şablon: ofis/araclar/ozel_gun_story.py (story_tam, imza alt metnin altında).
+- Ders: ajanlar gerçek fotoğrafı "AI gibi" işaretleyebiliyor → kaynak dosyayla karşılaştırma standart adım olsun.
