@@ -115,3 +115,13 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - 3 konsept, seçilen 8,5/10. Kalite Kontrol: ilk turda imza kontrastı → düzeltildi. Marka Bekçisi: AI şüphesi → kaynakla piksel karşılaştırması (korelasyon 0,97) ile kapandı, GEÇTİ.
 - IG story media id 18100894031392831. Şablon: ofis/araclar/ozel_gun_story.py (story_tam, imza alt metnin altında).
 - Ders: ajanlar gerçek fotoğrafı "AI gibi" işaretleyebiliyor → kaynak dosyayla karşılaştırma standart adım olsun.
+
+## 10 Aralık 2026 12:00 — Haftalık site iyileştirme: "Kargo ücreti dahil" (backlog #35)
+- Değişiklik: index.html sepet çekmecesi (~1405) ve ödeme özeti (~2051) "🚚 Kargo dahil, ekstra ücret yok" → "🚚 Kargo ücreti dahil". Commit 7f06aff. Gerekçe: kapıda ödemede +50 TL var, "ekstra ücret yok" yanıltıcıydı (Hukuk zorunlu şartı). Fiyat/KAPIDA_ODEME/MIN_SEPET'e dokunulmadı.
+- Seçim: backlog'da bu haftaya ayrılmış iş; uyum riski + "Yıldızsız Fiyat" reklamının (120253892997300763) önündeki engel → en yüksek ICE.
+- Denetim: Şeytanın Avukatı ŞARTLI GEÇER · UX test (390/1366, yerel, önce/sonra 20 görüntü; kapıda toplam 990+50=1.040, kart/havale 990) GEÇTİ · KK GEÇTİ · Site Güvenlik GEÇTİ.
+- Ölçüt: (1) Uyum: canlı sitede "ekstra ücret yok" 2 → 0. (2) Gözlem (ŞA şartı, geri alma tetikleyicisi değil): 17 Ara'da 7 günlük Gmail site siparişi/gün ve kapıda payı önceki 7 günle karşılaştırılır; sadece ödeme başlatma oranında belirgin düşüş varsa geri alma değerlendirilir.
+- Ölçüm tarihi: 17.12.2026.
+- Canlı kontrol: bulut ortamından kurabiyes.com erişimi kapalı (proxy 403, WebFetch izni yanıtsız) → canlı doğrulama yapılamadı; Netlify commit durumu "pending" (Netlify GitHub'a durum yazmıyor).
+- ŞA şartı: "Yıldızsız Fiyat" reklamı canlı doğrulama olmadan ve bu ölçüm penceresiyle aynı gün açılmaz.
+- Geri alma: `git revert 7f06aff && git push`
