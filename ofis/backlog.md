@@ -76,3 +76,13 @@ GM her departman raporundaki "📈 Bir sonraki iyileştirme" önerisini buraya e
 - (10.12 site-donusum) Kargo/kapıda yasal metinleri tek JS sabitinden üretilsin.
 - (10.12 güvenlik) Kökte yayında olan "(1)" kopyaları ve README.md/readme.md çiftliği temizliği (README'ye dokunmadan, Ümit onayıyla).
 - 10.12.2026 · Görsel envanteri (ofis/gorsel-envanter.md): her görsel için gerçek/AI/bozuk etiket/üçüncü taraf marka/son kullanım — günlük Instagram fikir turu buna göre başlasın (KD + ŞA önerisi)
+
+## Ramazan 2027 planı (10 Aralık 2026, Pazar + Fiyatlama + Şeytanın Avukatı)
+- Tarihler: Ramazan 8 Şub, arefe 8 Mar, bayram 9–11 Mar. Bayram talebi tepe: 4–8 Mar. Son sipariş ~4 Mar (kargo teyidi şart).
+- Öneri 1: Bayram İkram Kolisi = 36'lı + 2 met (ayrı fiyat toplamı 2.771; öneri 2.690 → net@225 ≈ 800 TL). 🟡 fiyat onayı.
+- Öneri 2: Büyük bayram hediye seti = 2×10'lu + 3 met + 2 kestane kavanoz, 2.790 (perakende 3.661) → net@225 ≈ 636 TL. 🟡
+- Öneri 3: Ramazan boyunca 10'lu "iftar sonrası çay" kreatifi (yeni ürün yok), akşam saatleri, sakin dil.
+- Öneri 4: Kurumsal bayram kutusu teklif basamağı 10/25/50 adet = 1.450/1.390/1.320, %50 avans, min 20.
+- Yapılmayacak: hurmalı kutu (mevzuat), 1.290 TL küçük set (zarar eşiği), sahur/sağlık iddiası, indirim/"kaçırma" dili.
+- Eksik veri: setlerin gerçek desisi, kutu/sleeve teklifi, Ümit'in günlük paketleme kapasitesi, Ramazan CPM.
+- Test: Ocak sonu 2 hafta "iftar sonrası çay" testi ≤150 TL/gün (7b test kuralı).
