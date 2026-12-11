@@ -133,3 +133,11 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - DERS: Met helvası, temiz gerçek fotoğraf gelene kadar feed'e çıkmaz. Yasaklı görsel listesine eklendi: katalog/mh-*.jpg ve urun-met-helvasi-*.webp; kestane-cikolatali-240 etiketinde başka marka ("Kibarzade") var — kullanmadan önce bakılmalı.
 - Yarın için en güçlü aday (KD): hero.webp (gerçek atölye tepsileri) ile "Ofise bir tepsi yetmez" → 36'lı koli (teslim tarihi yok) ya da otantiklik açısı → 10'lu.
 - 📈 Backlog: ofis/gorsel-envanter.md — her görsel için gerçek/AI/etiket bozuk/üçüncü taraf marka/son kullanım tarihi; fikir turu bu listeyle başlasın.
+## 11.12.2026 11:59 — Instagram: "Cuma Yoklaması" (onaysız günlük paylaşım)
+- Gönderi: https://www.instagram.com/p/DgzWu5Cjh9d/ (media 18084609260397253). Görsel: images/hero.webp kırpma (330,0,1050,900) → 1080x1350; "CUMA YOKLAMASI / Hepsi burada. Sıra sende." + "10'lu Paket 990 TL · 36'lı Koli 2.345 TL · kargo dahil". Açıklama: etiketleme çağrısı + 10'lu 990 (paket başı 99) + 36'lı 2.345 + kapıda +50 TL.
+- Yas/afet kontrolü: ilan edilmiş milli yas bulunmadı. Fiyatlar index.html ile aynı.
+- 3 konsept: Duygu "Sıra Sıra Sabır" (hero) KD 6 / ŞA 5 (1 Ara tekrarı, kapıda +50 eksik) elendi · Satış "Ofise Tek Koli" (hero-mobil) KD 7 / ŞA 6 (görselde ofis/koli yok; p36.jpg'de "Yunus Usta" yazıyor) elendi · Eğlence "Cuma Yoklaması" KD 7,5 / ŞA 7 → revize C2 (hafta sonu teslim imasını sil, "burada yaz" yerine etiketleme, 36'lı ekle) KD 8,5 / ŞA 8 → seçildi.
+- Denetim: Fiyat (haiku) UYUŞUYOR · KK GEÇTİ (alt metin düzeltmesiyle) · Marka GEÇTİ (kaynakla korelasyon 0,987) · Yazım GEÇTİ.
+- Ölçüt (7 gün, 18.12): yorum/etiket ≥ 5 ve kaydetme ≥ 5. Tutarsa "yoklama" formatı haftalık seri olur; tutmazsa hero tepsi görseli 14 gün yasak listesine.
+- Not: hero/hero-mobil tepsi fotoğrafı son kullanılabilir temiz gerçek görsel; yasaklı görsellere eklendi (7 gün). Yunus Usta yazısız gerçek 36'lı koli fotoğrafı yok → satış konseptleri tıkanıyor.
+- gecici/ dosyası paylaşımdan sonra silindi (a69d752). kurabiyes.com erişimi buluttan yine 403; URL önceden doğrulanamadı, yayın başarılı.
