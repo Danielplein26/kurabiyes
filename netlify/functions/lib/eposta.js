@@ -38,7 +38,7 @@ function icerikOlustur({ siparisNo, musteri, satirlar, toplam, odeme, ucret, kap
   if (odeme === 'kart') {
     durumMetni = 'Ödemeniz başarıyla alındı. Siparişiniz hazırlanıyor ve <strong>1–3 iş günü</strong> içinde kargoya verilecek.';
   } else if (odeme === 'kapida') {
-    durumMetni = `Siparişiniz hazırlanıyor ve <strong>1–3 iş günü</strong> içinde kargoya verilecek. Ödemeyi (<strong>${tl(toplam)}</strong>) teslimatta kargo görevlisine ${kapidaTip === 'kart' ? 'kredi/banka kartıyla' : 'nakit'} yapacaksınız.`;
+    durumMetni = `Siparişiniz hazırlanıyor ve <strong>1–3 iş günü</strong> içinde kargoya verilecek. Ödemeyi (<strong>${tl(toplam)}</strong>) teslimatta kargo görevlisine nakit olarak yapacaksınız.`;
   } else {
     durumMetni = 'Siparişiniz oluşturuldu. Ödemeniz hesabımıza geçtiğinde siparişiniz hazırlanıp <strong>1–3 iş günü</strong> içinde kargoya verilecek.';
     ekBlok = `

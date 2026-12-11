@@ -92,7 +92,7 @@
     {
       "id": "kestane-kavanoz-500",
       "name": "Kestane Şekeri Kavanoz",
-      "unit": "500 gr — kavanoz",
+      "unit": "450 gr — kavanoz",
       "price": 500,
       "priceUnit": "/ kavanoz",
       "badge": "Yeni",
@@ -177,7 +177,7 @@
     {
       "id": "uclu-paket",
       "name": "Üçlü Paket",
-      "unit": "Sade Met Helvası 400 gr + Leblebi Kurabiyesi 200 gr x2 + Kestane Şekeri Kavanoz 500 gr",
+      "unit": "Sade Met Helvası 400 gr + Leblebi Kurabiyesi 200 gr x2 + Kestane Şekeri Kavanoz 450 gr",
       "price": 795,
       "priceUnit": "/ set",
       "badge": "Yeni",

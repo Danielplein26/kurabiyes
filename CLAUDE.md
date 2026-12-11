@@ -174,7 +174,7 @@ Toplam: **50 çalışan**. Büyük kararlarda en az iki departmanın görüşü 
 - **Yunus Usta** (Ümit'in merhum babası) adı yalnızca geçmiş/anı olarak geçebilir; reklam metinlerinde kullanma. `images/logo.webp` ve `images/urun-36li-koli.webp` üzerinde "Yunus Usta" yazıyor → reklamda kullanma.
 - **Kestane şekeri Bursa'nındır**, "Eskişehir ürünü" deme.
 - Logo yeniden renklendirilmez. Ürün şekli/etiketi asla bozulmaz (yapay zekâ ürün/ambalaj üretmez).
-- **Taksit yok** — kartla tek çekim. Kapıda ödeme var (nakit veya kart, +50 TL tahsilat bedeli). Minimum sepet 500 TL. Kargo dahil.
+- **Taksit yok** — kartla tek çekim. Kapıda ödeme var (yalnızca nakit, +50 TL tahsilat bedeli; kapıda kart 11 Aralık 2026 kaldırıldı). Minimum sepet 500 TL. Kargo dahil.
 - Etikette yazan ve kullanılabilen iddia: "MSG, glikoz, koruyucu, trans yağ yoktur". Site "glutensiz (analiz raporlu)" diyor.
 - Milli yas / büyük afet günlerinde satış paylaşımı yapılmaz.
 - **Paylaşım saati:** Instagram/Facebook paylaşımı yalnızca İstanbul saatiyle **09:00–21:30** arasında yapılır. Paylaşmadan önce saati kontrol et (`date`); bu aralığın dışındaysan onay gelmiş olsa bile bekle ve uygun saatte paylaş. (29 Kasım'da gece 03:00'te çıkan gönderiyi Ümit sildi.)

@@ -6,12 +6,15 @@
 //   yontem: 'kapida'  → ödeme teslimatta kargo görevlisine yapılır
 //   yontem: 'havale'  → müşteri IBAN'a havale/EFT yapar
 // Fiyatlar sunucuda yeniden hesaplanır (tarayıcıdan gelen tutara güvenilmez).
-// Sipariş "siparisler" kutusuna düşer ve Basit Kargo'da gönderi (taslak) açılır.
+// Sipariş "siparisler" kutusuna düşer. Kapıda ödemede Basit Kargo'da gönderi (taslak)
+// hemen açılır. Havalede taslak, müşteri "Ödemeyi Yaptım" bildirimini yapınca
+// havale-bildirim.js tarafından açılır (sipariş bilgisi o ana kadar bekleyen kutusunda durur).
 // ============================================================
 
 const { KAPIDA_ODEME, musteriDogrula, sepetHesapla, urunMetni, siparisNoUret, trTarih, siparisKaydet } = require('./lib/ortak');
 const { siparisOnayiGonder } = require('./lib/eposta');
 const basitKargo = require('./lib/basitkargo');
+const bekleyen = require('./lib/bekleyen');
 
 const json = (statusCode, obj) => ({ statusCode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
 
@@ -28,8 +31,9 @@ exports.handler = async (event) => {
   if (yontem !== 'kapida' && yontem !== 'havale') return json(400, { error: 'Geçersiz ödeme yöntemi.' });
   if (yontem === 'kapida' && !KAPIDA_ODEME.aktif) return json(403, { error: 'Kapıda ödeme şu anda kullanılamıyor.' });
 
-  const kapidaTip = yontem === 'kapida' && istek.kapidaTip === 'kart' ? 'kart' : 'nakit';
-  const kapidaAdi = kapidaTip === 'kart' ? 'Kapıda Ödeme (Kart)' : 'Kapıda Ödeme (Nakit)';
+  // Kapıda ödeme yalnızca nakit: tarayıcıdan 'kart' gelse bile kabul edilmez
+  const kapidaTip = 'nakit';
+  const kapidaAdi = 'Kapıda Ödeme (Nakit)';
 
   const dogru = musteriDogrula(istek.musteri);
   if (dogru.hata) return json(400, { error: dogru.hata });
@@ -42,13 +46,25 @@ exports.handler = async (event) => {
   const toplam = hesap.urunToplam + ucret;
   const siparisNo = siparisNoUret(yontem === 'kapida' ? 'K' : 'H');
 
-  const kargo = await basitKargo.gonderiOlustur({
-    siparisNo, musteri, satirlar: hesap.satirlar, toplam, odeme: yontem, kapidaTip
-  });
+  let kargo;
+  if (yontem === 'kapida') {
+    kargo = await basitKargo.gonderiOlustur({
+      siparisNo, musteri, satirlar: hesap.satirlar, toplam, odeme: yontem, kapidaTip
+    });
+  } else {
+    // Havale: ödeme bildirimi gelmeden Basit Kargo'da taslak açılmaz.
+    // Bilgiyi sakla; "Ödemeyi Yaptım"a basılınca havale-bildirim.js taslağı açar.
+    const saklandi = await bekleyen.kaydet(event, siparisNo, {
+      siparisNo, musteri, satirlar: hesap.satirlar, toplam, odeme: 'havale', olusturma: new Date().toISOString()
+    });
+    kargo = basitKargo.aktif()
+      ? { durum: 'BEKLIYOR', not: saklandi ? 'KARGO: ödeme bildirimi bekleniyor — bildirim gelince taslak açılacak' : 'KARGO: ödeme gelince Basit Kargo panelinden elle girin' }
+      : { durum: 'ATLANDI', not: '' };
+  }
 
   await siparisKaydet({
     siparisNo,
-    durum: yontem === 'kapida' ? `KAPIDA ÖDEME (${kapidaTip === 'kart' ? 'KART' : 'NAKİT'}) - SİPARİŞ ALINDI` : 'HAVALE - ÖDEME BEKLENİYOR',
+    durum: yontem === 'kapida' ? 'KAPIDA ÖDEME (NAKİT) - SİPARİŞ ALINDI' : 'HAVALE - ÖDEME BEKLENİYOR',
     ad: musteri.adSoyad,
     telefon: musteri.telefonHam,
     eposta: musteri.eposta,
