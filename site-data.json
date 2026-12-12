@@ -187,6 +187,56 @@
       "featured": true,
       "imgFit": "contain",
       "oldPrice": 935
+    },
+    {
+      "id": "friggy-kremlebi",
+      "name": "Friggy Kremlebi Leblebi Kreması",
+      "unit": "Cam kavanoz — Friggy",
+      "price": 300,
+      "priceUnit": "/ kavanoz",
+      "badge": "Yeni",
+      "save": "",
+      "desc": "Leblebiden yapılan sürülebilir krema. Ekmeğe, krepe ya da yanında leblebi kurabiyesiyle kahvaltı sofrasına.",
+      "image": "/images/urun-friggy-kremlebi.webp",
+      "featured": false,
+      "imgFit": "contain"
+    },
+    {
+      "id": "friggy-hashasella",
+      "name": "Friggy Haşhaşella Haşhaş Kreması",
+      "unit": "Cam kavanoz — Friggy",
+      "price": 300,
+      "priceUnit": "/ kavanoz",
+      "badge": "Yeni",
+      "save": "",
+      "desc": "Haşhaşın kendine has tadı sürülebilir kremada. Kahvaltıda ekmeğe, tatlılarda ve krepte.",
+      "image": "/images/urun-friggy-hashasella.webp",
+      "featured": false
+    },
+    {
+      "id": "friggy-fistik-ezmesi",
+      "name": "Friggy Şekersiz Parçacıklı Fıstık Ezmesi",
+      "unit": "Cam kavanoz — Friggy",
+      "price": 300,
+      "priceUnit": "/ kavanoz",
+      "badge": "Yeni",
+      "save": "",
+      "desc": "%100 fıstık, şeker eklenmemiş, parçacıklı fıstık ezmesi. Kahvaltıya, smoothie'ye, sporculara.",
+      "image": "/images/urun-friggy-fistik-ezmesi.webp",
+      "featured": false
+    },
+    {
+      "id": "friggy-cilek-kremasi",
+      "name": "Friggy Çilek Kreması",
+      "unit": "Cam kavanoz — Friggy",
+      "price": 300,
+      "priceUnit": "/ kavanoz",
+      "badge": "Yeni",
+      "save": "",
+      "desc": "İçinde dondurularak kurutulmuş çilek tozu bulunan pembe çilek kreması. Ekmeğe, krepe, çocukların kahvaltısına.",
+      "image": "/images/urun-friggy-cilek-kremasi.webp",
+      "featured": false,
+      "imgFit": "contain"
     }
   ],
   "gallery": [

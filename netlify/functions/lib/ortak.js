@@ -25,7 +25,11 @@ const URUNLER = {
   'mh-sade':                { ad: 'Sade Met Helvası 400 gr',            fiyat: 213,  agirlikKg: 0.5, olcu: [13, 25, 23] },
   'mh-karisik':             { ad: 'Karışık Met Helvası 400 gr',         fiyat: 213,  agirlikKg: 0.5, olcu: [13, 25, 23] },
   'mh-hediyelik':           { ad: 'Hediyelik Met Helvası 300 gr',       fiyat: 213,  agirlikKg: 0.4, olcu: [13, 25, 23] },
-  'uclu-paket':             { ad: 'Üçlü Paket (Helva + Kurabiye + Kestane)', fiyat: 795, agirlikKg: 1.8, olcu: [13, 25, 23] }
+  'uclu-paket':             { ad: 'Üçlü Paket (Helva + Kurabiye + Kestane)', fiyat: 795, agirlikKg: 1.8, olcu: [13, 25, 23] },
+  'friggy-kremlebi':        { ad: 'Friggy Kremlebi Leblebi Kreması',    fiyat: 300,  agirlikKg: 0.6, olcu: [13, 25, 23] },
+  'friggy-hashasella':      { ad: 'Friggy Haşhaşella Haşhaş Kreması',   fiyat: 300,  agirlikKg: 0.6, olcu: [13, 25, 23] },
+  'friggy-fistik-ezmesi':   { ad: 'Friggy Şekersiz Parçacıklı Fıstık Ezmesi', fiyat: 300, agirlikKg: 0.6, olcu: [13, 25, 23] },
+  'friggy-cilek-kremasi':   { ad: 'Friggy Çilek Kreması',               fiyat: 300,  agirlikKg: 0.6, olcu: [13, 25, 23] }
 };
 
 // Eski kod "FIYAT_LISTESI" adıyla kullanıyordu; aynı veriyi sağlar.
