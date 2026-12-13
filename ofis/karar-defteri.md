@@ -142,3 +142,8 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Ölçüt (7 gün, 18.12): yorum/etiket ≥ 5 ve kaydetme ≥ 5. Tutarsa "yoklama" formatı haftalık seri olur; tutmazsa hero tepsi görseli 14 gün yasak listesine.
 - Not: hero/hero-mobil tepsi fotoğrafı son kullanılabilir temiz gerçek görsel; yasaklı görsellere eklendi (7 gün). Yunus Usta yazısız gerçek 36'lı koli fotoğrafı yok → satış konseptleri tıkanıyor.
 - gecici/ dosyası paylaşımdan sonra silindi (a69d752). kurabiyes.com erişimi buluttan yine 403; URL önceden doğrulanamadı, yayın başarılı.
+
+## 13 Aralık 2026 — "3 malzeme" Reels (Ümit kamera karşısında)
+- Ümit kendisi çekti (6 çekim). Montaj: kesik duraksamalar, kelime kelime altyazı, üst etiketler, 10lu paket 990 TL kapanış kartı; sokak uğultusu temizlendi; ElevenLabs akustik müzik (enstrümantal, konuşmada otomatik kısılır).
+- Ümit isteğiyle onun yerine paylaşıldı: Instagram Reels, media id 18023042195956738, 17:51.
+- Ölçüt: 7 gün sonra erişim/kaydetme/yorum, önceki Reels ortalamasıyla karşılaştırılacak.
