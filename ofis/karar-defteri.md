@@ -147,3 +147,4 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Ümit kendisi çekti (6 çekim). Montaj: kesik duraksamalar, kelime kelime altyazı, üst etiketler, 10lu paket 990 TL kapanış kartı; sokak uğultusu temizlendi; ElevenLabs akustik müzik (enstrümantal, konuşmada otomatik kısılır).
 - Ümit isteğiyle onun yerine paylaşıldı: Instagram Reels, media id 18023042195956738, 17:51.
 - Ölçüt: 7 gün sonra erişim/kaydetme/yorum, önceki Reels ortalamasıyla karşılaştırılacak.
+- 13 Ara 18:20: Ümit isteğiyle "3 malzeme" Reels reklamı ana kampanyaya eklendi ve açıldı: reklam 120253951534470763, set 120253509449880763 (Türkiye 25-55), video 1537707291511531. Bütçe değişmedi. IG gönderisinden doğrudan reklam (sosyal kanıt) Windsor bağlantısının IG erişimi olmadığı için yapılamadı (#222). Ölçüt: 3 günde vergili CPA ≤ 290 TL; 5 günde panel 500 TL harcayıp satış yoksa kapat. Geri alma: pause_ad 120253951534470763.
