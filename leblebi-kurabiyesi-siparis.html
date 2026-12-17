@@ -99,6 +99,11 @@ align-items:center;justify-content:center;margin:2.6rem auto 0;color:var(--maroo
 .site-footer nav{display:flex;flex-wrap:wrap;gap:16px}
 .site-footer .fnote{font-size:.82rem;color:#9c8675;width:100%;text-align:center;margin-top:1.2rem;border-top:1px solid rgba(255,255,255,.08);padding-top:1.2rem}
 @media(max-width:560px){.rel-grid{grid-template-columns:1fr}.post p{font-size:1.08rem}}
+  .urun-puan{display:inline-flex;align-items:center;gap:6px;margin-top:.6rem;font-size:.95rem;color:inherit;text-decoration:none;font-weight:600;}
+  .urun-puan:hover{text-decoration:underline;}
+  .up-yildiz{position:relative;display:inline-block;color:#e2d6c2;letter-spacing:1px;line-height:1;}
+  .up-yildiz::before{content:'★★★★★';}
+  .up-yildiz::after{content:'★★★★★';position:absolute;left:0;top:0;width:var(--d,0%);overflow:hidden;white-space:nowrap;color:#cda154;}
 </style>
 
 </head>
@@ -111,6 +116,7 @@ align-items:center;justify-content:center;margin:2.6rem auto 0;color:var(--maroo
   <span class="eyebrow">Sipariş</span>
   <h1>Leblebi Kurabiyesi Sipariş</h1>
   <div class="post-meta">Eskişehir Odunpazarı'ndan günlük taze · Tüm Türkiye'ye kargo</div>
+  <div id="urunPuan"></div>
   <div class="rule"></div>
 </div>
 <article class="post wrap">
@@ -177,4 +183,12 @@ align-items:center;justify-content:center;margin:2.6rem auto 0;color:var(--maroo
 </nav>
 <div class="fnote">Yunus Usta'dan 1986 · Eskişehir Odunpazarı · © 2026 Kurabiye's</div>
 </div></footer>
+<script>
+// Gerçek müşteri puanı (Google ortalaması + sitedeki onaylı yorumlar)
+fetch('/.netlify/functions/yorumlar').then(function(r){ return r.json(); }).then(function(v){
+  var g = v && v.ozet && v.ozet.genel; if(!g) return;
+  var ort = String(g.ortalama).replace('.',','), yuzde = Math.round(g.ortalama / 5 * 1000) / 10;
+  document.getElementById('urunPuan').innerHTML = '<a class="urun-puan" href="https://kurabiyes.com/#yorumlar" title="Google ve site yorumlarının ortalaması"><span class="up-yildiz" style="--d:'+yuzde+'%"></span>'+ort+' · '+g.adet+' yorum</a>';
+}).catch(function(){});
+</script>
 </body></html>

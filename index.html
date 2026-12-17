@@ -540,6 +540,12 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
   .yz-not{font-size:.8rem;color:#7a6250;margin-top:.7rem;}
   .yz-mesaj{margin-top:.9rem;font-weight:600;font-size:.92rem;}
   .yz-mesaj.hata{color:#b3261e;} .yz-mesaj.tamam{color:#2e7d32;}
+  .urun-puan{display:inline-flex;align-items:center;gap:6px;margin:.35rem 0 .1rem;font-size:.85rem;color:#7a5d4c;text-decoration:none;font-weight:600;}
+  .urun-puan b{color:var(--espresso);}
+  .urun-puan:hover{text-decoration:underline;}
+  .up-yildiz{position:relative;display:inline-block;color:#e2d6c2;letter-spacing:1px;font-size:1rem;line-height:1;}
+  .up-yildiz::before{content:'★★★★★';}
+  .up-yildiz::after{content:'★★★★★';position:absolute;left:0;top:0;width:var(--d,0%);overflow:hidden;white-space:nowrap;color:var(--gold);}
   .greview-cta{max-width:620px;margin:2.6rem auto 0;text-align:center;background:#fff;border:1px solid rgba(125,31,44,0.12);border-radius:18px;padding:2rem 1.6rem;box-shadow:var(--shadow);}
   .greview-cta .g-stars{font-size:1.4rem;color:var(--gold);letter-spacing:4px;margin-bottom:0.5rem;}
   .greview-cta h3{font-family:'Cormorant Garamond',serif;color:var(--maroon);font-size:1.5rem;margin-bottom:0.4rem;}
@@ -1686,6 +1692,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
         <div class="product-body">
           <h3>${p.name}</h3>
           <div class="unit">${p.unit}</div>
+          <div class="urun-puan-yer">${window.urunPuanHtml ? window.urunPuanHtml() : ''}</div>
           <div class="product-price">${p.oldPrice ? `<span class="price-old">${p.oldPrice.toLocaleString('tr-TR')} TL</span>` : ''} ${p.price.toLocaleString('tr-TR')} TL <small>${p.priceUnit}</small></div>
           <div class="save-row">
             ${p.oldPrice ? `<span class="discount-chip">%${Math.round((p.oldPrice - p.price) / p.oldPrice * 100)} İndirim</span>` : ''}
@@ -2470,7 +2477,11 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
     var tum = [], filtre = 'hepsi', gosterilen = 9;
     function k(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function yildiz(p){ p = Math.round(p); return '★★★★★'.slice(0,p) + '☆☆☆☆☆'.slice(0,5-p); }
-    function tarih(t){ try{ return new Date(t).toLocaleDateString('tr-TR',{month:'long',year:'numeric'}); }catch(e){ return ''; } }
+    function tarih(t, yaklasik){ try{ var d = new Date(t);
+      if(!yaklasik) return d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
+      // Google yalnızca "4 ay önce" gibi gösterdiği için tarih yaklaşık: bir yıldan eskiyse sadece yıl
+      return '≈ ' + ((Date.now() - d) > 330*864e5 ? String(d.getFullYear()) : d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'}));
+    }catch(e){ return ''; } }
     function ciz(){
       var secili = tum.filter(function(r){ return filtre==='hepsi' || r.kaynak===filtre; });
       if(!secili.length){ liste.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#7a6250">Henüz yorum yok. İlk yorumu siz yazın!</p>'; dahaBtn.hidden = true; return; }
@@ -2478,7 +2489,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
         return '<article class="yz-kart"><div class="yz-kart-ust"><span class="yz-ad">'+k(r.ad)+'</span><span class="yz-kaynak '+k(r.kaynak)+'">'+k(ADLAR[r.kaynak]||r.kaynak)+'</span></div>'
           + (r.puan ? '<div class="yz-yildiz" aria-label="'+r.puan+' / 5">'+yildiz(r.puan)+'</div>' : '')
           + '<p class="yz-metin">'+k(r.metin)+'</p>'
-          + '<div class="yz-alt">'+(r.urun ? k(r.urun)+' · ' : '')+k(tarih(r.tarih))+'</div></article>';
+          + '<div class="yz-alt">'+(r.urun ? k(r.urun)+' · ' : '')+k(tarih(r.tarih, r.yaklasik))+'</div></article>';
       }).join('');
       dahaBtn.hidden = secili.length <= gosterilen;
     }
@@ -2488,6 +2499,15 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
       if(o.site) h += '<div class="yz-ozet-kart"><b>'+String(o.site.ortalama).replace('.',',')+'</b><div><span class="yz-yildiz">'+yildiz(o.site.ortalama)+'</span><small>'+o.site.adet+' site yorumu</small></div></div>';
       if(o.google) h += '<a class="yz-ozet-kart" href="'+k(o.google.link)+'" target="_blank" rel="noopener"><b>'+String(o.google.puan).replace('.',',')+'</b><div><span class="yz-yildiz">'+yildiz(o.google.puan)+'</span><small>Google’da '+o.google.adet+' yorum · tümünü gör</small></div></a>';
       ozetEl.innerHTML = h;
+      if(o.genel){
+        // Ürün kartlarındaki puan: Google ortalaması + sitedeki onaylı yorumlar (gerçek yıldızlar, uydurma yok)
+        window.urunPuanHtml = function(){
+          var ort = o.genel.ortalama, yuzde = Math.round(ort / 5 * 1000) / 10;
+          return '<a class="urun-puan" href="#yorumlar" title="Google ve site yorumlarının ortalaması" aria-label="5 üzerinden '+String(ort).replace('.',',')+' puan, '+o.genel.adet+' yorum">'
+            + '<span class="up-yildiz" style="--d:'+yuzde+'%"></span><b>'+String(ort).replace('.',',')+'</b> ('+o.genel.adet+' yorum)</a>';
+        };
+        [].forEach.call(document.querySelectorAll('.urun-puan-yer'), function(el){ el.innerHTML = window.urunPuanHtml(); });
+      }
       tum = (v.site||[]).concat(v.ice||[]);
       var kaynaklar = ['site','google','instagram'].filter(function(x){ return tum.some(function(r){ return r.kaynak===x; }); });
       if(kaynaklar.length > 1){

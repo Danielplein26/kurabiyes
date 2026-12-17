@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Google ve Instagram'dan alınan GERÇEK yorumlar. Metinler kaynaktaki haliyle, kelimesi kelimesine; düzeltme, kısaltma, birleştirme YAPMA. Instagram yorumlarında yıldız yoktur, puan ekleme. Kişisel veri (profil fotoğrafı, telefon, tam ad) ekleme; ad alanı kısaltılmış gösterilir.",
+  "_aciklama": "Google ve Instagram'dan alınan GERÇEK yorumlar. Metinler kaynaktaki haliyle, kelimesi kelimesine; düzeltme, kısaltma, birleştirme YAPMA. Instagram yorumlarında yıldız yoktur, puan ekleme. Google yorumlarında puan Google'daki yıldızdır. Kişisel veri (profil fotoğrafı, telefon, tam ad) ekleme; ad alanına yalnızca kısaltılmış ad / maskeli kullanıcı adı yaz. Google tarihleri Google'ın gösterdiği 'X ay/yıl önce' bilgisinden yaklaşık hesaplandı (yaklasik: true).",
   "googleOzet": {
     "puan": 4.6,
     "adet": 17,
@@ -9,39 +9,103 @@
   "yorumlar": [
     {
       "kaynak": "instagram",
-      "ad": "@enginozdemir3460",
+      "ad": "@eng•••",
       "tarih": "2026-11-23",
       "metin": "Leblebi kurabiyesini çok severim.Ailecek çok severiz, herkesin bir anısına denk gelen tarafı vardır. Beşli paketten aldım, diğer ürünlerde de istedim.2 günde elime ulaştı, çok iyi ambalajlanmış, korunarak gönderilmesi sağlanmış, bir tane  bile dağılan şekli bozulan kurabiye yoktu,  müthiş lezzetli ve sanki kendi mutfağımda pişirilmiş gibi taze ve anne eli değmiş gibi. KurabiYe'S kesinlikle Yes. Ellerinize emeğinize sağlık.şiödiden 2 kutu gitti bile😃🥰🤗👏👏"
     },
     {
       "kaynak": "instagram",
-      "ad": "@cafersahan_26_17_esk",
+      "ad": "@caf•••",
       "tarih": "2026-12-11",
       "metin": "2 gün önce teslim aldım mükemmel kurabiye gurbette bu lezzetten mahrum bırakmadığınız için teşekkür ediyorum elinize sağlık Çanakkaleden selamlar ❤️"
     },
     {
       "kaynak": "instagram",
-      "ad": "@saracderya0",
+      "ad": "@sar•••",
       "tarih": "2026-12-05",
       "metin": "Siparişlerim bugün elime ulaştı koliyi açınca mis gibi leblebi kokusu geldi . Çok teşekkür ederim."
     },
     {
       "kaynak": "instagram",
-      "ad": "@selisttt",
+      "ad": "@sel•••",
       "tarih": "2026-12-01",
       "metin": "Eşim almış nefis ,daha önce yediklerimiz gibi değil ,ellerinize sağlık 🍀"
     },
     {
       "kaynak": "instagram",
-      "ad": "@mehmetterzioglu26",
+      "ad": "@meh•••",
       "tarih": "2026-12-13",
       "metin": "🔥cok taze bagimlilik yapar"
     },
     {
       "kaynak": "instagram",
-      "ad": "@av.musacetintas",
+      "ad": "@av.•••",
       "tarih": "2026-12-14",
       "metin": "Çayın yanında vazgeçilmezimiz 👏"
+    },
+    {
+      "kaynak": "google",
+      "ad": "Nuri A.",
+      "puan": 5,
+      "tarih": "2026-12-10",
+      "yaklasik": true,
+      "metin": "kestane şekeri çayla süper"
+    },
+    {
+      "kaynak": "google",
+      "ad": "Faik Ç.",
+      "puan": 5,
+      "tarih": "2026-11-17",
+      "yaklasik": true,
+      "metin": "Tek kelimeyle muhteşem. Leblebi helvası alırdım arada eski nostaljik bir dükkandan. Kurabiye’s den sonra artık hiç ihtiyacım kalmadı. Hem doyurucu hem lezzetli, tatlı ayarı mükemmel. Ellerine sağlık yapanların."
+    },
+    {
+      "kaynak": "google",
+      "ad": "İlhan B.",
+      "puan": 4,
+      "tarih": "2026-08-17",
+      "yaklasik": true,
+      "metin": "Doğal ve sağlıklı ürünlere verdiğiniz emekten dolayı saygı ve sevgilerimi iletiyorum"
+    },
+    {
+      "kaynak": "google",
+      "ad": "Semra A.",
+      "puan": 5,
+      "tarih": "2026-08-17",
+      "yaklasik": true,
+      "metin": "İlk defa denemek istedim harikaymış bundan böyle canımız çektiğinde hemen sipariş vereceğim tavsiye ederim emeklerine sağlık 🤲"
+    },
+    {
+      "kaynak": "google",
+      "ad": "Erdal Y.",
+      "puan": 5,
+      "tarih": "2026-07-17",
+      "yaklasik": true,
+      "metin": "Mutlaka uğrayın, taptaze ürünler. Sahibi de çok beyfendi bir insan. Biz gittiğimizde kapatmıştı. Bizim icin yeniden açtı ve 1 kutu da hediye etti. Böyle esnafların kıymetini bilmek lazim"
+    },
+    {
+      "kaynak": "google",
+      "ad": "Cevat K.",
+      "puan": 4,
+      "tarih": "2026-01-17",
+      "yaklasik": true,
+      "metin": "Taze ve güzel tatlar sunuyor."
+    },
+    {
+      "kaynak": "google",
+      "ad": "Serkan C.",
+      "puan": 5,
+      "tarih": "2023-12-17",
+      "yaklasik": true,
+      "metin": "Kurabiye lezzetliydi."
+    },
+    {
+      "kaynak": "google",
+      "ad": "Ali D.",
+      "puan": 5,
+      "tarih": "2022-12-17",
+      "yaklasik": true,
+      "metin": "Kurabiyeleri gerçekten çok lezzetli. Kesinlikle tavsiye ederim"
     }
   ]
 }

@@ -31,13 +31,20 @@ exports.handler = async (event) => {
     ad: r.kaynak === 'instagram' ? maskeliKullanici(r.ad) : y.kisaAd(r.ad),
     puan: r.kaynak === 'google' && r.puan ? r.puan : null,
     metin: r.metin,
-    tarih: r.tarih
-  }));
+    tarih: r.tarih,
+    yaklasik: !!r.yaklasik
+  })).sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
 
   const puanlar = site.map(r => r.puan);
+  const g = ICE.googleOzet || null;
+  // Genel puan: Google'ın kendi ortalaması (tüm Google yorumları) + sitedeki onaylı yorumlar.
+  // Yalnızca gerçek yıldızlar sayılır; Instagram yorumlarında yıldız yok, hesaba girmez.
+  const toplamAdet = (g ? g.adet : 0) + puanlar.length;
+  const toplamPuan = (g ? g.puan * g.adet : 0) + puanlar.reduce((a, b) => a + b, 0);
   const ozet = {
     site: puanlar.length ? { ortalama: Math.round(puanlar.reduce((a, b) => a + b, 0) / puanlar.length * 10) / 10, adet: puanlar.length } : null,
-    google: ICE.googleOzet || null
+    google: g,
+    genel: toplamAdet ? { ortalama: Math.round(toplamPuan / toplamAdet * 10) / 10, adet: toplamAdet } : null
   };
 
   return {
