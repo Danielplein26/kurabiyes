@@ -543,6 +543,10 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
   .urun-puan{display:inline-flex;align-items:center;gap:6px;margin:.35rem 0 .1rem;font-size:.85rem;color:#7a5d4c;text-decoration:none;font-weight:600;}
   .urun-puan b{color:var(--espresso);}
   .urun-puan:hover{text-decoration:underline;}
+  #googleRozet{margin-top:1rem;}
+  .google-rozet{display:inline-flex;align-items:center;gap:8px;padding:.45rem 1rem;border-radius:999px;background:#fff;border:1px solid #ead9bf;font-size:.92rem;color:#5d4536;text-decoration:none;font-weight:600;}
+  .google-rozet b{color:var(--espresso);}
+  .google-rozet:hover{border-color:#cda154;}
   .up-yildiz{position:relative;display:inline-block;color:#e2d6c2;letter-spacing:1px;font-size:1rem;line-height:1;}
   .up-yildiz::before{content:'★★★★★';}
   .up-yildiz::after{content:'★★★★★';position:absolute;left:0;top:0;width:var(--d,0%);overflow:hidden;white-space:nowrap;color:var(--gold);}
@@ -1130,6 +1134,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
       <span class="eyebrow">Taze Fırından</span>
       <h2>Leblebi Kurabiyesi</h2>
       <p>200 gr'lık paketler halinde, en az 5 paketten oluşan setler ile satışa sunulur. 5'li pakette 200 gr'ın fiyatı 110 TL; 10'lu pakette 99 TL'ye, 36'lı kolide 65 TL'ye düşer.</p>
+      <div id="googleRozet"></div>
     </div>
 
     <div class="product-grid" id="productGrid">
@@ -1692,7 +1697,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
         <div class="product-body">
           <h3>${p.name}</h3>
           <div class="unit">${p.unit}</div>
-          <div class="urun-puan-yer">${window.urunPuanHtml ? window.urunPuanHtml() : ''}</div>
+          <div class="urun-puan-yer" data-urun="${p.id}">${window.urunPuanHtml ? window.urunPuanHtml(p.id) : ''}</div>
           <div class="product-price">${p.oldPrice ? `<span class="price-old">${p.oldPrice.toLocaleString('tr-TR')} TL</span>` : ''} ${p.price.toLocaleString('tr-TR')} TL <small>${p.priceUnit}</small></div>
           <div class="save-row">
             ${p.oldPrice ? `<span class="discount-chip">%${Math.round((p.oldPrice - p.price) / p.oldPrice * 100)} İndirim</span>` : ''}
@@ -2499,15 +2504,21 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
       if(o.site) h += '<div class="yz-ozet-kart"><b>'+String(o.site.ortalama).replace('.',',')+'</b><div><span class="yz-yildiz">'+yildiz(o.site.ortalama)+'</span><small>'+o.site.adet+' site yorumu</small></div></div>';
       if(o.google) h += '<a class="yz-ozet-kart" href="'+k(o.google.link)+'" target="_blank" rel="noopener"><b>'+String(o.google.puan).replace('.',',')+'</b><div><span class="yz-yildiz">'+yildiz(o.google.puan)+'</span><small>Google’da '+o.google.adet+' yorum · tümünü gör</small></div></a>';
       ozetEl.innerHTML = h;
-      if(o.genel){
-        // Ürün kartlarındaki puan: Google ortalaması + sitedeki onaylı yorumlar (gerçek yıldızlar, uydurma yok)
-        window.urunPuanHtml = function(){
-          var ort = o.genel.ortalama, yuzde = Math.round(ort / 5 * 1000) / 10;
-          return '<a class="urun-puan" href="#yorumlar" title="Google ve site yorumlarının ortalaması" aria-label="5 üzerinden '+String(ort).replace('.',',')+' puan, '+o.genel.adet+' yorum">'
-            + '<span class="up-yildiz" style="--d:'+yuzde+'%"></span><b>'+String(ort).replace('.',',')+'</b> ('+o.genel.adet+' yorum)</a>';
-        };
-        [].forEach.call(document.querySelectorAll('.urun-puan-yer'), function(el){ el.innerHTML = window.urunPuanHtml(); });
+      // Mağazanın Google puanı: sayfada bir kez, ürünler bölümünün başında
+      var rozet = document.getElementById('googleRozet');
+      if(rozet && o.google){
+        var gy = Math.round(o.google.puan / 5 * 1000) / 10;
+        rozet.innerHTML = '<a class="google-rozet" href="'+k(o.google.link)+'" target="_blank" rel="noopener" title="Mağazamızın Google puanı">Google’da <b>'+String(o.google.puan).replace('.',',')+'</b> <span class="up-yildiz" style="--d:'+gy+'%"></span> · '+o.google.adet+' yorum</a>';
       }
+      // Ürün kartı: yalnızca o ürüne ait onaylı site yorumları varsa yıldız gösterilir
+      var up = o.urunler || {};
+      window.urunPuanHtml = function(id){
+        var x = up[id]; if(!x) return '';
+        var yuzde = Math.round(x.ortalama / 5 * 1000) / 10, s = String(x.ortalama).replace('.',',');
+        return '<a class="urun-puan" href="#yorumlar" title="Bu ürün için müşteri yorumları" aria-label="5 üzerinden '+s+' puan, '+x.adet+' yorum">'
+          + '<span class="up-yildiz" style="--d:'+yuzde+'%"></span><b>'+s+'</b> ('+x.adet+' yorum)</a>';
+      };
+      [].forEach.call(document.querySelectorAll('.urun-puan-yer'), function(el){ el.innerHTML = window.urunPuanHtml(el.getAttribute('data-urun')); });
       tum = (v.site||[]).concat(v.ice||[]);
       var kaynaklar = ['site','google','instagram'].filter(function(x){ return tum.some(function(r){ return r.kaynak===x; }); });
       if(kaynaklar.length > 1){

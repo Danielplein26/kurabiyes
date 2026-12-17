@@ -33,7 +33,7 @@ function kisaAd(ad) {
 
 // Sitede gösterilecek alanlar (anahtar, IP vb. ASLA dışarı çıkmaz)
 function herkeseAcik(k) {
-  return { id: k.id, kaynak: 'site', ad: kisaAd(k.ad), puan: k.puan, metin: k.yorum, urun: k.urun || '', tarih: k.tarih };
+  return { id: k.id, kaynak: 'site', ad: kisaAd(k.ad), puan: k.puan, metin: k.yorum, urun: k.urun || '', urunKodu: k.urunKodu || '', tarih: k.tarih };
 }
 
 module.exports = { depo, yeniId, yeniAnahtar, ipHash, kisaAd, herkeseAcik };

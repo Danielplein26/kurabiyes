@@ -184,11 +184,12 @@ align-items:center;justify-content:center;margin:2.6rem auto 0;color:var(--maroo
 <div class="fnote">Yunus Usta'dan 1986 · Eskişehir Odunpazarı · © 2026 Kurabiye's</div>
 </div></footer>
 <script>
-// Gerçek müşteri puanı (Google ortalaması + sitedeki onaylı yorumlar)
+// Mağazanın Google puanı (sayfada bir kez; ürüne özel puan değildir)
 fetch('/.netlify/functions/yorumlar').then(function(r){ return r.json(); }).then(function(v){
-  var g = v && v.ozet && v.ozet.genel; if(!g) return;
-  var ort = String(g.ortalama).replace('.',','), yuzde = Math.round(g.ortalama / 5 * 1000) / 10;
-  document.getElementById('urunPuan').innerHTML = '<a class="urun-puan" href="https://kurabiyes.com/#yorumlar" title="Google ve site yorumlarının ortalaması"><span class="up-yildiz" style="--d:'+yuzde+'%"></span>'+ort+' · '+g.adet+' yorum</a>';
+  var g = v && v.ozet && v.ozet.google; if(!g) return;
+  var ort = String(g.puan).replace('.',','), yuzde = Math.round(g.puan / 5 * 1000) / 10;
+  var link = /^https:\/\/(www\.)?google\.com\/maps\//.test(g.link || '') ? g.link : 'https://kurabiyes.com/#yorumlar';
+  document.getElementById('urunPuan').innerHTML = '<a class="urun-puan" href="'+link+'" target="_blank" rel="noopener" title="Mağazamızın Google puanı">Google’da '+ort+' <span class="up-yildiz" style="--d:'+yuzde+'%"></span> · '+g.adet+' yorum</a>';
 }).catch(function(){});
 </script>
 </body></html>

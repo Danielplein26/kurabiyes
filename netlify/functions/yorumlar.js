@@ -7,6 +7,7 @@
 
 const y = require('./lib/yorum-depo');
 const ICE = require('./lib/ice-aktarilan-yorumlar.json');
+const { URUNLER } = require('./lib/ortak');
 
 // Instagram kullanıcı adının tamamı gösterilmez: "@enginozdemir3460" -> "@eng•••"
 function maskeliKullanici(ad) {
@@ -35,16 +36,25 @@ exports.handler = async (event) => {
     yaklasik: !!r.yaklasik
   })).sort((a, b) => String(b.tarih).localeCompare(String(a.tarih)));
 
+  const ort = arr => Math.round(arr.reduce((a, b) => a + b, 0) / arr.length * 10) / 10;
   const puanlar = site.map(r => r.puan);
-  const g = ICE.googleOzet || null;
-  // Genel puan: Google'ın kendi ortalaması (tüm Google yorumları) + sitedeki onaylı yorumlar.
-  // Yalnızca gerçek yıldızlar sayılır; Instagram yorumlarında yıldız yok, hesaba girmez.
-  const toplamAdet = (g ? g.adet : 0) + puanlar.length;
-  const toplamPuan = (g ? g.puan * g.adet : 0) + puanlar.reduce((a, b) => a + b, 0);
+
+  // Ürün bazlı puan: SADECE o ürün için sitede bırakılıp onaylanmış yorumlar.
+  // Mağazanın genel Google puanı ürünlere basılmaz (yorumlar ürüne göre ayrılmıyor).
+  const adaGoreKod = {};
+  Object.keys(URUNLER || {}).forEach(k => { adaGoreKod[URUNLER[k].ad] = k; });
+  const urunPuanlari = {};
+  site.forEach(r => {
+    const kod = (r.urunKodu && URUNLER[r.urunKodu]) ? r.urunKodu : adaGoreKod[r.urun];
+    if (kod) (urunPuanlari[kod] = urunPuanlari[kod] || []).push(r.puan);
+  });
+  const urunler = {};
+  Object.keys(urunPuanlari).forEach(k => { urunler[k] = { ortalama: ort(urunPuanlari[k]), adet: urunPuanlari[k].length }; });
+
   const ozet = {
-    site: puanlar.length ? { ortalama: Math.round(puanlar.reduce((a, b) => a + b, 0) / puanlar.length * 10) / 10, adet: puanlar.length } : null,
-    google: g,
-    genel: toplamAdet ? { ortalama: Math.round(toplamPuan / toplamAdet * 10) / 10, adet: toplamAdet } : null
+    site: puanlar.length ? { ortalama: ort(puanlar), adet: puanlar.length } : null,
+    google: ICE.googleOzet || null,
+    urunler
   };
 
   return {

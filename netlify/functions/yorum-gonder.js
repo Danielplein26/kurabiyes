@@ -49,7 +49,7 @@ exports.handler = async (event) => {
 
   const kayit = {
     id: y.yeniId(), anahtar: y.yeniAnahtar(), durum: 'bekliyor',
-    puan, ad, yorum, urun, tarih: new Date().toISOString()
+    puan, ad, yorum, urun, urunKodu: urun ? urunKodu : '', tarih: new Date().toISOString()
   };
   try {
     await d.setJSON('bekleyen/' + kayit.id, kayit);
