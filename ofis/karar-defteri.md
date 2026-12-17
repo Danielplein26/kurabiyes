@@ -149,3 +149,9 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Ölçüt: 7 gün sonra erişim/kaydetme/yorum, önceki Reels ortalamasıyla karşılaştırılacak.
 - 13 Ara 18:20: Ümit isteğiyle "3 malzeme" Reels reklamı ana kampanyaya eklendi ve açıldı: reklam 120253951534470763, set 120253509449880763 (Türkiye 25-55), video 1537707291511531. Bütçe değişmedi. IG gönderisinden doğrudan reklam (sosyal kanıt) Windsor bağlantısının IG erişimi olmadığı için yapılamadı (#222). Ölçüt: 3 günde vergili CPA ≤ 290 TL; 5 günde panel 500 TL harcayıp satış yoksa kapat. Geri alma: pause_ad 120253951534470763.
 - 16 Ara 00:30: Ümit "3 malzeme" Reels için IG gönderisini kullanan yeni reklamı kendisi kurdu (Çoğalt → Mevcut gönderiyi kullan). Ümit isteğiyle ayrı yüklenmiş eski kopya durduruldu: reklam 120253951534470763 (pause_ad). Geri alma: enable_ad 120253951534470763.
+
+## 17 Ara 2026 13:20 — 3 malzeme IG-gönderisi kopyası durduruldu
+- Veri (14–17 Ara): eski "Reels – 3 Malzeme (Ümit kamera)" 14–15 Ara 1.760 TL panel → 11 satış (vergili CPA ≈ 202). IG-gönderisi kopyası (120253984761350763) 16–17 Ara 978 TL → 2 satış (vergili CPA ≈ 616); sepete ekleme→ödeme açma %21 (eski reklam %70).
+- Karar: IG kopyası durduruldu (kaybedeni durdurma, 🟢). Eski reklam (120253951534470763) açık kalıyor.
+- 17 Ara 10:50: TEST Kapıda Ödeme Güven tekrar açıldı, set bütçesi 581→650 TL (Ümit onayı). Kapıda setine IG kopyası eklendi (120254007061660763).
+- Geri alma: enable_ad 120253984761350763.
