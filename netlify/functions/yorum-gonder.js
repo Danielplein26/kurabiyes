@@ -63,6 +63,7 @@ exports.handler = async (event) => {
   try {
     const govde = new URLSearchParams({
       'form-name': 'yorumlar',
+      subject: `Yeni yorum (${puan}/5) - onay bekliyor`,
       puan: '★'.repeat(puan) + '☆'.repeat(5 - puan) + ` (${puan}/5)`,
       ad, yorum, urun: urun || '-',
       tarih: new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }),
