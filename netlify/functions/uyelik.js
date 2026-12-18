@@ -5,14 +5,15 @@
 // siparis@kurabiyes.com göndericisi), kodu yazınca giriş yapar. Şifre yok.
 // Hesap bilgileri Netlify Blobs'ta ('uyeler' deposu) durur:
 //   u/<e-posta özeti> : { eposta, ad, telefon, il, ilce, adres, teller[], olusturma, guncelleme }
-//   kod/<e-posta özeti>: { h (kodun özeti), e (son geçerlilik), n (deneme), g[] (gönderim zamanları) }
+//   kod/<e-posta özeti>: { g[] (son bir saatteki kod gönderim zamanları) }
+//   deneme/<bilet özeti>: { n (yanlış deneme), kullanildi }
 // Siparişler, hesaba BAĞLANMIŞ (telefon + sipariş no ile kanıtlanmış) telefonlar
 // için Basit Kargo'dan anlık okunur. Profilde yazan telefon tek başına sipariş
 // göstermez (başkasının numarası yazılabileceği için).
 //
 // İstekler (POST, JSON), "oturum" = imzalı, 60 gün geçerli kısa metin:
-//   { islem:'kodGonder',  eposta }                       → { ok }
-//   { islem:'kodDogrula', eposta, kod }                  → { oturum, profil, yeni }
+//   { islem:'kodGonder',  eposta }                       → { ok, bilet }
+//   { islem:'kodDogrula', eposta, kod, bilet }           → { oturum, profil, yeni }
 //   { islem:'profil',     oturum }                       → { profil }
 //   { islem:'profilKaydet', oturum, ad?, telefon?, il?, ilce?, adres? } → { profil }
 //   { islem:'siparisler', oturum }                       → { siparisler, bagliTel }
@@ -59,7 +60,27 @@ const epostaOzeti = (e) => crypto.createHash('sha256').update('kurabiyes-uye:' +
 
 function depo(event) {
   if (event && event.blobs) connectLambda(event);
-  return getStore({ name: 'uyeler', consistency: 'strong' });
+  return getStore('uyeler');
+}
+
+// Giriş kodu depoya yazılmaz: imzalı "bilet" + bilete bağlı 6 hane.
+// (Depo okuması birkaç saniye gecikse bile kod doğrulaması çalışır.)
+function biletOlustur(eh) {
+  const veri = Buffer.from(JSON.stringify({ u: eh, e: Date.now() + KOD_DK * 60e3, r: crypto.randomBytes(9).toString('base64url') })).toString('base64url');
+  return veri + '.' + hmac('bilet|' + veri);
+}
+function biletCoz(b) {
+  if (typeof b !== 'string' || b.length > 400 || !b.includes('.')) return null;
+  const [veri, im] = b.split('.');
+  if (!esit(im, hmac('bilet|' + veri))) return null;
+  try {
+    const j = JSON.parse(Buffer.from(veri, 'base64url').toString('utf8'));
+    return j && typeof j.u === 'string' && j.r ? { ...j, id: crypto.createHash('sha256').update(veri).digest('hex').slice(0, 32) } : null;
+  } catch { return null; }
+}
+function biletKodu(bilet) {
+  const h = crypto.createHmac('sha256', gizli()).update('kod|' + bilet).digest();
+  return String(h.readUInt32BE(0) % 1000000).padStart(6, '0');
 }
 
 function oturumOlustur(eh, olusturma) {
@@ -153,12 +174,12 @@ exports.handler = async (event) => {
       if (!(await ipSiniri(d, event, 'kod', IP_KOD_SAATLIK)))
         return json(429, { error: 'Çok fazla deneme yapıldı. Lütfen bir saat sonra tekrar deneyin.' });
 
-      const kod = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+      const bilet = biletOlustur(eh);
       gonderimler.push(simdi);
-      await d.setJSON('kod/' + eh, { h: hmac('kod|' + eh + '|' + kod), e: simdi + KOD_DK * 60e3, n: 0, g: gonderimler });
-      const gitti = await girisKoduGonder(eposta, kod);
+      await d.setJSON('kod/' + eh, { g: gonderimler });
+      const gitti = await girisKoduGonder(eposta, biletKodu(bilet));
       if (!gitti) return json(502, { error: 'Kod e-postası şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin.' });
-      return json(200, { ok: true });
+      return json(200, { ok: true, bilet });
     }
 
     // ---- 2) Kodu doğrula → giriş ----
@@ -167,18 +188,19 @@ exports.handler = async (event) => {
       const kod = String(istek.kod || '').replace(/\D/g, '');
       if (!eposta || kod.length !== 6) return json(400, { error: 'E-postanıza gelen 6 haneli kodu yazın.' });
       const eh = epostaOzeti(eposta);
-      const k = await d.get('kod/' + eh, { type: 'json' });
-      if (!k || !k.h || !(k.e > Date.now())) return json(400, { error: 'Kodun süresi doldu. Lütfen yeni kod isteyin.' });
-      if (k.n >= KOD_DENEME) {
-        await d.setJSON('kod/' + eh, { g: k.g || [] });
-        return json(429, { error: 'Çok fazla yanlış deneme. Lütfen yeni kod isteyin.' });
-      }
-      if (!esit(hmac('kod|' + eh + '|' + kod), k.h)) {
-        k.n = (k.n || 0) + 1;
-        await d.setJSON('kod/' + eh, k);
+      const b = biletCoz(istek.bilet);
+      if (!b || b.u !== eh) return json(400, { error: 'Lütfen yeni kod isteyin.' });
+      if (!(b.e > Date.now())) return json(400, { error: 'Kodun süresi doldu. Lütfen yeni kod isteyin.' });
+      const dk = 'deneme/' + b.id;
+      const den = (await d.get(dk, { type: 'json' })) || { n: 0 };
+      if (den.kullanildi) return json(400, { error: 'Bu kod kullanıldı. Lütfen yeni kod isteyin.' });
+      if (den.n >= KOD_DENEME) return json(429, { error: 'Çok fazla yanlış deneme. Lütfen yeni kod isteyin.' });
+      if (!esit(biletKodu(istek.bilet), kod)) {
+        den.n++;
+        await d.setJSON(dk, den);
         return json(400, { error: 'Kod hatalı. Lütfen e-postanızdaki kodu kontrol edin.' });
       }
-      await d.setJSON('kod/' + eh, { g: k.g || [] }); // kod tek kullanımlık
+      await d.setJSON(dk, { n: den.n, kullanildi: true }); // kod tek kullanımlık
 
       let h = await d.get('u/' + eh, { type: 'json' });
       let yeni = false;

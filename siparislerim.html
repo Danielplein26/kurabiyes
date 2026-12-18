@@ -319,7 +319,7 @@
   $('uyeOlBtn').addEventListener('click', function(){ bolum('girisBolumu'); $('uyeEposta').focus(); });
 
   // ================= ÜYELİK =================
-  var uyeEposta = '';
+  var uyeEposta = '', uyeBilet = '';
   function kodGonder(){
     mesaj('uyeHata'); mesaj('uyeOk');
     var e = $('uyeEposta').value.trim();
@@ -327,7 +327,7 @@
     var btn = $('kodBtn'); btn.disabled = true; btn.textContent = 'Gönderiliyor...';
     uyeIstek({ islem:'kodGonder', eposta: e, 'bot-field': $('uyeBot').value }).then(function(j){
       if(j.ok){
-        uyeEposta = e;
+        uyeEposta = e; uyeBilet = j.bilet || '';
         $('kodGidenAdres').textContent = e;
         $('epostaAdimi').style.display = 'none'; $('kodAdimi').style.display = 'block';
         $('uyeKod').value = ''; $('uyeKod').focus();
@@ -342,7 +342,7 @@
   $('tekrarKodBtn').addEventListener('click', function(){
     mesaj('uyeHata'); mesaj('uyeOk');
     uyeIstek({ islem:'kodGonder', eposta: uyeEposta }).then(function(j){
-      if(j.ok) mesaj('uyeOk', 'Yeni kod gönderildi.'); else mesaj('uyeHata', j.error || 'Kod gönderilemedi.');
+      if(j.ok){ uyeBilet = j.bilet || ''; $('uyeKod').value = ''; mesaj('uyeOk', 'Yeni kod gönderildi. Son gelen kodu yazın.'); } else mesaj('uyeHata', j.error || 'Kod gönderilemedi.');
     }).catch(function(){ mesaj('uyeHata', 'Bağlantı kurulamadı.'); });
   });
   $('uyeKod').addEventListener('input', function(){
@@ -358,7 +358,7 @@
     if(kod.length !== 6){ mesaj('uyeHata', 'E-postanıza gelen 6 haneli kodu yazın.'); return; }
     dogrulaniyor = true;
     var btn = $('dogrulaBtn'); btn.disabled = true; btn.textContent = 'Kontrol ediliyor...';
-    uyeIstek({ islem:'kodDogrula', eposta: uyeEposta, kod: kod }).then(function(j){
+    uyeIstek({ islem:'kodDogrula', eposta: uyeEposta, kod: kod, bilet: uyeBilet }).then(function(j){
       if(j.oturum){
         koy(UYE, j.oturum); koy(OTURUM, null);
         hesapAc(j.profil);
