@@ -150,6 +150,10 @@ async function hesabinSiparisleri(h) {
 
 // ---------- giriş noktası ----------
 exports.handler = async (event) => {
+  if (event.httpMethod === 'GET' && event.queryStringParameters && event.queryStringParameters.tani === '1') { // GEÇİCİ TANI
+    let k = []; try { k = Object.keys(JSON.parse(Buffer.from(event.blobs || '', 'base64').toString('utf8'))); } catch { /* */ }
+    return json(200, { blobsAnahtarlari: k, ortam: Object.keys(process.env).filter(x => /BLOB|NETLIFY|EDGE|SITE|DEPLOY/i.test(x)) });
+  }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Yöntem desteklenmiyor' });
   if (!gizli()) return json(503, { error: 'Üyelik şu anda kullanılamıyor. Siparişlerinizi telefon ve sipariş numaranızla takip edebilirsiniz.' });
 
