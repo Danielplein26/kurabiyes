@@ -146,6 +146,7 @@
     if(s.toplam) satirlar += '<div class="satir"><span>Tutar</span><span>' + TL(s.toplam) + (s.odeme ? ' · ' + kacis(s.odeme) : '') + '</span></div>';
     if(s.kargoFirmasi) satirlar += '<div class="satir"><span>Kargo firması</span><span>' + kacis(s.kargoFirmasi) + '</span></div>';
     if(s.takipNo) satirlar += '<div class="satir"><span>Kargo takip no</span><span><strong>' + kacis(s.takipNo) + '</strong><button type="button" class="kopya" data-kopya="' + kacis(s.takipNo) + '">Kopyala</button></span></div>';
+    if(s.takipLinki && /^https:\/\//.test(s.takipLinki)) satirlar += '<div class="satir"><span></span><span><a href="' + kacis(s.takipLinki) + '" target="_blank" rel="noopener noreferrer">Kargoyu takip et →</a></span></div>';
     if(!s.takipNo && s.adim > 0 && s.adim < 3) satirlar += '<div class="satir"><span>Kargo takip no</span><span>Kargoya verilince burada görünür</span></div>';
     var hareket = '';
     if(s.sonHareket && (s.sonHareket.metin || s.sonHareket.yer)){

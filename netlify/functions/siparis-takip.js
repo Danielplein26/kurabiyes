@@ -105,7 +105,7 @@ async function bkAra(keyword) {
 
 // Siparişin içinde (alan adı ne olursa olsun) bu telefonun geçip geçmediği
 function telefonEslesir(o, tel) {
-  const c = o && (o.client || o.customer || o.receiver);
+  const c = o && (o.recipient || o.client || o.customer || o.receiver);
   const adaylar = [];
   if (c) adaylar.push(c.phone, c.phoneNumber, c.gsm, c.mobile);
   adaylar.push(o.phone, o.clientPhone);
@@ -164,6 +164,8 @@ function sade(o) {
     odeme: ODEME[o.orderPaymentType] || '',
     kargoFirmasi: (h && (h.name || h.code)) ? String(h.name || h.code) : '',
     takipNo: si.handlerShipmentCode ? String(si.handlerShipmentCode) : '',
+    takipLinki: (si.handlerShipmentCode && /^https:\/\/[^\s"'<>]+$/.test(String(si.handlerShipmentTrackingLink || '')))
+      ? String(si.handlerShipmentTrackingLink).slice(0, 300) : '',
     sonHareket: son ? {
       metin: String(son.status || son.description || son.message || '').slice(0, 160),
       yer: String(son.location || '').slice(0, 80),
@@ -173,7 +175,7 @@ function sade(o) {
 }
 
 function ilkAd(o) {
-  const c = o && (o.client || o.customer || o.receiver) || {};
+  const c = o && (o.recipient || o.client || o.customer || o.receiver) || {};
   const ad = String(c.name || '').trim().split(/\s+/)[0] || '';
   return ad ? ad.charAt(0).toLocaleUpperCase('tr-TR') + ad.slice(1).toLocaleLowerCase('tr-TR') : '';
 }
@@ -194,56 +196,8 @@ async function telefonunSiparisleri(tel) {
   return { ad: benim.length ? ilkAd(benim[0]) : '', siparisler: sonuc.slice(0, 30) };
 }
 
-// GEÇİCİ: Basit Kargo cevabının alan adları ve türleri (değerler YOK)
-function yapi(o, on = '', out = []) {
-  if (out.length > 200) return out;
-  if (Array.isArray(o)) { out.push(on + '[]:' + o.length); if (o.length) yapi(o[o.length - 1], on + '[-1]', out); return out; }
-  if (o && typeof o === 'object') { for (const k of Object.keys(o)) yapi(o[k], on ? on + '.' + k : k, out); return out; }
-  out.push(on + ':' + (o === null ? 'null' : typeof o) + (typeof o === 'string' && /^[A-Z_]{3,30}$/.test(o) ? '=' + o : ''));
-  return out;
-}
-
 // ---------- giriş noktası ----------
-// GEÇİCİ TANI (kaldırılacak): sadece alan adları/sayılar, değer yok
-async function bkHam(govde) {
-  const r = await fetch(BASE + '/v2/order/filter', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + process.env.BASITKARGO_TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify(govde)
-  });
-  const metin = await r.text();
-  let j = null; try { j = JSON.parse(metin); } catch { /* */ }
-  return { status: r.status, j, toplam: r.headers.get('x-total-count'), hata: r.ok ? '' : metin.slice(0, 160) };
-}
-async function tani(no) {
-  const sonuc = {};
-  for (const [ad, govde] of [
-    ['kw', { keyword: no, page: 0, size: 5 }],
-    ['kwSort', { keyword: no, sortBy: 'CREATED_TIME', page: 0, size: 5 }],
-    ['kwSade', { keyword: no.replace(/^[KH]/, ''), page: 0, size: 5 }],
-    ['son', { page: 0, size: 3 }]
-  ]) {
-    try {
-      const r = await bkHam(govde);
-      const dizi = Array.isArray(r.j) ? r.j : (r.j && (r.j.content || r.j.data || r.j.items)) || null;
-      sonuc[ad] = {
-        status: r.status, hata: r.hata, toplam: r.toplam,
-        tip: Array.isArray(r.j) ? 'dizi' : (r.j ? 'nesne:' + Object.keys(r.j).join(',') : 'yok'),
-        uzunluk: dizi ? dizi.length : null,
-        kodEslesen: dizi ? dizi.filter(o => siparisNoBul(o).toUpperCase() === no).length : null,
-        yapi: ad === 'son' && dizi && dizi[0] ? yapi(dizi[0]) : undefined
-      };
-    } catch (e) { sonuc[ad] = { hata: String(e).slice(0, 100) }; }
-  }
-  return sonuc;
-}
-
 exports.handler = async (event) => {
-  if (event.httpMethod === 'GET' && event.queryStringParameters && /^[KH]?\d{8}-\d{6}$/.test(event.queryStringParameters.tani || '')) {
-    if (!anahtar()) return json(503, { error: 'yok' });
-    if (!(await hizSiniri(event))) return json(429, { error: 'sinir' });
-    return json(200, await tani(event.queryStringParameters.tani));
-  }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Yöntem desteklenmiyor' });
   if (!anahtar()) return json(503, { error: 'Sipariş takibi şu anda kullanılamıyor. Lütfen bize WhatsApp\'tan yazın.' });
 
@@ -278,7 +232,6 @@ exports.handler = async (event) => {
       const veri = await telefonunSiparisleri(tel);
       if (!veri.siparisler.some(s => s.no.toUpperCase() === no)) veri.siparisler.unshift(sade(eslesen));
       const cevap = { oturum: oturumOlustur(tel), ...veri };
-      if (istek.yapi === true) cevap._yapi = yapi(eslesen); // GEÇİCİ: alan adlarını görmek için (değer yok)
       return json(200, cevap);
     }
 
