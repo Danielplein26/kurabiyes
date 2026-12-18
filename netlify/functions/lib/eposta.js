@@ -129,4 +129,35 @@ async function siparisOnayiGonder(siparis) {
   }
 }
 
-module.exports = { siparisOnayiGonder, icerikOlustur };
+// Üyelik giriş kodu (Hesabım). Kopya (bcc) EKLENMEZ: kod sadece müşteriye gider.
+async function girisKoduGonder(eposta, kod) {
+  const anahtar = process.env.RESEND_API_KEY;
+  if (!anahtar) { console.log('RESEND_API_KEY yok: giriş kodu gönderilemedi'); return false; }
+  const html = `<!DOCTYPE html><html lang="tr"><body style="margin:0;background:#f7f1e8;font-family:Arial,Helvetica,sans-serif;color:#3b2a1a">
+<div style="max-width:480px;margin:0 auto;padding:28px 20px">
+<h2 style="color:#7d1f2c;margin:0 0 12px">Kurabiye's giriş kodunuz</h2>
+<p style="margin:0 0 16px">Hesabınıza girmek için bu kodu sitedeki kutuya yazın:</p>
+<p style="font-size:32px;letter-spacing:8px;font-weight:700;background:#fff;border-radius:10px;padding:14px;text-align:center;margin:0 0 16px">${kod}</p>
+<p style="margin:0 0 8px;font-size:14px">Kod 10 dakika geçerlidir.</p>
+<p style="margin:0;font-size:13px;color:#7a6a58">Bu isteği siz yapmadıysanız bu e-postayı silebilirsiniz, hesabınızda bir değişiklik olmaz.</p>
+</div></body></html>`;
+  const text = `Kurabiye's giriş kodunuz: ${kod}\nKod 10 dakika geçerlidir.\nBu isteği siz yapmadıysanız bu e-postayı silebilirsiniz.`;
+  try {
+    const ctrl = new AbortController();
+    const zaman = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + anahtar, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: GONDEREN, to: [eposta], reply_to: YANIT_ADRESI, subject: `Giriş kodunuz: ${kod} | Kurabiye's`, html, text }),
+      signal: ctrl.signal
+    });
+    clearTimeout(zaman);
+    if (!r.ok) { console.error('Giriş kodu gönderilemedi:', r.status, await r.text()); return false; }
+    return true;
+  } catch (e) {
+    console.error('Giriş kodu e-posta hatası:', e);
+    return false;
+  }
+}
+
+module.exports = { siparisOnayiGonder, icerikOlustur, girisKoduGonder };

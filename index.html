@@ -798,6 +798,10 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
   .yanina-oneri .yo-metin{flex:1;font-size:0.84rem;color:#5d4536;line-height:1.35;}
   .yanina-oneri .yo-metin strong{display:block;color:var(--maroon-dark);font-size:0.9rem;}
   .yanina-oneri button{background:var(--maroon);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:0.82rem;cursor:pointer;flex-shrink:0;}
+  .uye-not{font-size:0.86rem;color:#7a5d4c;margin:-0.8rem 0 1rem;}
+  .uye-not a{color:#7d1f2c;font-weight:700;}
+  .uye-kaydet{display:flex;align-items:center;gap:8px;font-size:0.86rem;color:#5d4536;margin:-0.4rem 0 1rem;font-weight:400;cursor:pointer;}
+  .uye-kaydet input{width:auto;margin:0;}
   .tel-not{display:block;margin-top:4px;font-size:0.74rem;color:#7a5d4c;line-height:1.35;}
   /* Mobil sabit sepet çubuğu (sepette ürün varken görünür) */
   .sepet-cubuk{display:none;}
@@ -1088,7 +1092,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
       <a href="#sss">S.S.S.</a>
       <a href="blog.html">Blog</a>
       <a href="#iletisim">İletişim</a>
-      <a href="/siparislerim">Siparişlerim</a>
+      <a href="/hesabim">Hesabım</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;">
       <button class="cart-btn" onclick="openCart()">
@@ -1399,7 +1403,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
         <p><a href="#galeri">Galeri</a></p>
         <p><a href="#yorumlar">Yorumlar</a></p>
         <p><a href="#iletisim">İletişim</a></p>
-        <p><a href="/siparislerim">Siparişlerim / Kargo Takibi</a></p>
+        <p><a href="/hesabim">Hesabım / Kargo Takibi</a></p>
       </div>
       <div>
         <h4>İletişim</h4>
@@ -1487,6 +1491,8 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
     <p class="modal-sub">Siparişinizi tamamlamak için bilgilerinizi girin. Kart ödemesi iyzico güvenli ödeme altyapısı üzerinden alınır; havale/EFT ve kapıda ödeme de seçebilirsiniz.</p>
 
     <form id="checkoutForm" onsubmit="submitOrder(event)">
+      <p class="uye-not" id="uyeNot">Üye misiniz? <a href="/hesabim">Giriş yapın</a>, bilgileriniz kendiliğinden dolsun.</p>
+      <label class="uye-kaydet" id="uyeKaydetSatir" style="display:none;"><input type="checkbox" id="uyeKaydet" checked> Bu bilgileri hesabıma kaydet</label>
       <div class="form-grid">
         <div>
           <label for="adSoyad">Ad Soyad</label>
@@ -2036,10 +2042,46 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
     const vr = document.querySelector(`input[name="odemeYontemi"][value="${KAPIDA_ODEME.aktif ? 'kapida' : 'kart'}"]`);
     if(vr) vr.checked = true;
     odemeYontemiDegisti();
+    uyeBilgileriniDoldur();
     document.getElementById('checkoutOverlay').classList.add('show');
     closeCart();
     // Meta: ödeme ekranı açıldığı an "InitiateCheckout" (yeniden hedefleme kitlesi için)
     try{ if(window.fbq) fbq('track','InitiateCheckout',{value:cartTotal(),currency:'TRY',num_items:cartCount(),content_ids:Object.keys(cart),content_type:'product'}); }catch(e){}
+  }
+  // ---- Üyelik: girişli müşterinin bilgilerini ödeme formuna doldur (sadece boş alanlara) ----
+  function uyeIstegi(govde, keepalive){
+    return fetch('/.netlify/functions/uyelik', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(govde), keepalive: !!keepalive })
+      .then(r => r.json().then(j => { j._durum = r.status; return j; }));
+  }
+  function uyeBilgileriniDoldur(){
+    let ot = null; try{ ot = localStorage.getItem('kb_uye'); }catch(e){}
+    if(!ot) return;
+    uyeIstegi({ islem:'profil', oturum: ot }).then(j => {
+      if(j._durum === 401){ try{ localStorage.removeItem('kb_uye'); }catch(e){} return; }
+      const p = j.profil; if(!p) return;
+      const doldur = (id, v) => { const el = document.getElementById(id); if(el && v && !el.value) el.value = v; };
+      doldur('adSoyad', p.ad); doldur('telefon', p.telefon); doldur('eposta', p.eposta);
+      const il = document.getElementById('il');
+      if(il && p.il && !il.value && [...il.options].some(o => o.value === p.il)) il.value = p.il;
+      doldur('ilce', p.ilce); doldur('adres', p.adres);
+      document.getElementById('uyeNot').textContent = 'Hesabınızdaki bilgiler dolduruldu (' + p.eposta + '). Değiştirebilirsiniz.';
+      document.getElementById('uyeKaydetSatir').style.display = 'flex';
+    }).catch(() => {});
+  }
+  // Sipariş verildikten sonra: üye ise bilgileri hesaba kaydet ve siparişi hesaba bağla
+  function uyeSiparisSonrasi(musteri, siparisNo){
+    let ot = null; try{ ot = localStorage.getItem('kb_uye'); }catch(e){}
+    if(!ot || !musteri) return;
+    try{
+      if(document.getElementById('uyeKaydet').checked && document.getElementById('uyeKaydetSatir').style.display !== 'none'){
+        uyeIstegi({ islem:'profilKaydet', oturum: ot, ad: musteri.adSoyad, telefon: musteri.telefon,
+          il: musteri.il, ilce: musteri.ilce, adres: musteri.adres }, true).catch(() => {});
+      }
+      if(siparisNo && /^K/.test(siparisNo)){
+        uyeIstegi({ islem:'siparisEkle', oturum: ot, telefon: musteri.telefon, siparisNo }, true)
+          .then(j => { if(j.siparisler){ try{ localStorage.setItem('kb_takip_eklendi', siparisNo); }catch(e){} } }).catch(() => {});
+      }
+    }catch(e){}
   }
   function closeCheckout(){
     document.getElementById('checkoutOverlay').classList.remove('show');
@@ -2267,6 +2309,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
     // Formu gizle, havale bilgilerini göster
     document.getElementById('hvSiparisNo').textContent = siparisNo;
     try{ localStorage.setItem('kb_takip', JSON.stringify({ no: siparisNo, tel: musteri.telefon })); }catch(e){}
+    uyeSiparisSonrasi(musteri, null);
     document.getElementById('hvTutar').textContent = havaleSiparis.toplam;
     document.getElementById('hvBanka').textContent = HAVALE_BILGI.banka;
     document.getElementById('hvHesapSahibi').textContent = HAVALE_BILGI.hesapSahibi;
@@ -2385,6 +2428,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
       document.getElementById('kpSiparisNo').textContent = sunucu.siparisNo;
       // Siparişlerim sayfası için bu cihazda hatırla (sadece sipariş no + telefon)
       try{ localStorage.setItem('kb_takip', JSON.stringify({ no: sunucu.siparisNo, tel: order.musteri.telefon })); }catch(e){}
+      uyeSiparisSonrasi(order.musteri, sunucu.siparisNo);
       document.getElementById('kpTutar').textContent = TL(sunucu.toplam) + ' TL';
       document.getElementById('kpTip').textContent = 'nakit';
       document.getElementById('checkoutForm').style.display = 'none';
@@ -2397,6 +2441,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
     resultEl.textContent = 'Ödeme adımına yönlendiriliyorsunuz...';
     try{ localStorage.setItem('kb_last_total', String(cartTotal())); localStorage.setItem('kb_last_items', String(cartCount())); localStorage.setItem('kb_last_ids', JSON.stringify(Object.keys(cart))); }catch(e){}
     try{ localStorage.setItem('kb_takip', JSON.stringify({ tel: order.musteri.telefon })); }catch(e){}
+    uyeSiparisSonrasi(order.musteri, null);
 
     try{
       const res = await fetch('/.netlify/functions/odeme-baslat', {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siparişlerim — Kurabiye's</title>
-<meta name="description" content="Kurabiye's siparişlerinizi ve kargo durumunu takip edin.">
+<title>Hesabım ve Siparişlerim — Kurabiye's</title>
+<meta name="description" content="Kurabiye's hesabınız, siparişleriniz ve kargo takibi.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -55,6 +55,18 @@
   .bos{text-align:center;color:#5d4536;}
   footer{background:var(--maroon-dark);color:#d9c6b6;text-align:center;padding:1.4rem 0;font-size:.82rem;}
   footer a{color:#ecd9b3;}
+  .sekme-baslik{font-family:'Cormorant Garamond',serif;color:var(--maroon-dark);font-size:1.5rem;margin-bottom:4px;}
+  .kucuk{font-size:.9rem;color:#5d4536;}
+  .ok{background:#e7f6ea;color:#1d6b33;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:.93rem;display:none;}
+  textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--cream2);border-radius:10px;font:inherit;font-size:1rem;background:#fffdf9;}
+  textarea{min-height:80px;resize:vertical;}
+  .iki{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+  @media(max-width:480px){.iki{grid-template-columns:1fr;}}
+  .baglar{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;}
+  .btn-cizgi{background:#fff;color:var(--maroon);border:1.5px solid var(--maroon);width:100%;margin-top:14px;}
+  .tehlike{color:#8a1c12;}
+  details summary{cursor:pointer;font-weight:700;color:var(--maroon-dark);}
+  .kod-input{letter-spacing:8px;font-size:1.5rem;text-align:center;font-weight:700;}
 </style>
 </head>
 <body>
@@ -70,9 +82,36 @@
 
   <!-- GİRİŞ -->
   <section id="girisBolumu">
-    <h1>Siparişlerim</h1>
-    <p class="alt">Telefon numaranız ve bir sipariş numaranızla giriş yapın; tüm siparişlerinizi ve kargo durumunu görün. Şifre gerekmez.</p>
+    <h1>Hesabım</h1>
+    <p class="alt">Siparişlerinizi ve kargo durumunu buradan takip edin. Şifre yok: e-postanıza gelen kodla girersiniz.</p>
+
+    <form class="kart" id="uyeFormu" novalidate>
+      <h2 class="sekme-baslik">Üye girişi / Üye ol</h2>
+      <p class="kucuk">İlk girişte hesabınız kendiliğinden açılır. Adresiniz kayıtlı kalır, sonraki siparişte ödeme formu kendiliğinden dolar.</p>
+      <div id="epostaAdimi">
+        <label for="uyeEposta">E-posta adresiniz</label>
+        <input type="email" id="uyeEposta" inputmode="email" autocomplete="email" placeholder="ornek@mail.com" required>
+        <input type="text" id="uyeBot" class="gizli" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-ana" id="kodBtn">Giriş kodu gönder</button>
+      </div>
+      <div id="kodAdimi" style="display:none;">
+        <p class="kucuk" style="margin-top:12px;"><strong id="kodGidenAdres"></strong> adresine 6 haneli bir kod gönderdik. Gelen kutunuzda yoksa Spam / Gereksiz klasörüne bakın.</p>
+        <label for="uyeKod">Giriş kodu</label>
+        <input type="text" id="uyeKod" class="kod-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="______">
+        <button type="button" class="btn btn-ana" id="dogrulaBtn">Giriş yap</button>
+        <div class="baglar">
+          <button type="button" class="btn btn-ince" id="tekrarKodBtn">Kodu tekrar gönder</button>
+          <button type="button" class="btn btn-ince" id="epostaDegistirBtn">E-postayı değiştir</button>
+        </div>
+      </div>
+      <div class="hata" id="uyeHata" role="alert"></div>
+      <div class="ok" id="uyeOk"></div>
+      <p class="bilgi">Üyelik bilgilerinizin nasıl saklandığını <a href="/gizlilik-politikasi.html#uyelik">Gizlilik Politikası</a>'nda bulabilirsiniz.</p>
+    </form>
+
     <form class="kart" id="girisFormu" novalidate>
+      <h2 class="sekme-baslik">Üye olmadan sipariş takibi</h2>
+      <p class="kucuk">Telefon numaranız ve bir sipariş numaranızla siparişlerinizi görün.</p>
       <label for="telefon">Telefon numaranız</label>
       <input type="tel" id="telefon" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>
       <p class="ipucu">Siparişi verirken yazdığınız numara.</p>
@@ -80,21 +119,80 @@
       <input type="text" id="siparisNo" autocomplete="off" autocapitalize="characters" placeholder="ör. K20261218-104512" required>
       <p class="ipucu">Sipariş sonunda ekranda ve onay e-postanızda yazar. Herhangi bir siparişinizin numarası yeterli.</p>
       <input type="text" id="botAlani" class="gizli" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn btn-ana" id="girisBtn">Giriş yap</button>
+      <button type="submit" class="btn btn-ana" id="girisBtn">Siparişlerimi göster</button>
       <div class="hata" id="girisHata" role="alert"></div>
       <p class="bilgi">Sipariş numaranızı bulamıyorsanız <a href="https://wa.me/905427262985" target="_blank" rel="noopener">WhatsApp'tan yazın</a>, hemen yardımcı olalım.</p>
     </form>
   </section>
 
-  <!-- SİPARİŞLER -->
+  <!-- MİSAFİR: SİPARİŞLER -->
   <section id="listeBolumu" style="display:none;">
     <div class="ust">
       <h2 id="merhaba">Siparişleriniz</h2>
       <button type="button" class="btn btn-ince" id="cikisBtn">Çıkış yap</button>
     </div>
     <div id="liste"></div>
+    <div class="kart">
+      <strong>Üye olmak ister misiniz?</strong>
+      <p class="kucuk">Adresiniz kayıtlı kalsın, siparişleriniz tek yerde dursun. Şifre yok, e-postanıza gelen kodla girersiniz.</p>
+      <button type="button" class="btn btn-cizgi" id="uyeOlBtn">Üye ol / giriş yap</button>
+    </div>
     <p class="bilgi">Bu cihazda 60 gün boyunca girişli kalırsınız. Ortak kullanılan bir cihazdaysanız çıkış yapmayı unutmayın.
       Kargo bilgileri, kargo firmasının sistemine göre birkaç saat gecikmeli güncellenebilir.</p>
+  </section>
+
+  <!-- ÜYE: HESABIM -->
+  <section id="hesapBolumu" style="display:none;">
+    <div class="ust">
+      <h2 id="uyeMerhaba">Hesabım</h2>
+      <button type="button" class="btn btn-ince" id="uyeCikisBtn">Çıkış yap</button>
+    </div>
+
+    <h2 class="sekme-baslik" style="margin:6px 0 10px;">Siparişlerim</h2>
+    <div id="uyeListe"></div>
+
+    <form class="kart" id="ekleFormu" novalidate>
+      <details id="ekleDetay">
+        <summary>Siparişimi hesabıma ekle</summary>
+        <p class="kucuk" style="margin-top:8px;">Siparişi verirken yazdığınız telefon numarası ve bir sipariş numarasıyla, o telefona ait tüm siparişleriniz hesabınızda görünür.</p>
+        <div class="iki">
+          <div><label for="ekleTel">Telefon numarası</label>
+          <input type="tel" id="ekleTel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></div>
+          <div><label for="ekleNo">Sipariş numarası</label>
+          <input type="text" id="ekleNo" autocomplete="off" autocapitalize="characters" placeholder="ör. K20261218-104512"></div>
+        </div>
+        <button type="submit" class="btn btn-ana" id="ekleBtn">Ekle</button>
+        <div class="hata" id="ekleHata" role="alert"></div>
+      </details>
+    </form>
+
+    <form class="kart" id="profilFormu" novalidate>
+      <h2 class="sekme-baslik">Bilgilerim</h2>
+      <p class="kucuk">Bu bilgiler ödeme sayfasında kendiliğinden doldurulur. E-posta: <strong id="profilEposta"></strong></p>
+      <label for="pAd">Ad Soyad</label>
+      <input type="text" id="pAd" autocomplete="name" maxlength="80">
+      <label for="pTel">Telefon</label>
+      <input type="tel" id="pTel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx">
+      <div class="iki">
+        <div><label for="pIl">İl</label><input type="text" id="pIl" autocomplete="address-level1" maxlength="40" list="ilListesi"></div>
+        <div><label for="pIlce">İlçe</label><input type="text" id="pIlce" autocomplete="address-level2" maxlength="60"></div>
+      </div>
+      <label for="pAdres">Adres</label>
+      <textarea id="pAdres" autocomplete="street-address" maxlength="300"></textarea>
+      <datalist id="ilListesi"></datalist>
+      <button type="submit" class="btn btn-ana" id="profilBtn">Kaydet</button>
+      <div class="hata" id="profilHata" role="alert"></div>
+      <div class="ok" id="profilOk"></div>
+    </form>
+
+    <div class="kart">
+      <strong class="tehlike">Hesabımı sil</strong>
+      <p class="kucuk">Hesabınız ve kayıtlı bilgileriniz (e-posta, ad, telefon, adres) kalıcı olarak silinir. Verdiğiniz siparişler kargo ve fatura kayıtlarında kalmaya devam eder.</p>
+      <button type="button" class="btn btn-cizgi tehlike" style="border-color:#8a1c12;" id="silBtn">Hesabımı sil</button>
+      <div class="hata" id="silHata" role="alert"></div>
+    </div>
+
+    <p class="bilgi">Bu cihazda 60 gün boyunca girişli kalırsınız. Ortak kullanılan bir cihazdaysanız çıkış yapmayı unutmayın.</p>
   </section>
 
 </div>
@@ -108,7 +206,8 @@
 
 <script>
 (function(){
-  var OTURUM = 'kb_oturum', SON = 'kb_takip';
+  var OTURUM = 'kb_oturum', SON = 'kb_takip', UYE = 'kb_uye';
+  var IL = ["Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin","Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Iğdır","Isparta","İstanbul","İzmir","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kırıkkale","Kırklareli","Kırşehir","Kilis","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş","Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Şanlıurfa","Şırnak","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"];
   var $ = function(id){ return document.getElementById(id); };
   var kacis = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var TL = function(n){ return Number(n).toLocaleString('tr-TR') + ' TL'; };
@@ -124,6 +223,19 @@
     return fetch('/.netlify/functions/siparis-takip', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(govde)
     }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._durum = r.status; return j; }); });
+  }
+
+  function uyeIstek(govde){
+    return fetch('/.netlify/functions/uyelik', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(govde)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._durum = r.status; return j; }); });
+  }
+  function al(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function koy(k, v){ try{ if(v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  function mesaj(id, metin){ var e = $(id); e.textContent = metin || ''; e.style.display = metin ? 'block' : 'none'; }
+  function bolum(ad){
+    ['girisBolumu','listeBolumu','hesapBolumu'].forEach(function(b){ $(b).style.display = b === ad ? 'block' : 'none'; });
+    window.scrollTo(0, 0);
   }
 
   function rozetSinif(s){
@@ -162,8 +274,7 @@
   }
 
   function goster(veri){
-    $('girisBolumu').style.display = 'none';
-    $('listeBolumu').style.display = 'block';
+    bolum('listeBolumu');
     $('merhaba').textContent = veri.ad ? 'Merhaba ' + veri.ad : 'Siparişleriniz';
     var l = veri.siparisler || [];
     $('liste').innerHTML = l.length ? l.map(kartHtml).join('')
@@ -171,8 +282,7 @@
   }
 
   function girisGoster(mesaj){
-    $('listeBolumu').style.display = 'none';
-    $('girisBolumu').style.display = 'block';
+    bolum('girisBolumu');
     if(mesaj){ $('girisHata').textContent = mesaj; $('girisHata').style.display = 'block'; }
   }
 
@@ -190,7 +300,7 @@
     istek({ islem:'giris', telefon: $('telefon').value, siparisNo: $('siparisNo').value, 'bot-field': $('botAlani').value })
       .then(function(j){
         if(j.oturum){
-          try{ localStorage.setItem(OTURUM, j.oturum); localStorage.removeItem(SON); }catch(err){}
+          koy(OTURUM, j.oturum);
           goster(j);
         } else {
           h.textContent = j.error || 'Giriş yapılamadı. Lütfen tekrar deneyin.'; h.style.display = 'block';
@@ -206,18 +316,165 @@
     girisGoster('');
   });
 
-  // Açılışta: oturum varsa listeyi getir; yoksa son siparişten bilgileri doldur
-  var oturum = null; try{ oturum = localStorage.getItem(OTURUM); }catch(err){}
-  if(oturum){
+  $('uyeOlBtn').addEventListener('click', function(){ bolum('girisBolumu'); $('uyeEposta').focus(); });
+
+  // ================= ÜYELİK =================
+  var uyeEposta = '';
+  function kodGonder(){
+    mesaj('uyeHata'); mesaj('uyeOk');
+    var e = $('uyeEposta').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){ mesaj('uyeHata', 'E-posta adresinizi kontrol edin.'); return; }
+    var btn = $('kodBtn'); btn.disabled = true; btn.textContent = 'Gönderiliyor...';
+    uyeIstek({ islem:'kodGonder', eposta: e, 'bot-field': $('uyeBot').value }).then(function(j){
+      if(j.ok){
+        uyeEposta = e;
+        $('kodGidenAdres').textContent = e;
+        $('epostaAdimi').style.display = 'none'; $('kodAdimi').style.display = 'block';
+        $('uyeKod').value = ''; $('uyeKod').focus();
+      } else mesaj('uyeHata', j.error || 'Kod gönderilemedi. Lütfen tekrar deneyin.');
+    }).catch(function(){ mesaj('uyeHata', 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Giriş kodu gönder'; });
+  }
+  $('uyeFormu').addEventListener('submit', function(e){ e.preventDefault(); if($('kodAdimi').style.display === 'block') dogrula(); else kodGonder(); });
+  $('epostaDegistirBtn').addEventListener('click', function(){
+    $('kodAdimi').style.display = 'none'; $('epostaAdimi').style.display = 'block'; mesaj('uyeHata'); mesaj('uyeOk'); $('uyeEposta').focus();
+  });
+  $('tekrarKodBtn').addEventListener('click', function(){
+    mesaj('uyeHata'); mesaj('uyeOk');
+    uyeIstek({ islem:'kodGonder', eposta: uyeEposta }).then(function(j){
+      if(j.ok) mesaj('uyeOk', 'Yeni kod gönderildi.'); else mesaj('uyeHata', j.error || 'Kod gönderilemedi.');
+    }).catch(function(){ mesaj('uyeHata', 'Bağlantı kurulamadı.'); });
+  });
+  $('uyeKod').addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+    if(this.value.length === 6) dogrula();
+  });
+  $('dogrulaBtn').addEventListener('click', dogrula);
+  var dogrulaniyor = false;
+  function dogrula(){
+    if(dogrulaniyor) return;
+    mesaj('uyeHata'); mesaj('uyeOk');
+    var kod = $('uyeKod').value.replace(/\D/g, '');
+    if(kod.length !== 6){ mesaj('uyeHata', 'E-postanıza gelen 6 haneli kodu yazın.'); return; }
+    dogrulaniyor = true;
+    var btn = $('dogrulaBtn'); btn.disabled = true; btn.textContent = 'Kontrol ediliyor...';
+    uyeIstek({ islem:'kodDogrula', eposta: uyeEposta, kod: kod }).then(function(j){
+      if(j.oturum){
+        koy(UYE, j.oturum); koy(OTURUM, null);
+        hesapAc(j.profil);
+      } else mesaj('uyeHata', j.error || 'Giriş yapılamadı.');
+    }).catch(function(){ mesaj('uyeHata', 'Bağlantı kurulamadı.'); })
+      .then(function(){ dogrulaniyor = false; btn.disabled = false; btn.textContent = 'Giriş yap'; });
+  }
+
+  function uyeCikis(metin){
+    koy(UYE, null);
+    $('kodAdimi').style.display = 'none'; $('epostaAdimi').style.display = 'block';
+    bolum('girisBolumu');
+    mesaj('uyeHata', metin || '');
+  }
+  $('uyeCikisBtn').addEventListener('click', function(){ uyeCikis(''); });
+
+  function profilDoldur(p){
+    if(!p) return;
+    $('profilEposta').textContent = p.eposta || '';
+    $('pAd').value = p.ad || ''; $('pTel').value = p.telefon || '';
+    $('pIl').value = p.il || ''; $('pIlce').value = p.ilce || ''; $('pAdres').value = p.adres || '';
+    var ad = (p.ad || '').split(' ')[0];
+    $('uyeMerhaba').textContent = ad ? 'Merhaba ' + ad : 'Hesabım';
+    if(!$('ekleTel').value && p.telefon) $('ekleTel').value = p.telefon;
+  }
+
+  function siparisleriGoster(j){
+    var l = j.siparisler || [];
+    if(l.length){
+      $('uyeListe').innerHTML = l.map(kartHtml).join('');
+    } else if(!j.bagliTel){
+      $('uyeListe').innerHTML = '<div class="kart bos">Siparişlerinizi burada görmek için aşağıdan bir siparişinizi hesabınıza ekleyin. Bu bir kez yeterli; o telefonla verdiğiniz tüm siparişler burada görünür.</div>';
+      $('ekleDetay').open = true;
+    } else {
+      $('uyeListe').innerHTML = '<div class="kart bos">Henüz görünen bir siparişiniz yok. Havale siparişleri ödeme bildiriminden sonra burada görünür.</div>';
+    }
+  }
+  function siparisleriYukle(){
+    $('uyeListe').innerHTML = '<div class="kart bos">Siparişleriniz yükleniyor...</div>';
+    return uyeIstek({ islem:'siparisler', oturum: al(UYE) }).then(function(j){
+      if(j._durum === 401) return uyeCikis(j.error);
+      if(j.siparisler) siparisleriGoster(j);
+      else $('uyeListe').innerHTML = '<div class="kart bos">' + kacis(j.error || 'Siparişler şu anda yüklenemedi.') + '</div>';
+    }).catch(function(){ $('uyeListe').innerHTML = '<div class="kart bos">Bağlantı kurulamadı. Lütfen sayfayı yenileyin.</div>'; });
+  }
+
+  // Son siparişin (bu cihazda verilen) hesaba otomatik eklenmesi
+  function sonSiparisiBagla(){
+    var son = null; try{ son = JSON.parse(al(SON) || 'null'); }catch(e){}
+    if(!son || !son.no || !son.tel || al('kb_takip_eklendi') === son.no) return Promise.resolve(null);
+    return uyeIstek({ islem:'siparisEkle', oturum: al(UYE), telefon: son.tel, siparisNo: son.no }).then(function(j){
+      if(j.siparisler){ koy('kb_takip_eklendi', son.no); return j; }
+      return null;
+    }).catch(function(){ return null; });
+  }
+
+  function hesapAc(profil){
+    bolum('hesapBolumu');
+    profilDoldur(profil);
+    sonSiparisiBagla().then(function(j){ if(j) siparisleriGoster(j); else siparisleriYukle(); });
+  }
+
+  $('ekleFormu').addEventListener('submit', function(e){
+    e.preventDefault(); mesaj('ekleHata');
+    var btn = $('ekleBtn'); btn.disabled = true; btn.textContent = 'Kontrol ediliyor...';
+    uyeIstek({ islem:'siparisEkle', oturum: al(UYE), telefon: $('ekleTel').value, siparisNo: $('ekleNo').value }).then(function(j){
+      if(j._durum === 401) return uyeCikis(j.error);
+      if(j.siparisler){ $('ekleNo').value = ''; $('ekleDetay').open = false; siparisleriGoster(j); }
+      else mesaj('ekleHata', j.error || 'Eklenemedi.');
+    }).catch(function(){ mesaj('ekleHata', 'Bağlantı kurulamadı.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Ekle'; });
+  });
+
+  $('ilListesi').innerHTML = IL.map(function(i){ return '<option value="' + i + '">'; }).join('');
+  $('profilFormu').addEventListener('submit', function(e){
+    e.preventDefault(); mesaj('profilHata'); mesaj('profilOk');
+    var btn = $('profilBtn'); btn.disabled = true; btn.textContent = 'Kaydediliyor...';
+    uyeIstek({ islem:'profilKaydet', oturum: al(UYE), ad: $('pAd').value, telefon: $('pTel').value,
+      il: $('pIl').value, ilce: $('pIlce').value, adres: $('pAdres').value }).then(function(j){
+      if(j._durum === 401) return uyeCikis(j.error);
+      if(j.profil){ profilDoldur(j.profil); mesaj('profilOk', 'Bilgileriniz kaydedildi.'); }
+      else mesaj('profilHata', j.error || 'Kaydedilemedi.');
+    }).catch(function(){ mesaj('profilHata', 'Bağlantı kurulamadı.'); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Kaydet'; });
+  });
+
+  $('silBtn').addEventListener('click', function(){
+    mesaj('silHata');
+    if(!confirm('Hesabınız ve kayıtlı bilgileriniz kalıcı olarak silinecek. Emin misiniz?')) return;
+    uyeIstek({ islem:'hesapSil', oturum: al(UYE) }).then(function(j){
+      if(j.ok){ koy('kb_takip_eklendi', null); uyeCikis(''); mesaj('uyeOk', 'Hesabınız silindi.'); }
+      else if(j._durum === 401) uyeCikis(j.error);
+      else mesaj('silHata', j.error || 'Hesap silinemedi. Lütfen tekrar deneyin.');
+    }).catch(function(){ mesaj('silHata', 'Bağlantı kurulamadı.'); });
+  });
+
+  // ================= AÇILIŞ =================
+  var uyeOturum = al(UYE), oturum = al(OTURUM);
+  if(uyeOturum){
+    bolum('hesapBolumu');
+    $('uyeListe').innerHTML = '<div class="kart bos">Yükleniyor...</div>';
+    uyeIstek({ islem:'profil', oturum: uyeOturum }).then(function(j){
+      if(j.profil) hesapAc(j.profil);
+      else if(j._durum === 401) uyeCikis(j.error);
+      else { bolum('girisBolumu'); mesaj('uyeHata', j.error || 'Hesabınız şu anda yüklenemedi.'); }
+    }).catch(function(){ bolum('girisBolumu'); mesaj('uyeHata', 'Bağlantı kurulamadı. Lütfen tekrar deneyin.'); });
+  } else if(oturum){
     $('liste').innerHTML = '<div class="kart bos">Siparişleriniz yükleniyor...</div>';
-    $('girisBolumu').style.display = 'none'; $('listeBolumu').style.display = 'block';
+    bolum('listeBolumu');
     istek({ islem:'liste', oturum: oturum }).then(function(j){
       if(j.siparisler) goster(j);
-      else { if(j._durum === 401){ try{ localStorage.removeItem(OTURUM); }catch(err){} } girisGoster(j.error || ''); }
+      else { if(j._durum === 401) koy(OTURUM, null); girisGoster(j.error || ''); }
     }).catch(function(){ girisGoster('Bağlantı kurulamadı. Lütfen tekrar deneyin.'); });
   } else {
     try{
-      var son = JSON.parse(localStorage.getItem(SON) || 'null');
+      var son = JSON.parse(al(SON) || 'null');
       if(son){ if(son.tel) $('telefon').value = son.tel; if(son.no) $('siparisNo').value = son.no; }
     }catch(err){}
     var q = new URLSearchParams(location.search).get('no');
