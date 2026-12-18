@@ -58,8 +58,19 @@ function epostaTemizle(v) {
 }
 const epostaOzeti = (e) => crypto.createHash('sha256').update('kurabiyes-uye:' + e).digest('hex').slice(0, 40);
 
+// Güçlü tutarlılık: yazılan kayıt hemen okunabilsin (yeni hesap, profil kaydı).
+// Lambda uyumluluk modu "uncached" adresi kendisi ayarlamadığı için elle veriyoruz.
 function depo(event) {
-  if (event && event.blobs) connectLambda(event);
+  if (event && event.blobs) {
+    try {
+      const b = JSON.parse(Buffer.from(event.blobs, 'base64').toString('utf8'));
+      const siteID = event.headers && event.headers['x-nf-site-id'];
+      if (b.url && b.url_uncached && b.token && siteID) {
+        return getStore({ name: 'uyeler', consistency: 'strong', siteID, token: b.token, edgeURL: b.url, uncachedEdgeURL: b.url_uncached });
+      }
+    } catch (e) { console.error('Blobs bağlamı okunamadı:', e); }
+    connectLambda(event);
+  }
   return getStore('uyeler');
 }
 
@@ -150,10 +161,6 @@ async function hesabinSiparisleri(h) {
 
 // ---------- giriş noktası ----------
 exports.handler = async (event) => {
-  if (event.httpMethod === 'GET' && event.queryStringParameters && event.queryStringParameters.tani === '1') { // GEÇİCİ TANI
-    let k = []; try { k = Object.keys(JSON.parse(Buffer.from(event.blobs || '', 'base64').toString('utf8'))); } catch { /* */ }
-    return json(200, { blobsAnahtarlari: k, ortam: Object.keys(process.env).filter(x => /BLOB|NETLIFY|EDGE|SITE|DEPLOY/i.test(x)) });
-  }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Yöntem desteklenmiyor' });
   if (!gizli()) return json(503, { error: 'Üyelik şu anda kullanılamıyor. Siparişlerinizi telefon ve sipariş numaranızla takip edebilirsiniz.' });
 
