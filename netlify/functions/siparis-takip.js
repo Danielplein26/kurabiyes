@@ -204,7 +204,46 @@ function yapi(o, on = '', out = []) {
 }
 
 // ---------- giriş noktası ----------
+// GEÇİCİ TANI (kaldırılacak): sadece alan adları/sayılar, değer yok
+async function bkHam(govde) {
+  const r = await fetch(BASE + '/v2/order/filter', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.BASITKARGO_TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify(govde)
+  });
+  const metin = await r.text();
+  let j = null; try { j = JSON.parse(metin); } catch { /* */ }
+  return { status: r.status, j, toplam: r.headers.get('x-total-count'), hata: r.ok ? '' : metin.slice(0, 160) };
+}
+async function tani(no) {
+  const sonuc = {};
+  for (const [ad, govde] of [
+    ['kw', { keyword: no, page: 0, size: 5 }],
+    ['kwSort', { keyword: no, sortBy: 'CREATED_TIME', page: 0, size: 5 }],
+    ['kwSade', { keyword: no.replace(/^[KH]/, ''), page: 0, size: 5 }],
+    ['son', { page: 0, size: 3 }]
+  ]) {
+    try {
+      const r = await bkHam(govde);
+      const dizi = Array.isArray(r.j) ? r.j : (r.j && (r.j.content || r.j.data || r.j.items)) || null;
+      sonuc[ad] = {
+        status: r.status, hata: r.hata, toplam: r.toplam,
+        tip: Array.isArray(r.j) ? 'dizi' : (r.j ? 'nesne:' + Object.keys(r.j).join(',') : 'yok'),
+        uzunluk: dizi ? dizi.length : null,
+        kodEslesen: dizi ? dizi.filter(o => siparisNoBul(o).toUpperCase() === no).length : null,
+        yapi: ad === 'son' && dizi && dizi[0] ? yapi(dizi[0]) : undefined
+      };
+    } catch (e) { sonuc[ad] = { hata: String(e).slice(0, 100) }; }
+  }
+  return sonuc;
+}
+
 exports.handler = async (event) => {
+  if (event.httpMethod === 'GET' && event.queryStringParameters && /^[KH]?\d{8}-\d{6}$/.test(event.queryStringParameters.tani || '')) {
+    if (!anahtar()) return json(503, { error: 'yok' });
+    if (!(await hizSiniri(event))) return json(429, { error: 'sinir' });
+    return json(200, await tani(event.queryStringParameters.tani));
+  }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Yöntem desteklenmiyor' });
   if (!anahtar()) return json(503, { error: 'Sipariş takibi şu anda kullanılamıyor. Lütfen bize WhatsApp\'tan yazın.' });
 
