@@ -75,7 +75,9 @@ function icerikOlustur({ siparisNo, musteri, satirlar, toplam, odeme, ucret, kap
       <div style="font-weight:bold;margin-bottom:4px">Sipariş / hediye notunuz</div>
       <div style="white-space:pre-wrap">${kacis(musteri.not)}</div>
     </div>` : ''}
-    <p style="margin:24px 0 0;font-size:14px;line-height:1.5">Kargo takibi ya da herhangi bir sorunuz olursa bu e-postayı yanıtlayabilir ya da
+    <p style="margin:20px 0 0;font-size:14px;line-height:1.5">📦 Siparişinizi ve kargo durumunu
+      <a href="https://kurabiyes.com/siparislerim?no=${encodeURIComponent(siparisNo)}" style="color:#8b4a1c;font-weight:bold">Siparişlerim</a> sayfasından telefon numaranız ve sipariş numaranızla takip edebilirsiniz.</p>
+    <p style="margin:16px 0 0;font-size:14px;line-height:1.5">Kargo takibi ya da herhangi bir sorunuz olursa bu e-postayı yanıtlayabilir ya da
       <a href="${WHATSAPP}" style="color:#8b4a1c;font-weight:bold">WhatsApp'tan yazabilirsiniz</a>.</p>
    </div>
    <p style="text-align:center;font-size:12px;color:#8a7a66;margin-top:14px">Kurabiye's · Odunpazarı, Eskişehir · <a href="https://kurabiyes.com" style="color:#8a7a66">kurabiyes.com</a></p>
@@ -95,6 +97,7 @@ function icerikOlustur({ siparisNo, musteri, satirlar, toplam, odeme, ucret, kap
     '',
     `Teslimat: ${musteri.adSoyad}, ${musteri.adres}, ${musteri.ilce}/${musteri.il}`,
     musteri.not ? `Notunuz: ${musteri.not}` : null,
+    `Sipariş takibi: https://kurabiyes.com/siparislerim (telefon numaranız + sipariş numaranız)`,
     `Sorularınız için: ${WHATSAPP}`
   ].filter(x => x !== null).join('\n');
 

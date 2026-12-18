@@ -80,6 +80,21 @@
   status = 200
 
 [[redirects]]
+  from = "/siparislerim"
+  to = "/siparislerim.html"
+  status = 200
+
+[[redirects]]
+  from = "/hesabim"
+  to = "/siparislerim.html"
+  status = 200
+
+[[redirects]]
+  from = "/siparis-takip"
+  to = "/siparislerim.html"
+  status = 200
+
+[[redirects]]
   from = "/odeme-basarili"
   to = "/odeme-basarili.html"
   status = 200

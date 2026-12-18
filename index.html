@@ -1088,6 +1088,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
       <a href="#sss">S.S.S.</a>
       <a href="blog.html">Blog</a>
       <a href="#iletisim">İletişim</a>
+      <a href="/siparislerim">Siparişlerim</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;">
       <button class="cart-btn" onclick="openCart()">
@@ -1398,6 +1399,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
         <p><a href="#galeri">Galeri</a></p>
         <p><a href="#yorumlar">Yorumlar</a></p>
         <p><a href="#iletisim">İletişim</a></p>
+        <p><a href="/siparislerim">Siparişlerim / Kargo Takibi</a></p>
       </div>
       <div>
         <h4>İletişim</h4>
@@ -1571,6 +1573,7 @@ src="https://www.facebook.com/tr?id=1517116999277185&ev=PageView&noscript=1"/></
           <div class="hv-row"><span>Kapıda ödenecek tutar</span><strong id="kpTutar"></strong></div>
         </div>
         <p class="havale-not">📞 Kargo görevlisi teslimattan önce telefonunuzu arayabilir; lütfen ulaşılabilir olun. Sorularınız için bize telefonla ya da WhatsApp'tan yazabilirsiniz.</p>
+        <p class="havale-not">📦 Siparişinizi ve kargo durumunu <a href="/siparislerim" style="color:inherit;font-weight:700;">Siparişlerim</a> sayfasından telefon numaranız ve sipariş numaranızla takip edebilirsiniz.</p>
         <button type="button" class="btn btn-primary btn-block" onclick="closeCheckout()">Tamam</button>
       </div>
     </div>
@@ -2263,6 +2266,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
 
     // Formu gizle, havale bilgilerini göster
     document.getElementById('hvSiparisNo').textContent = siparisNo;
+    try{ localStorage.setItem('kb_takip', JSON.stringify({ no: siparisNo, tel: musteri.telefon })); }catch(e){}
     document.getElementById('hvTutar').textContent = havaleSiparis.toplam;
     document.getElementById('hvBanka').textContent = HAVALE_BILGI.banka;
     document.getElementById('hvHesapSahibi').textContent = HAVALE_BILGI.hesapSahibi;
@@ -2379,6 +2383,8 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
       }
       try{ if(window.fbq) fbq('track','Purchase',{value:sunucu.toplam,currency:'TRY',num_items:cartCount(),content_ids:Object.keys(cart),content_type:'product'},{eventID:'kp-'+sunucu.siparisNo}); }catch(e){}
       document.getElementById('kpSiparisNo').textContent = sunucu.siparisNo;
+      // Siparişlerim sayfası için bu cihazda hatırla (sadece sipariş no + telefon)
+      try{ localStorage.setItem('kb_takip', JSON.stringify({ no: sunucu.siparisNo, tel: order.musteri.telefon })); }catch(e){}
       document.getElementById('kpTutar').textContent = TL(sunucu.toplam) + ' TL';
       document.getElementById('kpTip').textContent = 'nakit';
       document.getElementById('checkoutForm').style.display = 'none';
@@ -2390,6 +2396,7 @@ const EMBEDDED_SITE_DATA = {"hero":{"eyebrow":"Eskişehir Odunpazarı'ndan • 1
     resultEl.className = 'payment-result info';
     resultEl.textContent = 'Ödeme adımına yönlendiriliyorsunuz...';
     try{ localStorage.setItem('kb_last_total', String(cartTotal())); localStorage.setItem('kb_last_items', String(cartCount())); localStorage.setItem('kb_last_ids', JSON.stringify(Object.keys(cart))); }catch(e){}
+    try{ localStorage.setItem('kb_takip', JSON.stringify({ tel: order.musteri.telefon })); }catch(e){}
 
     try{
       const res = await fetch('/.netlify/functions/odeme-baslat', {

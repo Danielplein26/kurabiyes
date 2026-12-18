@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siparişlerim — Kurabiye's</title>
+<meta name="description" content="Kurabiye's siparişlerinizi ve kargo durumunu takip edin.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--maroon:#7d1f2c;--maroon-dark:#3a0f16;--gold:#cda154;--cream:#f9f1e3;--cream2:#f0e2c8;--espresso:#33201a;--amber:#d9803f;--muted:#8a7a66;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Mukta',sans-serif;background:var(--cream);color:var(--espresso);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+  .container{max-width:680px;margin:0 auto;padding:0 18px;width:100%;}
+  .topbar{background:#fff;border-bottom:1px solid var(--cream2);}
+  .topbar .container{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--maroon-dark);text-decoration:none;}
+  .back{color:var(--maroon);text-decoration:none;font-weight:600;font-size:.95rem;}
+  main{flex:1;padding:32px 0 48px;}
+  h1{font-family:'Cormorant Garamond',serif;color:var(--maroon);font-size:2.3rem;line-height:1.1;margin-bottom:6px;}
+  .alt{color:#5d4536;margin-bottom:22px;}
+  .kart{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 10px 28px rgba(58,15,22,.10);margin-bottom:16px;}
+  label{display:block;font-weight:600;margin:12px 0 5px;font-size:.95rem;}
+  input{width:100%;padding:12px 14px;border:1.5px solid var(--cream2);border-radius:10px;font:inherit;font-size:1rem;background:#fffdf9;}
+  input:focus{outline:none;border-color:var(--amber);}
+  .ipucu{font-size:.83rem;color:var(--muted);margin-top:4px;}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;}
+  .btn-ana{background:var(--amber);color:#fff;width:100%;margin-top:18px;}
+  .btn-ana:disabled{opacity:.6;cursor:wait;}
+  .btn-ince{background:transparent;color:var(--maroon);padding:6px 0;font-size:.92rem;text-decoration:underline;}
+  .hata{background:#fdecea;color:#8a1c12;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:.93rem;display:none;}
+  .gizli{position:absolute;left:-9999px;}
+  .bilgi{font-size:.85rem;color:var(--muted);margin-top:14px;}
+  .ust{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+  .ust h2{font-family:'Cormorant Garamond',serif;color:var(--maroon-dark);font-size:1.7rem;}
+  .sip-bas{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;}
+  .sip-no{font-weight:700;font-size:1.02rem;}
+  .sip-tarih{color:var(--muted);font-size:.88rem;}
+  .rozet{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem;background:#fff4e3;color:#8a4b12;}
+  .rozet.yolda{background:#e8f1fd;color:#184f9c;}
+  .rozet.teslim{background:#e7f6ea;color:#1d6b33;}
+  .rozet.sorun{background:#fdecea;color:#8a1c12;}
+  .adimlar{display:flex;gap:6px;margin:16px 0 6px;}
+  .adimlar span{flex:1;height:6px;border-radius:4px;background:var(--cream2);}
+  .adimlar span.dolu{background:var(--amber);}
+  .adim-ad{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);}
+  .urunler{margin:14px 0 6px;padding-left:18px;font-size:.95rem;}
+  .satir{display:flex;justify-content:space-between;gap:10px;font-size:.93rem;padding:6px 0;border-top:1px dashed var(--cream2);}
+  .satir span:first-child{color:var(--muted);}
+  .kopya{border:1px solid var(--cream2);background:#fff;border-radius:8px;padding:2px 8px;margin-left:6px;cursor:pointer;font:inherit;font-size:.8rem;}
+  .hareket{background:var(--cream);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.9rem;}
+  .bos{text-align:center;color:#5d4536;}
+  footer{background:var(--maroon-dark);color:#d9c6b6;text-align:center;padding:1.4rem 0;font-size:.82rem;}
+  footer a{color:#ecd9b3;}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="container">
+    <a href="/" class="brand">Kurabiye's</a>
+    <a href="/" class="back">← Alışverişe dön</a>
+  </div>
+</div>
+
+<main>
+<div class="container">
+
+  <!-- GİRİŞ -->
+  <section id="girisBolumu">
+    <h1>Siparişlerim</h1>
+    <p class="alt">Telefon numaranız ve bir sipariş numaranızla giriş yapın; tüm siparişlerinizi ve kargo durumunu görün. Şifre gerekmez.</p>
+    <form class="kart" id="girisFormu" novalidate>
+      <label for="telefon">Telefon numaranız</label>
+      <input type="tel" id="telefon" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>
+      <p class="ipucu">Siparişi verirken yazdığınız numara.</p>
+      <label for="siparisNo">Sipariş numaranız</label>
+      <input type="text" id="siparisNo" autocomplete="off" autocapitalize="characters" placeholder="ör. K20261218-104512" required>
+      <p class="ipucu">Sipariş sonunda ekranda ve onay e-postanızda yazar. Herhangi bir siparişinizin numarası yeterli.</p>
+      <input type="text" id="botAlani" class="gizli" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-ana" id="girisBtn">Giriş yap</button>
+      <div class="hata" id="girisHata" role="alert"></div>
+      <p class="bilgi">Sipariş numaranızı bulamıyorsanız <a href="https://wa.me/905427262985" target="_blank" rel="noopener">WhatsApp'tan yazın</a>, hemen yardımcı olalım.</p>
+    </form>
+  </section>
+
+  <!-- SİPARİŞLER -->
+  <section id="listeBolumu" style="display:none;">
+    <div class="ust">
+      <h2 id="merhaba">Siparişleriniz</h2>
+      <button type="button" class="btn btn-ince" id="cikisBtn">Çıkış yap</button>
+    </div>
+    <div id="liste"></div>
+    <p class="bilgi">Bu cihazda 60 gün boyunca girişli kalırsınız. Ortak kullanılan bir cihazdaysanız çıkış yapmayı unutmayın.
+      Kargo bilgileri, kargo firmasının sistemine göre birkaç saat gecikmeli güncellenebilir.</p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Kurabiye's · <a href="/gizlilik-politikasi.html">Gizlilik Politikası</a> · <a href="https://wa.me/905427262985" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var OTURUM = 'kb_oturum', SON = 'kb_takip';
+  var $ = function(id){ return document.getElementById(id); };
+  var kacis = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var TL = function(n){ return Number(n).toLocaleString('tr-TR') + ' TL'; };
+  var tarih = function(iso, saat){
+    if(!iso) return '';
+    var d = new Date(iso); if(isNaN(d)) return '';
+    var o = { day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Istanbul' };
+    if(saat){ o.hour = '2-digit'; o.minute = '2-digit'; }
+    return d.toLocaleString('tr-TR', o);
+  };
+
+  function istek(govde){
+    return fetch('/.netlify/functions/siparis-takip', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(govde)
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j._durum = r.status; return j; }); });
+  }
+
+  function rozetSinif(s){
+    if(s.durumKodu === 'DELIVERED') return 'teslim';
+    if(['SHIPPED','OUT_FOR_DELIVERY','READY_TO_SHIP'].indexOf(s.durumKodu) > -1) return 'yolda';
+    if(s.adim === 0) return 'sorun';
+    return '';
+  }
+
+  function kartHtml(s){
+    var adimlar = '';
+    if(s.adim > 0){
+      for(var i = 1; i <= 5; i++) adimlar += '<span' + (i <= s.adim ? ' class="dolu"' : '') + '></span>';
+      adimlar = '<div class="adimlar">' + adimlar + '</div><div class="adim-ad"><span>Hazırlanıyor</span><span>Kargoda</span><span>Teslim</span></div>';
+    }
+    var urunler = (s.urunler || []).map(function(u){
+      return '<li>' + kacis(u.ad) + (u.adet > 1 ? ' × ' + u.adet : '') + '</li>';
+    }).join('');
+    var satirlar = '';
+    if(s.toplam) satirlar += '<div class="satir"><span>Tutar</span><span>' + TL(s.toplam) + (s.odeme ? ' · ' + kacis(s.odeme) : '') + '</span></div>';
+    if(s.kargoFirmasi) satirlar += '<div class="satir"><span>Kargo firması</span><span>' + kacis(s.kargoFirmasi) + '</span></div>';
+    if(s.takipNo) satirlar += '<div class="satir"><span>Kargo takip no</span><span><strong>' + kacis(s.takipNo) + '</strong><button type="button" class="kopya" data-kopya="' + kacis(s.takipNo) + '">Kopyala</button></span></div>';
+    if(!s.takipNo && s.adim > 0 && s.adim < 3) satirlar += '<div class="satir"><span>Kargo takip no</span><span>Kargoya verilince burada görünür</span></div>';
+    var hareket = '';
+    if(s.sonHareket && (s.sonHareket.metin || s.sonHareket.yer)){
+      hareket = '<div class="hareket"><strong>Son hareket:</strong> ' + kacis(s.sonHareket.metin) +
+        (s.sonHareket.yer ? ' · ' + kacis(s.sonHareket.yer) : '') +
+        (s.sonHareket.zaman ? ' <span class="sip-tarih">(' + tarih(s.sonHareket.zaman, true) + ')</span>' : '') + '</div>';
+    }
+    return '<article class="kart">' +
+      '<div class="sip-bas"><div><div class="sip-no">' + kacis(s.no) + '</div><div class="sip-tarih">' + tarih(s.tarih) + '</div></div>' +
+      '<span class="rozet ' + rozetSinif(s) + '">' + kacis(s.durum) + '</span></div>' +
+      adimlar + (urunler ? '<ul class="urunler">' + urunler + '</ul>' : '') + satirlar + hareket +
+      '</article>';
+  }
+
+  function goster(veri){
+    $('girisBolumu').style.display = 'none';
+    $('listeBolumu').style.display = 'block';
+    $('merhaba').textContent = veri.ad ? 'Merhaba ' + veri.ad : 'Siparişleriniz';
+    var l = veri.siparisler || [];
+    $('liste').innerHTML = l.length ? l.map(kartHtml).join('')
+      : '<div class="kart bos">Henüz görünen bir siparişiniz yok. Havale siparişleri ödeme bildiriminden sonra burada görünür.</div>';
+  }
+
+  function girisGoster(mesaj){
+    $('listeBolumu').style.display = 'none';
+    $('girisBolumu').style.display = 'block';
+    if(mesaj){ $('girisHata').textContent = mesaj; $('girisHata').style.display = 'block'; }
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-kopya]');
+    if(!b) return;
+    var t = b.getAttribute('data-kopya');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = 'Kopyalandı'; }, function(){ b.textContent = t; });
+  });
+
+  $('girisFormu').addEventListener('submit', function(e){
+    e.preventDefault();
+    var h = $('girisHata'); h.style.display = 'none';
+    var btn = $('girisBtn'); btn.disabled = true; btn.textContent = 'Kontrol ediliyor...';
+    istek({ islem:'giris', telefon: $('telefon').value, siparisNo: $('siparisNo').value, 'bot-field': $('botAlani').value })
+      .then(function(j){
+        if(j.oturum){
+          try{ localStorage.setItem(OTURUM, j.oturum); localStorage.removeItem(SON); }catch(err){}
+          goster(j);
+        } else {
+          h.textContent = j.error || 'Giriş yapılamadı. Lütfen tekrar deneyin.'; h.style.display = 'block';
+        }
+      })
+      .catch(function(){ h.textContent = 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'; h.style.display = 'block'; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Giriş yap'; });
+  });
+
+  $('cikisBtn').addEventListener('click', function(){
+    try{ localStorage.removeItem(OTURUM); }catch(err){}
+    $('siparisNo').value = '';
+    girisGoster('');
+  });
+
+  // Açılışta: oturum varsa listeyi getir; yoksa son siparişten bilgileri doldur
+  var oturum = null; try{ oturum = localStorage.getItem(OTURUM); }catch(err){}
+  if(oturum){
+    $('liste').innerHTML = '<div class="kart bos">Siparişleriniz yükleniyor...</div>';
+    $('girisBolumu').style.display = 'none'; $('listeBolumu').style.display = 'block';
+    istek({ islem:'liste', oturum: oturum }).then(function(j){
+      if(j.siparisler) goster(j);
+      else { if(j._durum === 401){ try{ localStorage.removeItem(OTURUM); }catch(err){} } girisGoster(j.error || ''); }
+    }).catch(function(){ girisGoster('Bağlantı kurulamadı. Lütfen tekrar deneyin.'); });
+  } else {
+    try{
+      var son = JSON.parse(localStorage.getItem(SON) || 'null');
+      if(son){ if(son.tel) $('telefon').value = son.tel; if(son.no) $('siparisNo').value = son.no; }
+    }catch(err){}
+    var q = new URLSearchParams(location.search).get('no');
+    if(q && /^[KH]?\d{8}-\d{6}$/i.test(q)) $('siparisNo').value = q.toUpperCase();
+  }
+})();
+</script>
+</body>
+</html>
