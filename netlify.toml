@@ -122,3 +122,8 @@
   to = "/404.html"
   status = 404
   force = true
+
+# --- Kargoya verildi SMS'i: Türkiye saatiyle 09:00–21:30 arası 30 dakikada bir ---
+# İleti Merkezi ortam değişkenleri yoksa fonksiyon hiçbir şey yapmadan döner.
+[functions."kargo-sms"]
+  schedule = "0,30 6-18 * * *"

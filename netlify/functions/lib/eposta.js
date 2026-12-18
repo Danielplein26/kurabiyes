@@ -8,6 +8,8 @@
 // Gönderim hatası siparişi ASLA bozmaz; sadece loglanır.
 // ============================================================
 
+const { siparisSmsGonder } = require('./sms');
+
 const GONDEREN = process.env.EPOSTA_GONDEREN || "Kurabiye's <siparis@kurabiyes.com>";
 const YANIT_ADRESI = 'siparis@kurabiyes.com';
 const WHATSAPP = 'https://wa.me/905427262985';
@@ -104,7 +106,7 @@ function icerikOlustur({ siparisNo, musteri, satirlar, toplam, odeme, ucret, kap
   return { html, text, konu: `Siparişiniz alındı – ${siparisNo} | Kurabiye's` };
 }
 
-async function siparisOnayiGonder(siparis) {
+async function onayEpostasi(siparis) {
   const anahtar = process.env.RESEND_API_KEY;
   if (!anahtar) { console.log('RESEND_API_KEY yok: onay e-postası atlandı'); return false; }
   if (!siparis || !siparis.musteri || !siparis.musteri.eposta) return false;
@@ -127,6 +129,16 @@ async function siparisOnayiGonder(siparis) {
     console.error('Onay e-postası hatası:', e);
     return false;
   }
+}
+
+// Sipariş onayı: e-posta + (İleti Merkezi ayarlıysa) bilgilendirme SMS'i, aynı anda.
+// SMS kapalıysa ya da hata verirse e-posta ve sipariş etkilenmez. Dönen: e-postanın sonucu.
+async function siparisOnayiGonder(siparis) {
+  const [eposta] = await Promise.all([
+    onayEpostasi(siparis),
+    siparisSmsGonder(siparis).catch(() => false)
+  ]);
+  return eposta;
 }
 
 // Üyelik giriş kodu (Hesabım). Kopya (bcc) EKLENMEZ: kod sadece müşteriye gider.
