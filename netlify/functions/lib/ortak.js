@@ -15,6 +15,7 @@ const SITE_URL = process.env.SITE_URL || 'https://kurabiyes.com';
 // Gönderi, Basit Kargo'da önce TASLAK açıldığı için yanlış ölçü bir şey ödetmez;
 // ama otomatik barkod modunu (BASITKARGO_HANDLER) açmadan önce mutlaka düzelt.
 const URUNLER = {
+  'yilbasi-surpriz-kutu':   { ad: 'Yılbaşı Sürpriz Kutusu (5li Kurabiye + 3 Sürpriz)', fiyat: 1190, agirlikKg: 2.5, olcu: [26, 25, 23] },
   'p5':                     { ad: "Leblebi Kurabiyesi 5'li Paket",      fiyat: 550,  agirlikKg: 1.0, olcu: [13, 25, 23] },
   'p10':                    { ad: "Leblebi Kurabiyesi 10'lu Paket",     fiyat: 990,  agirlikKg: 2.0, olcu: [26, 25, 23] },
   'p36':                    { ad: "Leblebi Kurabiyesi 36'lı Koli",      fiyat: 2345, agirlikKg: 7.2, olcu: [44, 22, 33] },
