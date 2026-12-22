@@ -155,3 +155,10 @@ Her önemli karar: tarih · karar · gerekçe · kim onayladı. En yeni en üstt
 - Karar: IG kopyası durduruldu (kaybedeni durdurma, 🟢). Eski reklam (120253951534470763) açık kalıyor.
 - 17 Ara 10:50: TEST Kapıda Ödeme Güven tekrar açıldı, set bütçesi 581→650 TL (Ümit onayı). Kapıda setine IG kopyası eklendi (120254007061660763).
 - Geri alma: enable_ad 120253984761350763.
+
+## 22 Aralık 2026 — Yılbaşı Sürpriz Kutusu reklamı (Ümit onayı: "550TL bütçe ile")
+- Kampanya 120254080127300763 "Yılbaşı Sürpriz Kutusu · Ara 2026" (Satış, Pixel PURCHASE).
+- Reklam seti 120254080127760763: TR 25-60, FB+IG akış/story/reels, günlük 550 TL (panel), bitiş 26.12.2026 13:00.
+- Reklamlar: 120254080131220763 "Gizem", 120254080131880763 "Fırsat" (aynı gizemli kutu görseli, iki farklı metin).
+- Ölçüt: vergili CPA ≤ 290 TL. 2 gün üst üste satış yoksa ya da vergili CPA > 380 TL ise durdur. Kötü giden metni kapat.
+- Geri alma: pause_campaign 120254080127300763.
