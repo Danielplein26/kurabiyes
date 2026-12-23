@@ -7,12 +7,13 @@
     <item>
       <g:id>p5</g:id>
       <g:title>Leblebi Kurabiyesi 5'li Paket</g:title>
-      <g:description>5 x 200 gr (toplam 1 kg) — minimum sipariş. İlk denemeniz için ideal. Paket başı 110 TL — sitemizdeki en küçük sipariş seçeneğidir.</g:description>
+      <g:description>5 x 200 gr (toplam 1 kg) — minimum sipariş. İlk denemeniz için ideal. Paket başı 100 TL — sitemizdeki en küçük sipariş seçeneğidir.</g:description>
       <g:link>https://kurabiyes.com/?urun=p5#urunler</g:link>
       <g:image_link>https://kurabiyes.com/images/katalog-kare/p5.jpg</g:image_link>
       <g:availability>in stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>550.00 TRY</g:price>
+      <g:sale_price>500.00 TRY</g:sale_price>
       <g:brand>Kurabiye's</g:brand>
       <g:product_type>Leblebi Kurabiyesi</g:product_type>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Bakery &gt; Cookies</g:google_product_category>
@@ -20,12 +21,13 @@
     <item>
       <g:id>p10</g:id>
       <g:title>Leblebi Kurabiyesi 10'lu Paket</g:title>
-      <g:description>10 x 200 gr (toplam 2 kg). Paket başı 99 TL. Ailece tüketim veya hediyeleşmek için en dengeli seçenek.</g:description>
+      <g:description>10 x 200 gr (toplam 2 kg). Paket başı 90 TL. Ailece tüketim veya hediyeleşmek için en dengeli seçenek.</g:description>
       <g:link>https://kurabiyes.com/?urun=p10#urunler</g:link>
       <g:image_link>https://kurabiyes.com/images/katalog-kare/p10.jpg</g:image_link>
       <g:availability>in stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>990.00 TRY</g:price>
+      <g:sale_price>900.00 TRY</g:sale_price>
       <g:brand>Kurabiye's</g:brand>
       <g:product_type>Leblebi Kurabiyesi</g:product_type>
       <g:google_product_category>Food, Beverages &amp; Tobacco &gt; Food Items &gt; Bakery &gt; Cookies</g:google_product_category>
