@@ -9,6 +9,12 @@
 
 # --- http → https ve www → kök alan adı (kalıcı yönlendirme) ---
 [[redirects]]
+  from = "/urunler"
+  to = "/#urunler"
+  status = 302
+  force = true
+
+[[redirects]]
   from = "http://kurabiyes.com/*"
   to = "https://kurabiyes.com/:splat"
   status = 301
